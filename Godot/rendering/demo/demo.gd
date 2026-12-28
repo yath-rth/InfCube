@@ -73,11 +73,11 @@ func _build(state: Dictionary) -> void:
 				quad.material = preload("res://rendering/materials/background_particles.tres")
 				node.mesh = quad
 				var world := Transform3D(_basis(s.euler), _v(s.position)) * _v(p.pos)
-				node.transform = Transform3D($CameraRig.camera.basis * Basis(Vector3.BACK, -deg_to_rad(-p.rot[2])), world)
+				node.transform = Transform3D($CameraRig.camera.basis * Basis(Vector3.BACK, -deg_to_rad(p.rot[2])), world)
 			else:
 				node.mesh = preload("res://rendering/meshes/unity_cube.tres")
 				node.material_override = preload("res://rendering/materials/player.tres")
-				node.position = _v(p.pos)
+				node.transform = Transform3D(_basis(s.euler), _v(p.pos)) # render alignment Local
 			node.scale = Vector3.ONE * p.size
 			add_child(node)
 
