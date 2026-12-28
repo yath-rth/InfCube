@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://effects/unity_particles.gd" id="script"]
 [ext_resource type="Script" path="res://effects/unity_min_max_curve.gd" id="curve"]
-[ext_resource type="Material" path="res://effects/materials/highscore_particles.tres" id="material"]
+[ext_resource type="Material" path="res://rendering/materials/highscore_particles.tres" id="material"]
 [ext_resource type="Script" path="res://effects/particle_group.gd" id="group"]
 
 [sub_resource type="Resource" id="start_speed"]
