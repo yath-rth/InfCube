@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://dskbljd5mhu6j"
+path="res://.godot/imported/uber.glsl-5026ad746c8a84f30aef3af3fc257571.res"
+
+[deps]
+
+source_file="res://rendering/post/uber.glsl"
+dest_files=["res://.godot/imported/uber.glsl-5026ad746c8a84f30aef3af3fc257571.res"]
+
+[params]
+
