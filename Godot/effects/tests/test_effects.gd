@@ -25,6 +25,7 @@ func _run() -> void:
 		if ref[name].has("mesh"):
 			_mesh(name, ref[name].mesh)
 	_trail(ref.wind.trail)
+	_steady_state()
 	_lifecycle()
 	_same_as_player()
 	_cost()
@@ -242,6 +243,23 @@ func _trail(reference: Dictionary) -> void:
 		_check(absf(ps._trail_alpha(ps._age[mine] / 5.0) - float(points[maxi(first, 0)][4])) < 0.005, "wind ribbon alpha")
 	ps.free()
 	cam.free()
+
+
+## Mean current size measured in untouched runs of the real game (menu and match, about 165 fps).
+func _steady_state() -> void:
+	for row: Array in [["random_particles", 100, 0.09596], ["movement_particles", 15, 0.0940]]:
+		var ps := _make(row[0])
+		var total := 0.0
+		for i in 2000:
+			ps.simulate(1.0 / 165.0)
+			if i >= 1000:
+				var sum := 0.0
+				for k in ps.particle_count():
+					sum += ps.current_size(k)
+				total += sum / ps.particle_count() / 1000.0
+		_check(absi(ps.particle_count() - int(row[1])) <= 1, "%s alive in game" % row[0])
+		_check(absf(total - row[2]) < 0.002, "%s mean size %f, game %f" % [row[0], total, row[2]])
+		ps.free()
 
 
 func _lifecycle() -> void:

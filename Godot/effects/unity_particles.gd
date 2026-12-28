@@ -202,6 +202,8 @@ func _setup() -> void:
 func _add_view(view: GeometryInstance3D) -> void:
 	view.top_level = true
 	view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Renderer "Receive Shadows" is off on every system; read by the rendering/ shaders, ignored by other materials.
+	view.set_instance_shader_parameter(&"receive_shadows", 0.0)
 	add_child(view, false, Node.INTERNAL_MODE_BACK)
 
 
