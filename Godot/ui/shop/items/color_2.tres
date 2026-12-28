@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ShopItem" format=3]
+
+[ext_resource type="Script" path="res://ui/shop/item_effect_base.gd" id="1_wl6t7"]
+[ext_resource type="Resource" path="res://ui/shop/items/change_player_color.tres" id="2_jrdq0"]
+[ext_resource type="Texture2D" path="res://ui/textures/rounded_cube.png" id="3_ja16m"]
+[ext_resource type="Script" path="res://ui/shop/shop_item.gd" id="4_s4swr"]
+
+[resource]
+script = ExtResource("4_s4swr")
+item_image = ExtResource("3_ja16m")
+item_image_tint = Color(0.99607843, 0.49365187, 0.19999996, 1)
+item_name = "Color"
+item_price = 100
+item_quantity = 1
+effects = Array[ExtResource("1_wl6t7")]([ExtResource("2_jrdq0")])

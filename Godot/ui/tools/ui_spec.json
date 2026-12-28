@@ -1,0 +1,4115 @@
+{
+ "Canvas": {
+  "name": "Canvas",
+  "type": "UguiRect",
+  "active": true,
+  "props": {
+   "anchor_min_u": "Vector2(0.0, 0.0)",
+   "anchor_max_u": "Vector2(0.0, 0.0)",
+   "anchored_position": "Vector2(0.0, 0.0)",
+   "size_delta": "Vector2(0.0, 0.0)",
+   "pivot": "Vector2(0.0, 0.0)",
+   "local_scale": "Vector3(0.0, 0.0, 0.0)",
+   "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+  },
+  "meta": {},
+  "comps": [],
+  "kids": [
+   {
+    "name": "End Screen",
+    "type": "UguiRect",
+    "active": false,
+    "props": {
+     "anchor_min_u": "Vector2(0.0, 0.0)",
+     "anchor_max_u": "Vector2(1.0, 1.0)",
+     "anchored_position": "Vector2(0.0, 0.0)",
+     "size_delta": "Vector2(0.0, 0.0)",
+     "pivot": "Vector2(0.5, 0.5)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+    },
+    "meta": {},
+    "comps": [
+     [
+      "MenuOpener",
+      {
+       "objects": "Array[NodePath]([NodePath(\"\"), NodePath(\"../Counter\"), NodePath(\"../Score\"), NodePath(\"../Counter (1)\"), NodePath(\"../High Score\"), NodePath(\"../main menu button parent\")])",
+       "open_time": "0.7",
+       "wait_time": "0.1",
+       "target_size": "Vector3(1.0, 1.0, 1.0)"
+      }
+     ]
+    ],
+    "kids": [
+     {
+      "name": "Counter",
+      "type": "UguiRect",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 0.5)",
+       "anchor_max_u": "Vector2(0.5, 0.5)",
+       "anchored_position": "Vector2(113.0, 98.0)",
+       "size_delta": "Vector2(191.659, 65.79599)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.4812614, 1.4812614, 1.4812614)",
+       "local_rotation": "Quaternion(-0.028397255, -0.20627321, 0.13344832, 0.9689357)"
+      },
+      "meta": {},
+      "comps": [],
+      "kids": [
+       {
+        "name": "Counter",
+        "type": "UguiImage",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.0, 0.0)",
+         "anchor_max_u": "Vector2(1.0, 1.0)",
+         "anchored_position": "Vector2(-26.0682, -2.7166004)",
+         "size_delta": "Vector2(-66.798996, -8.025986)",
+         "pivot": "Vector2(0.96, 0.97)",
+         "local_scale": "Vector3(1.0, 1.0, 1.0)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+         "color": "Color(0.0, 0.0, 0.0, 0.0)",
+         "raycast_target": "false",
+         "graphic_enabled": "true",
+         "image_type": "1",
+         "fill_center": "true",
+         "ppu_multiplier": "0.52",
+         "texture": "@input_field_background",
+         "border": "Vector4(10, 10, 10, 10)",
+         "sprite_ppu": "2.0"
+        },
+        "meta": {},
+        "comps": [
+         [
+          "UguiContentSizeFitter",
+          {
+           "horizontal_fit": "2",
+           "vertical_fit": "2"
+          }
+         ],
+         [
+          "UguiLinearLayoutGroup",
+          {
+           "pad_left": "11",
+           "pad_right": "11",
+           "pad_top": "10",
+           "pad_bottom": "10",
+           "child_alignment": "4",
+           "vertical": "true",
+           "spacing": "19.35",
+           "force_expand": "[true, true]",
+           "control_size": "[true, true]",
+           "use_scale": "[true, true]",
+           "reverse_arrangement": "false"
+          }
+         ]
+        ],
+        "kids": [
+         {
+          "name": "Counter Text",
+          "type": "TmpText",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 1.0)",
+           "anchor_max_u": "Vector2(0.0, 1.0)",
+           "anchored_position": "Vector2(62.43, -28.885)",
+           "size_delta": "Vector2(102.86, 37.77)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "text": "\"0\"",
+           "font_id": "\"inconsolata_sdf\"",
+           "color": "Color(1.0, 1.0, 1.0, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "font_size": "36.0",
+           "auto_size": "false",
+           "font_size_min": "18.0",
+           "font_size_max": "72.0",
+           "bold": "false",
+           "italic": "false",
+           "h_align": "4",
+           "v_align": "512",
+           "character_spacing": "8.93",
+           "word_wrap": "true",
+           "kerning": "true",
+           "extra_padding": "false",
+           "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Counter (1)",
+      "type": "UguiRect",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 0.5)",
+       "anchor_max_u": "Vector2(0.5, 0.5)",
+       "anchored_position": "Vector2(113.000015, 3.0)",
+       "size_delta": "Vector2(191.659, 65.79599)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.4812614, 1.4812614, 1.4812614)",
+       "local_rotation": "Quaternion(-0.02676152, -0.2253786, 0.1653896, 0.95975757)"
+      },
+      "meta": {},
+      "comps": [],
+      "kids": [
+       {
+        "name": "Counter",
+        "type": "UguiImage",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.0, 0.0)",
+         "anchor_max_u": "Vector2(1.0, 1.0)",
+         "anchored_position": "Vector2(-26.0682, -2.7166004)",
+         "size_delta": "Vector2(-66.798996, -8.025986)",
+         "pivot": "Vector2(0.96, 0.97)",
+         "local_scale": "Vector3(1.0, 1.0, 1.0)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+         "color": "Color(0.0, 0.0, 0.0, 0.0)",
+         "raycast_target": "false",
+         "graphic_enabled": "true",
+         "image_type": "1",
+         "fill_center": "true",
+         "ppu_multiplier": "0.52",
+         "texture": "@input_field_background",
+         "border": "Vector4(10, 10, 10, 10)",
+         "sprite_ppu": "2.0"
+        },
+        "meta": {},
+        "comps": [
+         [
+          "UguiContentSizeFitter",
+          {
+           "horizontal_fit": "2",
+           "vertical_fit": "2"
+          }
+         ],
+         [
+          "UguiLinearLayoutGroup",
+          {
+           "pad_left": "11",
+           "pad_right": "11",
+           "pad_top": "10",
+           "pad_bottom": "10",
+           "child_alignment": "4",
+           "vertical": "true",
+           "spacing": "19.35",
+           "force_expand": "[true, true]",
+           "control_size": "[true, true]",
+           "use_scale": "[true, true]",
+           "reverse_arrangement": "false"
+          }
+         ]
+        ],
+        "kids": [
+         {
+          "name": "Counter Text",
+          "type": "TmpText",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 1.0)",
+           "anchor_max_u": "Vector2(0.0, 1.0)",
+           "anchored_position": "Vector2(62.43, -28.885)",
+           "size_delta": "Vector2(102.86, 37.77)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "text": "\"0\"",
+           "font_id": "\"inconsolata_sdf\"",
+           "color": "Color(1.0, 1.0, 1.0, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "font_size": "36.0",
+           "auto_size": "false",
+           "font_size_min": "18.0",
+           "font_size_max": "72.0",
+           "bold": "false",
+           "italic": "false",
+           "h_align": "4",
+           "v_align": "512",
+           "character_spacing": "8.93",
+           "word_wrap": "true",
+           "kerning": "true",
+           "extra_padding": "false",
+           "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Score",
+      "type": "TmpText",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 0.5)",
+       "anchor_max_u": "Vector2(0.5, 0.5)",
+       "anchored_position": "Vector2(-55.0, 78.0)",
+       "size_delta": "Vector2(200.0, 50.0)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.3182, 1.3182, 1.3182)",
+       "local_rotation": "Quaternion(-0.022364957, 0.172202, -0.109110296, 0.97874475)",
+       "text": "\"SCORE : \"",
+       "font_id": "\"liberation_sans_sdf\"",
+       "color": "Color(1.0, 1.0, 1.0, 1.0)",
+       "raycast_target": "true",
+       "graphic_enabled": "true",
+       "font_size": "29.8",
+       "auto_size": "false",
+       "font_size_min": "18.0",
+       "font_size_max": "72.0",
+       "bold": "false",
+       "italic": "false",
+       "h_align": "1",
+       "v_align": "256",
+       "character_spacing": "0.0",
+       "word_wrap": "true",
+       "kerning": "true",
+       "extra_padding": "false",
+       "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+      },
+      "meta": {},
+      "comps": [],
+      "kids": []
+     },
+     {
+      "name": "High Score",
+      "type": "TmpText",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 0.5)",
+       "anchor_max_u": "Vector2(0.5, 0.5)",
+       "anchored_position": "Vector2(-48.0, 0.0)",
+       "size_delta": "Vector2(200.0, 50.0)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.3182, 1.3182, 1.3182)",
+       "local_rotation": "Quaternion(-0.020841226, 0.17239305, -0.11776177, 0.97774154)",
+       "text": "\"HIGH SCORE:\"",
+       "font_id": "\"liberation_sans_sdf\"",
+       "color": "Color(1.0, 1.0, 1.0, 1.0)",
+       "raycast_target": "true",
+       "graphic_enabled": "true",
+       "font_size": "30.94",
+       "auto_size": "false",
+       "font_size_min": "18.0",
+       "font_size_max": "72.0",
+       "bold": "false",
+       "italic": "false",
+       "h_align": "1",
+       "v_align": "256",
+       "character_spacing": "0.0",
+       "word_wrap": "true",
+       "kerning": "true",
+       "extra_padding": "false",
+       "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+      },
+      "meta": {},
+      "comps": [],
+      "kids": []
+     },
+     {
+      "name": "main menu button parent",
+      "type": "UguiRect",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 0.5)",
+       "anchor_max_u": "Vector2(0.5, 0.5)",
+       "anchored_position": "Vector2(113.0, -114.999985)",
+       "size_delta": "Vector2(202.6757, 162.61)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "PunchButton",
+        {}
+       ]
+      ],
+      "kids": [
+       {
+        "name": "main menu button",
+        "type": "UguiRect",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.5, 0.5)",
+         "anchor_max_u": "Vector2(0.5, 0.5)",
+         "anchored_position": "Vector2(1.0, 6.0000305)",
+         "size_delta": "Vector2(105.4954, 382.3001)",
+         "pivot": "Vector2(0.5, 0.5)",
+         "local_scale": "Vector3(0.53851265, 0.5385126, 0.53851265)",
+         "local_rotation": "Quaternion(0.09190389, -0.2781323, -0.5093671, 0.8091608)"
+        },
+        "meta": {},
+        "comps": [
+         [
+          "PunchButton",
+          {}
+         ],
+         [
+          "UguiButton",
+          {
+           "normal_color": "Color(1.0, 1.0, 1.0, 1.0)",
+           "highlighted_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+           "pressed_color": "Color(0.78431374, 0.78431374, 0.78431374, 1.0)",
+           "selected_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+           "disabled_color": "Color(0.78431374, 0.78431374, 0.78431374, 0.5019608)",
+           "fade_duration": "0.1",
+           "interactable": "true",
+           "target_graphic": "NodePath(\"../Shop Item Button\")",
+           "persistent_calls": "Array[PackedStringArray]([PackedStringArray(\"/Canvas/End Screen/main menu button parent/main menu button\", \"UnityEngine.UI.Selectable\", \"Select\", \"\")])"
+          }
+         ],
+         [
+          "ShopItemTile",
+          {
+           "tile_item_image": "NodePath(\"../Shop Item Button\")",
+           "tile_text": "NodePath(\"../Text (TMP)\")"
+          }
+         ]
+        ],
+        "kids": [
+         {
+          "name": "Shop Item Button",
+          "type": "UguiImage",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.5, 0.5)",
+           "anchor_max_u": "Vector2(0.5, 0.5)",
+           "anchored_position": "Vector2(0.0, 0.0)",
+           "size_delta": "Vector2(80.0, 80.0)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "color": "Color(1.0, 0.4438746, 0.25, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "image_type": "0",
+           "fill_center": "true",
+           "ppu_multiplier": "0.23",
+           "texture": "@rounded_cube"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         },
+         {
+          "name": "Text (TMP)",
+          "type": "TmpText",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 0.0)",
+           "anchor_max_u": "Vector2(1.0, 1.0)",
+           "anchored_position": "Vector2(0.0, 0.0)",
+           "size_delta": "Vector2(333.5964, -326.3533)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "text": "\"MAIN MENU\"",
+           "font_id": "\"inconsolata_sdf\"",
+           "color": "Color(0.0, 0.0, 0.0, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "font_size": "52.3",
+           "auto_size": "true",
+           "font_size_min": "13.85",
+           "font_size_max": "25.0",
+           "bold": "true",
+           "italic": "false",
+           "h_align": "2",
+           "v_align": "512",
+           "character_spacing": "0.0",
+           "word_wrap": "true",
+           "kerning": "true",
+           "extra_padding": "false",
+           "margin": "Vector4(0.0, 0.0, -16.342983, 0.0)"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Pause Menu",
+    "type": "UguiRect",
+    "active": false,
+    "props": {
+     "anchor_min_u": "Vector2(0.0, 0.0)",
+     "anchor_max_u": "Vector2(1.0, 1.0)",
+     "anchored_position": "Vector2(0.0, 0.0)",
+     "size_delta": "Vector2(0.0, 0.0)",
+     "pivot": "Vector2(0.5, 0.5)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+    },
+    "meta": {},
+    "comps": [
+     [
+      "MenuOpener",
+      {
+       "objects": "Array[NodePath]([NodePath(\"../Background\"), NodePath(\"../Counter\"), NodePath(\"../Score\"), NodePath(\"../resume button parent\"), NodePath(\"../restart button parent\"), NodePath(\"../main menu button parent\")])",
+       "open_time": "0.7",
+       "wait_time": "0.1",
+       "target_size": "Vector3(1.0, 1.0, 1.0)"
+      }
+     ]
+    ],
+    "kids": [
+     {
+      "name": "Background",
+      "type": "UguiImage",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 0.5)",
+       "anchor_max_u": "Vector2(0.5, 0.5)",
+       "anchored_position": "Vector2(0.0, 0.0)",
+       "size_delta": "Vector2(784.1162, 837.677)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+       "color": "Color(1.0, 1.0, 1.0, 1.0)",
+       "raycast_target": "true",
+       "graphic_enabled": "true",
+       "image_type": "0",
+       "fill_center": "true",
+       "ppu_multiplier": "1.0",
+       "texture": "@cube"
+      },
+      "meta": {},
+      "comps": [],
+      "kids": []
+     },
+     {
+      "name": "Counter",
+      "type": "UguiRect",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 0.5)",
+       "anchor_max_u": "Vector2(0.5, 0.5)",
+       "anchored_position": "Vector2(113.0, 75.0)",
+       "size_delta": "Vector2(191.659, 65.79599)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.4812614, 1.4812614, 1.4812614)",
+       "local_rotation": "Quaternion(-0.029765926, -0.17107809, 0.109927624, 0.97865325)"
+      },
+      "meta": {},
+      "comps": [],
+      "kids": [
+       {
+        "name": "Counter",
+        "type": "UguiImage",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.0, 0.0)",
+         "anchor_max_u": "Vector2(1.0, 1.0)",
+         "anchored_position": "Vector2(-26.0682, -2.7166004)",
+         "size_delta": "Vector2(-66.798996, -8.025986)",
+         "pivot": "Vector2(0.96, 0.97)",
+         "local_scale": "Vector3(1.0, 1.0, 1.0)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+         "color": "Color(0.0, 0.0, 0.0, 0.0)",
+         "raycast_target": "false",
+         "graphic_enabled": "true",
+         "image_type": "1",
+         "fill_center": "true",
+         "ppu_multiplier": "0.52",
+         "texture": "@input_field_background",
+         "border": "Vector4(10, 10, 10, 10)",
+         "sprite_ppu": "2.0"
+        },
+        "meta": {},
+        "comps": [
+         [
+          "UguiContentSizeFitter",
+          {
+           "horizontal_fit": "2",
+           "vertical_fit": "2"
+          }
+         ],
+         [
+          "UguiLinearLayoutGroup",
+          {
+           "pad_left": "11",
+           "pad_right": "11",
+           "pad_top": "10",
+           "pad_bottom": "10",
+           "child_alignment": "4",
+           "vertical": "true",
+           "spacing": "19.35",
+           "force_expand": "[true, true]",
+           "control_size": "[true, true]",
+           "use_scale": "[true, true]",
+           "reverse_arrangement": "false"
+          }
+         ]
+        ],
+        "kids": [
+         {
+          "name": "Counter Text",
+          "type": "TmpText",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 1.0)",
+           "anchor_max_u": "Vector2(0.0, 1.0)",
+           "anchored_position": "Vector2(62.43, -28.885)",
+           "size_delta": "Vector2(102.86, 37.77)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "text": "\"0\"",
+           "font_id": "\"inconsolata_sdf\"",
+           "color": "Color(1.0, 1.0, 1.0, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "font_size": "36.0",
+           "auto_size": "false",
+           "font_size_min": "18.0",
+           "font_size_max": "72.0",
+           "bold": "false",
+           "italic": "false",
+           "h_align": "4",
+           "v_align": "512",
+           "character_spacing": "8.93",
+           "word_wrap": "true",
+           "kerning": "true",
+           "extra_padding": "false",
+           "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Score",
+      "type": "TmpText",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 0.5)",
+       "anchor_max_u": "Vector2(0.5, 0.5)",
+       "anchored_position": "Vector2(-76.0, 61.0)",
+       "size_delta": "Vector2(200.0, 50.0)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.3182, 1.3182, 1.3182)",
+       "local_rotation": "Quaternion(-0.026568092, 0.1716037, -0.085150205, 0.98111963)",
+       "text": "\"SCORE : \"",
+       "font_id": "\"liberation_sans_sdf\"",
+       "color": "Color(1.0, 1.0, 1.0, 1.0)",
+       "raycast_target": "true",
+       "graphic_enabled": "true",
+       "font_size": "36.0",
+       "auto_size": "false",
+       "font_size_min": "18.0",
+       "font_size_max": "72.0",
+       "bold": "false",
+       "italic": "false",
+       "h_align": "1",
+       "v_align": "256",
+       "character_spacing": "0.0",
+       "word_wrap": "true",
+       "kerning": "true",
+       "extra_padding": "false",
+       "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+      },
+      "meta": {},
+      "comps": [],
+      "kids": []
+     },
+     {
+      "name": "resume button parent",
+      "type": "UguiRect",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 0.5)",
+       "anchor_max_u": "Vector2(0.5, 0.5)",
+       "anchored_position": "Vector2(-98.64399, -34.800823)",
+       "size_delta": "Vector2(220.6118, 162.6131)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, -0.00067720155, 0.9999998)"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "PunchButton",
+        {}
+       ]
+      ],
+      "kids": [
+       {
+        "name": "restart button",
+        "type": "UguiRect",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.5, 0.5)",
+         "anchor_max_u": "Vector2(0.5, 0.5)",
+         "anchored_position": "Vector2(0.0, 5.0)",
+         "size_delta": "Vector2(105.4954, 382.3001)",
+         "pivot": "Vector2(0.5, 0.5)",
+         "local_scale": "Vector3(0.56715983, 0.56715983, 0.5671599)",
+         "local_rotation": "Quaternion(-0.17149787, 0.11828104, -0.78033185, 0.58964425)"
+        },
+        "meta": {},
+        "comps": [
+         [
+          "PunchButton",
+          {}
+         ],
+         [
+          "UguiButton",
+          {
+           "normal_color": "Color(1.0, 1.0, 1.0, 1.0)",
+           "highlighted_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+           "pressed_color": "Color(0.78431374, 0.78431374, 0.78431374, 1.0)",
+           "selected_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+           "disabled_color": "Color(0.78431374, 0.78431374, 0.78431374, 0.5019608)",
+           "fade_duration": "0.1",
+           "interactable": "true",
+           "target_graphic": "NodePath(\"../Shop Item Button\")",
+           "persistent_calls": "Array[PackedStringArray]([PackedStringArray(\"/Canvas/Pause Menu/resume button parent/restart button\", \"UnityEngine.UI.Selectable\", \"Select\", \"\")])"
+          }
+         ],
+         [
+          "ShopItemTile",
+          {
+           "tile_item_image": "NodePath(\"../Shop Item Button\")",
+           "tile_text": "NodePath(\"../Text (TMP)\")"
+          }
+         ]
+        ],
+        "kids": [
+         {
+          "name": "Shop Item Button",
+          "type": "UguiImage",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.5, 0.5)",
+           "anchor_max_u": "Vector2(0.5, 0.5)",
+           "anchored_position": "Vector2(0.0, 0.0)",
+           "size_delta": "Vector2(80.0, 80.0)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "color": "Color(1.0, 0.4438746, 0.25, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "image_type": "0",
+           "fill_center": "true",
+           "ppu_multiplier": "0.23",
+           "texture": "@rounded_cube"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         },
+         {
+          "name": "Text (TMP)",
+          "type": "TmpText",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 0.0)",
+           "anchor_max_u": "Vector2(1.0, 1.0)",
+           "anchored_position": "Vector2(0.0, 0.0)",
+           "size_delta": "Vector2(333.5964, -326.3533)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "text": "\"RESUME\"",
+           "font_id": "\"inconsolata_sdf\"",
+           "color": "Color(0.0, 0.0, 0.0, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "font_size": "54.41",
+           "auto_size": "true",
+           "font_size_min": "13.85",
+           "font_size_max": "25.0",
+           "bold": "true",
+           "italic": "false",
+           "h_align": "2",
+           "v_align": "512",
+           "character_spacing": "0.0",
+           "word_wrap": "true",
+           "kerning": "true",
+           "extra_padding": "false",
+           "margin": "Vector4(0.0, 0.0, -16.342983, 0.0)"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "restart button parent",
+      "type": "UguiRect",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 0.5)",
+       "anchor_max_u": "Vector2(0.5, 0.5)",
+       "anchored_position": "Vector2(-98.644, -115.2)",
+       "size_delta": "Vector2(220.6118, 162.6131)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, -0.014588507, 0.9998936)"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "PunchButton",
+        {}
+       ]
+      ],
+      "kids": [
+       {
+        "name": "restart button",
+        "type": "UguiRect",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.5, 0.5)",
+         "anchor_max_u": "Vector2(0.5, 0.5)",
+         "anchored_position": "Vector2(0.0, 5.0)",
+         "size_delta": "Vector2(105.4954, 382.3001)",
+         "pivot": "Vector2(0.5, 0.5)",
+         "local_scale": "Vector3(0.56715983, 0.56715983, 0.5671599)",
+         "local_rotation": "Quaternion(-0.17149787, 0.11828104, -0.78033185, 0.58964425)"
+        },
+        "meta": {},
+        "comps": [
+         [
+          "PunchButton",
+          {}
+         ],
+         [
+          "UguiButton",
+          {
+           "normal_color": "Color(1.0, 1.0, 1.0, 1.0)",
+           "highlighted_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+           "pressed_color": "Color(0.78431374, 0.78431374, 0.78431374, 1.0)",
+           "selected_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+           "disabled_color": "Color(0.78431374, 0.78431374, 0.78431374, 0.5019608)",
+           "fade_duration": "0.1",
+           "interactable": "true",
+           "target_graphic": "NodePath(\"../Shop Item Button\")",
+           "persistent_calls": "Array[PackedStringArray]([PackedStringArray(\"/Canvas/Pause Menu/restart button parent/restart button\", \"UnityEngine.UI.Selectable\", \"Select\", \"\")])"
+          }
+         ],
+         [
+          "ShopItemTile",
+          {
+           "tile_item_image": "NodePath(\"../Shop Item Button\")",
+           "tile_text": "NodePath(\"../Text (TMP)\")"
+          }
+         ]
+        ],
+        "kids": [
+         {
+          "name": "Shop Item Button",
+          "type": "UguiImage",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.5, 0.5)",
+           "anchor_max_u": "Vector2(0.5, 0.5)",
+           "anchored_position": "Vector2(0.0, 0.0)",
+           "size_delta": "Vector2(80.0, 80.0)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "color": "Color(1.0, 0.4438746, 0.25, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "image_type": "0",
+           "fill_center": "true",
+           "ppu_multiplier": "0.23",
+           "texture": "@rounded_cube"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         },
+         {
+          "name": "Text (TMP)",
+          "type": "TmpText",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 0.0)",
+           "anchor_max_u": "Vector2(1.0, 1.0)",
+           "anchored_position": "Vector2(0.0, 0.0)",
+           "size_delta": "Vector2(333.5964, -326.3533)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "text": "\"RESTART\"",
+           "font_id": "\"inconsolata_sdf\"",
+           "color": "Color(0.0, 0.0, 0.0, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "font_size": "54.41",
+           "auto_size": "true",
+           "font_size_min": "13.85",
+           "font_size_max": "25.0",
+           "bold": "true",
+           "italic": "false",
+           "h_align": "2",
+           "v_align": "512",
+           "character_spacing": "0.0",
+           "word_wrap": "true",
+           "kerning": "true",
+           "extra_padding": "false",
+           "margin": "Vector4(0.0, 0.0, -16.342983, 0.0)"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "main menu button parent",
+      "type": "UguiRect",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 0.5)",
+       "anchor_max_u": "Vector2(0.5, 0.5)",
+       "anchored_position": "Vector2(113.0, -52.0)",
+       "size_delta": "Vector2(202.6757, 162.61)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "PunchButton",
+        {}
+       ]
+      ],
+      "kids": [
+       {
+        "name": "main menu button",
+        "type": "UguiRect",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.5, 0.5)",
+         "anchor_max_u": "Vector2(0.5, 0.5)",
+         "anchored_position": "Vector2(1.0000153, 6.000019)",
+         "size_delta": "Vector2(105.4954, 382.3001)",
+         "pivot": "Vector2(0.5, 0.5)",
+         "local_scale": "Vector3(0.53851265, 0.5385126, 0.53851265)",
+         "local_rotation": "Quaternion(0.06704871, -0.28514597, -0.57865876, 0.7611507)"
+        },
+        "meta": {},
+        "comps": [
+         [
+          "PunchButton",
+          {}
+         ],
+         [
+          "UguiButton",
+          {
+           "normal_color": "Color(1.0, 1.0, 1.0, 1.0)",
+           "highlighted_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+           "pressed_color": "Color(0.78431374, 0.78431374, 0.78431374, 1.0)",
+           "selected_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+           "disabled_color": "Color(0.78431374, 0.78431374, 0.78431374, 0.5019608)",
+           "fade_duration": "0.1",
+           "interactable": "true",
+           "target_graphic": "NodePath(\"../Shop Item Button\")",
+           "persistent_calls": "Array[PackedStringArray]([PackedStringArray(\"/Canvas/Pause Menu/main menu button parent/main menu button\", \"UnityEngine.UI.Selectable\", \"Select\", \"\")])"
+          }
+         ],
+         [
+          "ShopItemTile",
+          {
+           "tile_item_image": "NodePath(\"../Shop Item Button\")",
+           "tile_text": "NodePath(\"../Text (TMP)\")"
+          }
+         ]
+        ],
+        "kids": [
+         {
+          "name": "Shop Item Button",
+          "type": "UguiImage",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.5, 0.5)",
+           "anchor_max_u": "Vector2(0.5, 0.5)",
+           "anchored_position": "Vector2(0.0, 0.0)",
+           "size_delta": "Vector2(80.0, 80.0)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "color": "Color(1.0, 0.4438746, 0.25, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "image_type": "0",
+           "fill_center": "true",
+           "ppu_multiplier": "0.23",
+           "texture": "@rounded_cube"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         },
+         {
+          "name": "Text (TMP)",
+          "type": "TmpText",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 0.0)",
+           "anchor_max_u": "Vector2(1.0, 1.0)",
+           "anchored_position": "Vector2(0.0, 0.0)",
+           "size_delta": "Vector2(333.5964, -326.3533)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "text": "\"MAIN MENU\"",
+           "font_id": "\"inconsolata_sdf\"",
+           "color": "Color(0.0, 0.0, 0.0, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "font_size": "52.3",
+           "auto_size": "true",
+           "font_size_min": "13.85",
+           "font_size_max": "25.0",
+           "bold": "true",
+           "italic": "false",
+           "h_align": "2",
+           "v_align": "512",
+           "character_spacing": "0.0",
+           "word_wrap": "true",
+           "kerning": "true",
+           "extra_padding": "false",
+           "margin": "Vector4(0.0, 0.0, -16.342983, 0.0)"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Other UI",
+    "type": "UguiRect",
+    "active": false,
+    "props": {
+     "anchor_min_u": "Vector2(0.0, 0.0)",
+     "anchor_max_u": "Vector2(1.0, 1.0)",
+     "anchored_position": "Vector2(0.0, 0.0)",
+     "size_delta": "Vector2(0.0, 0.0)",
+     "pivot": "Vector2(0.5, 0.5)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+    },
+    "meta": {},
+    "comps": [
+     [
+      "MenuOpener",
+      {
+       "objects": "Array[NodePath]([NodePath(\"../Score Counter\"), NodePath(\"../Coin Counter\")])",
+       "open_time": "0.3",
+       "wait_time": "0.1",
+       "target_size": "Vector3(1.0, 1.0, 1.0)"
+      }
+     ]
+    ],
+    "kids": [
+     {
+      "name": "Score Counter",
+      "type": "UguiRect",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 0.0)",
+       "anchor_max_u": "Vector2(0.5, 0.0)",
+       "anchored_position": "Vector2(-1.5258789e-05, 32.89795)",
+       "size_delta": "Vector2(191.659, 65.79602)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+      },
+      "meta": {},
+      "comps": [],
+      "kids": [
+       {
+        "name": "Counter",
+        "type": "UguiImage",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.0, 0.0)",
+         "anchor_max_u": "Vector2(1.0, 1.0)",
+         "anchored_position": "Vector2(5.2086945, 42.3)",
+         "size_delta": "Vector2(-65.798996, -8.02602)",
+         "pivot": "Vector2(0.5, 0.50000006)",
+         "local_scale": "Vector3(1.82, 1.82, 1.82)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+         "color": "Color(0.0, 0.0, 0.0, 0.6117647)",
+         "raycast_target": "false",
+         "graphic_enabled": "false",
+         "image_type": "1",
+         "fill_center": "true",
+         "ppu_multiplier": "0.52",
+         "texture": "@input_field_background",
+         "border": "Vector4(10, 10, 10, 10)",
+         "sprite_ppu": "2.0"
+        },
+        "meta": {},
+        "comps": [
+         [
+          "UguiContentSizeFitter",
+          {
+           "horizontal_fit": "2",
+           "vertical_fit": "2"
+          }
+         ],
+         [
+          "UguiLinearLayoutGroup",
+          {
+           "pad_left": "11",
+           "pad_right": "12",
+           "pad_top": "10",
+           "pad_bottom": "10",
+           "child_alignment": "4",
+           "vertical": "true",
+           "spacing": "0.0",
+           "force_expand": "[true, true]",
+           "control_size": "[true, true]",
+           "use_scale": "[true, true]",
+           "reverse_arrangement": "false"
+          }
+         ]
+        ],
+        "kids": [
+         {
+          "name": "Counter Text",
+          "type": "TmpText",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 1.0)",
+           "anchor_max_u": "Vector2(0.0, 1.0)",
+           "anchored_position": "Vector2(62.43, -28.885)",
+           "size_delta": "Vector2(102.86, 37.77)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "text": "\"00000\\n\"",
+           "font_id": "\"inconsolata_sdf\"",
+           "color": "Color(1.0, 1.0, 1.0, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "font_size": "36.0",
+           "auto_size": "false",
+           "font_size_min": "18.0",
+           "font_size_max": "72.0",
+           "bold": "false",
+           "italic": "false",
+           "h_align": "2",
+           "v_align": "512",
+           "character_spacing": "8.93",
+           "word_wrap": "true",
+           "kerning": "true",
+           "extra_padding": "false",
+           "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Coin Counter",
+      "type": "UguiRect",
+      "active": false,
+      "props": {
+       "anchor_min_u": "Vector2(1.0, 1.0)",
+       "anchor_max_u": "Vector2(1.0, 1.0)",
+       "anchored_position": "Vector2(-117.9, -112.8)",
+       "size_delta": "Vector2(191.659, 65.796)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+      },
+      "meta": {},
+      "comps": [],
+      "kids": [
+       {
+        "name": "Counter",
+        "type": "UguiImage",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(1.0, 0.5)",
+         "anchor_max_u": "Vector2(1.0, 0.5)",
+         "anchored_position": "Vector2(-5.5205994, 28.720022)",
+         "size_delta": "Vector2(127.86, 57.770004)",
+         "pivot": "Vector2(0.96, 0.97)",
+         "local_scale": "Vector3(1.5794414, 1.5794414, 1.5794414)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+         "color": "Color(0.0, 0.0, 0.0, 0.6117647)",
+         "raycast_target": "false",
+         "graphic_enabled": "false",
+         "image_type": "1",
+         "fill_center": "true",
+         "ppu_multiplier": "0.52",
+         "texture": "@input_field_background",
+         "border": "Vector4(10, 10, 10, 10)",
+         "sprite_ppu": "2.0"
+        },
+        "meta": {},
+        "comps": [
+         [
+          "UguiContentSizeFitter",
+          {
+           "horizontal_fit": "2",
+           "vertical_fit": "2"
+          }
+         ],
+         [
+          "UguiLinearLayoutGroup",
+          {
+           "pad_left": "11",
+           "pad_right": "14",
+           "pad_top": "10",
+           "pad_bottom": "10",
+           "child_alignment": "4",
+           "vertical": "true",
+           "spacing": "19.35",
+           "force_expand": "[true, true]",
+           "control_size": "[true, true]",
+           "use_scale": "[true, true]",
+           "reverse_arrangement": "false"
+          }
+         ]
+        ],
+        "kids": [
+         {
+          "name": "Counter Text",
+          "type": "TmpText",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 1.0)",
+           "anchor_max_u": "Vector2(0.0, 1.0)",
+           "anchored_position": "Vector2(62.43, -28.885)",
+           "size_delta": "Vector2(102.86, 37.77)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "text": "\"0\"",
+           "font_id": "\"inconsolata_sdf\"",
+           "color": "Color(1.0, 1.0, 1.0, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "font_size": "36.0",
+           "auto_size": "false",
+           "font_size_min": "18.0",
+           "font_size_max": "72.0",
+           "bold": "false",
+           "italic": "false",
+           "h_align": "4",
+           "v_align": "512",
+           "character_spacing": "8.93",
+           "word_wrap": "true",
+           "kerning": "true",
+           "extra_padding": "false",
+           "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Button",
+      "type": "UguiImage",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.0, 0.0)",
+       "anchor_max_u": "Vector2(1.0, 1.0)",
+       "anchored_position": "Vector2(0.0, -106.1692)",
+       "size_delta": "Vector2(0.0, -212.3384)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+       "color": "Color(1.0, 1.0, 1.0, 0.0)",
+       "raycast_target": "true",
+       "graphic_enabled": "true",
+       "image_type": "0",
+       "fill_center": "true",
+       "ppu_multiplier": "1.0"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "OnScreenButton",
+        {
+         "key": "\"w\""
+        }
+       ]
+      ],
+      "kids": []
+     },
+     {
+      "name": "Pause",
+      "type": "UguiRect",
+      "active": false,
+      "props": {
+       "anchor_min_u": "Vector2(0.0, 0.0)",
+       "anchor_max_u": "Vector2(1.0, 1.0)",
+       "anchored_position": "Vector2(0.0, 0.0)",
+       "size_delta": "Vector2(0.0, 0.0)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "PunchButton",
+        {}
+       ]
+      ],
+      "kids": [
+       {
+        "name": "Pause Button",
+        "type": "UguiRect",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.0, 1.0)",
+         "anchor_max_u": "Vector2(0.0, 1.0)",
+         "anchored_position": "Vector2(51.80005, -58.19995)",
+         "size_delta": "Vector2(167.2094, 163.4927)",
+         "pivot": "Vector2(0.5, 0.5)",
+         "local_scale": "Vector3(0.38694376, 0.47517407, 0.47517407)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.7071068, 0.7071068)"
+        },
+        "meta": {},
+        "comps": [
+         [
+          "PunchButton",
+          {}
+         ],
+         [
+          "UguiButton",
+          {
+           "normal_color": "Color(1.0, 1.0, 1.0, 1.0)",
+           "highlighted_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+           "pressed_color": "Color(0.78431374, 0.78431374, 0.78431374, 1.0)",
+           "selected_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+           "disabled_color": "Color(0.78431374, 0.78431374, 0.78431374, 0.5019608)",
+           "fade_duration": "0.1",
+           "interactable": "true",
+           "target_graphic": "NodePath(\"../Shop Item Button\")",
+           "persistent_calls": "Array[PackedStringArray]([PackedStringArray(\"/Canvas/Other UI/Pause/Pause Button\", \"UnityEngine.UI.Selectable\", \"Select\", \"\")])"
+          }
+         ],
+         [
+          "ShopItemTile",
+          {
+           "tile_item_image": "NodePath(\"../Shop Item Button\")",
+           "tile_text": "NodePath(\"../Text (TMP)\")"
+          }
+         ]
+        ],
+        "kids": [
+         {
+          "name": "Shop Item Button",
+          "type": "UguiImage",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.5, 0.5)",
+           "anchor_max_u": "Vector2(0.5, 0.5)",
+           "anchored_position": "Vector2(0.0, 0.0)",
+           "size_delta": "Vector2(80.0, 80.0)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "color": "Color(1.0, 0.4438746, 0.25, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "image_type": "0",
+           "fill_center": "true",
+           "ppu_multiplier": "0.23",
+           "texture": "@rounded_cube"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         },
+         {
+          "name": "Text (TMP)",
+          "type": "TmpText",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 0.0)",
+           "anchor_max_u": "Vector2(1.0, 1.0)",
+           "anchored_position": "Vector2(-9.900002, 0.0)",
+           "size_delta": "Vector2(-62.4144, -99.4487)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "text": "\"||\"",
+           "font_id": "\"inconsolata_sdf\"",
+           "color": "Color(0.0, 0.0, 0.0, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "font_size": "100.07",
+           "auto_size": "true",
+           "font_size_min": "13.85",
+           "font_size_max": "25.0",
+           "bold": "true",
+           "italic": "false",
+           "h_align": "2",
+           "v_align": "512",
+           "character_spacing": "12.37",
+           "word_wrap": "true",
+           "kerning": "true",
+           "extra_padding": "false",
+           "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Main Menu UI",
+    "type": "UguiRect",
+    "active": true,
+    "props": {
+     "anchor_min_u": "Vector2(0.0, 0.0)",
+     "anchor_max_u": "Vector2(1.0, 1.0)",
+     "anchored_position": "Vector2(0.0, 0.0)",
+     "size_delta": "Vector2(0.0, 0.0)",
+     "pivot": "Vector2(0.5, 0.5)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+    },
+    "meta": {},
+    "comps": [
+     [
+      "MenuOpener",
+      {
+       "objects": "Array[NodePath]([NodePath(\"../Header\"), NodePath(\"../Tap to Start\"), NodePath(\"../SHOP\"), NodePath(\"../LEADERBOARD\"), NodePath(\"../SETTING\"), NodePath(\"../Image\")])",
+       "open_time": "1.0",
+       "wait_time": "0.2",
+       "target_size": "Vector3(1.0, 1.0, 1.0)"
+      }
+     ]
+    ],
+    "kids": [
+     {
+      "name": "Header",
+      "type": "TmpText",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 1.0)",
+       "anchor_max_u": "Vector2(0.5, 1.0)",
+       "anchored_position": "Vector2(0.0, -135.0)",
+       "size_delta": "Vector2(431.0589, 152.026)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+       "text": "\"INFCUBE\"",
+       "font_id": "\"inconsolata_sdf\"",
+       "color": "Color(1.0, 1.0, 1.0, 1.0)",
+       "raycast_target": "true",
+       "graphic_enabled": "true",
+       "font_size": "36.72",
+       "auto_size": "true",
+       "font_size_min": "18.0",
+       "font_size_max": "200.0",
+       "bold": "true",
+       "italic": "false",
+       "h_align": "2",
+       "v_align": "512",
+       "character_spacing": "0.0",
+       "word_wrap": "true",
+       "kerning": "true",
+       "extra_padding": "false",
+       "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+      },
+      "meta": {},
+      "comps": [],
+      "kids": []
+     },
+     {
+      "name": "Tap to Start",
+      "type": "TmpText",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 0.5)",
+       "anchor_max_u": "Vector2(0.5, 0.5)",
+       "anchored_position": "Vector2(0.0, 297.99994)",
+       "size_delta": "Vector2(458.4669, 40.436188)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+       "text": "\"TAP TO START\"",
+       "font_id": "\"inconsolata_sdf\"",
+       "color": "Color(1.0, 1.0, 1.0, 1.0)",
+       "raycast_target": "true",
+       "graphic_enabled": "true",
+       "font_size": "36.72",
+       "auto_size": "true",
+       "font_size_min": "18.0",
+       "font_size_max": "200.0",
+       "bold": "true",
+       "italic": "false",
+       "h_align": "2",
+       "v_align": "512",
+       "character_spacing": "0.0",
+       "word_wrap": "true",
+       "kerning": "true",
+       "extra_padding": "false",
+       "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+      },
+      "meta": {},
+      "comps": [],
+      "kids": []
+     },
+     {
+      "name": "SHOP",
+      "type": "UguiRect",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 0.0)",
+       "anchor_max_u": "Vector2(0.5, 0.0)",
+       "anchored_position": "Vector2(-115.0, 126.0)",
+       "size_delta": "Vector2(177.29822, 182.9497)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, -0.70704776, 0.70716584)"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "UguiButton",
+        {
+         "normal_color": "Color(1.0, 1.0, 1.0, 1.0)",
+         "highlighted_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+         "pressed_color": "Color(0.78431374, 0.78431374, 0.78431374, 1.0)",
+         "selected_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+         "disabled_color": "Color(0.78431374, 0.78431374, 0.78431374, 0.5019608)",
+         "fade_duration": "0.1",
+         "interactable": "true",
+         "target_graphic": "NodePath(\"\")",
+         "persistent_calls": "Array[PackedStringArray]([PackedStringArray(\"/Canvas/Main Menu UI/SHOP\", \"button\", \"OnClick\", \"\")])"
+        }
+       ],
+       [
+        "OnScreenButton",
+        {
+         "key": "\"s\""
+        }
+       ],
+       [
+        "PunchButton",
+        {}
+       ]
+      ],
+      "kids": [
+       {
+        "name": "Text (TMP)",
+        "type": "UguiImage",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.0, 0.0)",
+         "anchor_max_u": "Vector2(1.0, 1.0)",
+         "anchored_position": "Vector2(0.0, 0.0)",
+         "size_delta": "Vector2(-75.0224, -91.2055)",
+         "pivot": "Vector2(0.5, 0.5)",
+         "local_scale": "Vector3(0.6, 0.6, 0.71723)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.7071068, 0.7071068)",
+         "color": "Color(1.0, 1.0, 1.0, 1.0)",
+         "raycast_target": "true",
+         "graphic_enabled": "true",
+         "image_type": "0",
+         "fill_center": "true",
+         "ppu_multiplier": "1.0",
+         "texture": "@shop_icon"
+        },
+        "meta": {},
+        "comps": [],
+        "kids": []
+       }
+      ]
+     },
+     {
+      "name": "LEADERBOARD",
+      "type": "UguiRect",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 0.0)",
+       "anchor_max_u": "Vector2(0.5, 0.0)",
+       "anchored_position": "Vector2(0.0, 125.99997)",
+       "size_delta": "Vector2(177.29822, 182.9497)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, -0.70704776, 0.70716584)"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "UguiButton",
+        {
+         "normal_color": "Color(1.0, 1.0, 1.0, 1.0)",
+         "highlighted_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+         "pressed_color": "Color(0.78431374, 0.78431374, 0.78431374, 1.0)",
+         "selected_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+         "disabled_color": "Color(0.78431374, 0.78431374, 0.78431374, 0.5019608)",
+         "fade_duration": "0.1",
+         "interactable": "true",
+         "target_graphic": "NodePath(\"\")",
+         "persistent_calls": "Array[PackedStringArray]([PackedStringArray(\"/Canvas/Main Menu UI/LEADERBOARD\", \"button\", \"OnClick\", \"\")])"
+        }
+       ],
+       [
+        "OnScreenButton",
+        {
+         "key": "\"l\""
+        }
+       ],
+       [
+        "PunchButton",
+        {}
+       ]
+      ],
+      "kids": [
+       {
+        "name": "Text (TMP)",
+        "type": "UguiImage",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.0, 0.0)",
+         "anchor_max_u": "Vector2(1.0, 1.0)",
+         "anchored_position": "Vector2(0.0, 0.0)",
+         "size_delta": "Vector2(-41.5059, -64.1704)",
+         "pivot": "Vector2(0.5, 0.5)",
+         "local_scale": "Vector3(0.6, 0.6, 0.71723)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.7071068, 0.7071068)",
+         "color": "Color(1.0, 1.0, 1.0, 1.0)",
+         "raycast_target": "true",
+         "graphic_enabled": "true",
+         "image_type": "0",
+         "fill_center": "true",
+         "ppu_multiplier": "1.0",
+         "texture": "@leaderboard"
+        },
+        "meta": {},
+        "comps": [],
+        "kids": []
+       }
+      ]
+     },
+     {
+      "name": "SETTING",
+      "type": "UguiRect",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 0.0)",
+       "anchor_max_u": "Vector2(0.5, 0.0)",
+       "anchored_position": "Vector2(115.0, 125.99997)",
+       "size_delta": "Vector2(177.29822, 182.9497)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, -0.70704776, 0.70716584)"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "UguiButton",
+        {
+         "normal_color": "Color(1.0, 1.0, 1.0, 1.0)",
+         "highlighted_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+         "pressed_color": "Color(0.78431374, 0.78431374, 0.78431374, 1.0)",
+         "selected_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+         "disabled_color": "Color(0.78431374, 0.78431374, 0.78431374, 0.5019608)",
+         "fade_duration": "0.1",
+         "interactable": "true",
+         "target_graphic": "NodePath(\"\")",
+         "persistent_calls": "Array[PackedStringArray]([PackedStringArray(\"/Canvas/Main Menu UI/SETTING\", \"button\", \"OnClick\", \"\")])"
+        }
+       ],
+       [
+        "OnScreenButton",
+        {
+         "key": "\"escape\""
+        }
+       ],
+       [
+        "PunchButton",
+        {}
+       ]
+      ],
+      "kids": [
+       {
+        "name": "Text (TMP)",
+        "type": "UguiImage",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.0, 0.0)",
+         "anchor_max_u": "Vector2(1.0, 1.0)",
+         "anchored_position": "Vector2(0.0, 0.0)",
+         "size_delta": "Vector2(16.0586, 12.7785)",
+         "pivot": "Vector2(0.5, 0.5)",
+         "local_scale": "Vector3(0.6, 0.6, 0.71723)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.7071068, 0.7071068)",
+         "color": "Color(1.0, 1.0, 1.0, 1.0)",
+         "raycast_target": "true",
+         "graphic_enabled": "true",
+         "image_type": "0",
+         "fill_center": "true",
+         "ppu_multiplier": "1.0",
+         "texture": "@settings"
+        },
+        "meta": {},
+        "comps": [],
+        "kids": []
+       }
+      ]
+     },
+     {
+      "name": "Image",
+      "type": "UguiImage",
+      "active": false,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 0.5)",
+       "anchor_max_u": "Vector2(0.5, 0.5)",
+       "anchored_position": "Vector2(0.0, 102.7147)",
+       "size_delta": "Vector2(846.4724, 828.4792)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+       "color": "Color(1.0, 1.0, 1.0, 0.0)",
+       "raycast_target": "true",
+       "graphic_enabled": "true",
+       "image_type": "0",
+       "fill_center": "true",
+       "ppu_multiplier": "1.0"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "OnScreenButton",
+        {
+         "key": "\"space\""
+        }
+       ]
+      ],
+      "kids": []
+     },
+     {
+      "name": "HighScroe Counter",
+      "type": "UguiRect",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 0.5)",
+       "anchor_max_u": "Vector2(0.5, 0.5)",
+       "anchored_position": "Vector2(0.0, 211.4)",
+       "size_delta": "Vector2(191.659, 65.79599)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.1237, 1.1237, 1.1237)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+      },
+      "meta": {},
+      "comps": [],
+      "kids": [
+       {
+        "name": "Counter",
+        "type": "UguiImage",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.5, 0.5)",
+         "anchor_max_u": "Vector2(0.5, 0.5)",
+         "anchored_position": "Vector2(76.1024, 27.151905)",
+         "size_delta": "Vector2(0.0, 57.770004)",
+         "pivot": "Vector2(0.96, 0.97)",
+         "local_scale": "Vector3(1.0, 1.0, 1.0)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+         "color": "Color(0.0, 0.0, 0.0, 0.6117647)",
+         "raycast_target": "false",
+         "graphic_enabled": "true",
+         "image_type": "1",
+         "fill_center": "true",
+         "ppu_multiplier": "0.52",
+         "texture": "@input_field_background",
+         "border": "Vector4(10, 10, 10, 10)",
+         "sprite_ppu": "2.0"
+        },
+        "meta": {},
+        "comps": [
+         [
+          "UguiContentSizeFitter",
+          {
+           "horizontal_fit": "2",
+           "vertical_fit": "0"
+          }
+         ],
+         [
+          "UguiLinearLayoutGroup",
+          {
+           "pad_left": "60",
+           "pad_right": "11",
+           "pad_top": "10",
+           "pad_bottom": "10",
+           "child_alignment": "2",
+           "vertical": "false",
+           "spacing": "12.79",
+           "force_expand": "[true, true]",
+           "control_size": "[true, true]",
+           "use_scale": "[true, true]",
+           "reverse_arrangement": "false"
+          }
+         ]
+        ],
+        "kids": [
+         {
+          "name": "Icon",
+          "type": "UguiRect",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 0.0)",
+           "anchor_max_u": "Vector2(0.0, 0.0)",
+           "anchored_position": "Vector2(0.0, 0.0)",
+           "size_delta": "Vector2(0.0, 0.0)",
+           "pivot": "Vector2(0.83, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": [
+           {
+            "name": "Icon",
+            "type": "UguiImage",
+            "active": true,
+            "props": {
+             "anchor_min_u": "Vector2(0.0, 0.5)",
+             "anchor_max_u": "Vector2(0.5, 0.5)",
+             "anchored_position": "Vector2(-23.7, 0.0)",
+             "size_delta": "Vector2(45.4, 38.9327)",
+             "pivot": "Vector2(0.5, 0.5)",
+             "local_scale": "Vector3(1.0, 1.0, 1.0)",
+             "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+             "color": "Color(1.0, 1.0, 1.0, 1.0)",
+             "raycast_target": "true",
+             "graphic_enabled": "true",
+             "image_type": "0",
+             "fill_center": "true",
+             "ppu_multiplier": "1.0",
+             "texture": "@crown"
+            },
+            "meta": {},
+            "comps": [],
+            "kids": []
+           }
+          ]
+         },
+         {
+          "name": "Counter Text",
+          "type": "TmpText",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 0.0)",
+           "anchor_max_u": "Vector2(0.0, 0.0)",
+           "anchored_position": "Vector2(0.0, 0.0)",
+           "size_delta": "Vector2(0.0, 0.0)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "text": "\"0000\\n\"",
+           "font_id": "\"inconsolata_sdf\"",
+           "color": "Color(1.0, 1.0, 1.0, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "font_size": "36.0",
+           "auto_size": "false",
+           "font_size_min": "18.0",
+           "font_size_max": "72.0",
+           "bold": "false",
+           "italic": "false",
+           "h_align": "4",
+           "v_align": "512",
+           "character_spacing": "8.93",
+           "word_wrap": "true",
+           "kerning": "true",
+           "extra_padding": "false",
+           "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Last Scrore",
+      "type": "UguiRect",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 0.5)",
+       "anchor_max_u": "Vector2(0.5, 0.5)",
+       "anchored_position": "Vector2(0.0, 129.4)",
+       "size_delta": "Vector2(191.659, 65.79599)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.1237, 1.1237, 1.1237)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+      },
+      "meta": {},
+      "comps": [],
+      "kids": [
+       {
+        "name": "Counter",
+        "type": "UguiImage",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.5, 0.5)",
+         "anchor_max_u": "Vector2(0.5, 0.5)",
+         "anchored_position": "Vector2(76.1024, 27.151905)",
+         "size_delta": "Vector2(0.0, 57.770004)",
+         "pivot": "Vector2(0.96, 0.97)",
+         "local_scale": "Vector3(1.0, 1.0, 1.0)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+         "color": "Color(0.0, 0.0, 0.0, 0.6117647)",
+         "raycast_target": "false",
+         "graphic_enabled": "true",
+         "image_type": "1",
+         "fill_center": "true",
+         "ppu_multiplier": "0.52",
+         "texture": "@input_field_background",
+         "border": "Vector4(10, 10, 10, 10)",
+         "sprite_ppu": "2.0"
+        },
+        "meta": {},
+        "comps": [
+         [
+          "UguiContentSizeFitter",
+          {
+           "horizontal_fit": "2",
+           "vertical_fit": "0"
+          }
+         ],
+         [
+          "UguiLinearLayoutGroup",
+          {
+           "pad_left": "60",
+           "pad_right": "11",
+           "pad_top": "10",
+           "pad_bottom": "10",
+           "child_alignment": "2",
+           "vertical": "false",
+           "spacing": "12.79",
+           "force_expand": "[true, true]",
+           "control_size": "[true, true]",
+           "use_scale": "[true, true]",
+           "reverse_arrangement": "false"
+          }
+         ]
+        ],
+        "kids": [
+         {
+          "name": "Icon",
+          "type": "UguiRect",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 0.0)",
+           "anchor_max_u": "Vector2(0.0, 0.0)",
+           "anchored_position": "Vector2(0.0, 0.0)",
+           "size_delta": "Vector2(0.0, 0.0)",
+           "pivot": "Vector2(0.83, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": [
+           {
+            "name": "Icon",
+            "type": "TmpText",
+            "active": true,
+            "props": {
+             "anchor_min_u": "Vector2(0.0, 0.5)",
+             "anchor_max_u": "Vector2(0.5, 0.5)",
+             "anchored_position": "Vector2(-22.7, 0.0)",
+             "size_delta": "Vector2(45.4, 42.9486)",
+             "pivot": "Vector2(0.5, 0.5)",
+             "local_scale": "Vector3(1.0, 1.0, 1.0)",
+             "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+             "text": "\"LAST\\nSCORE\"",
+             "font_id": "\"liberation_sans_sdf\"",
+             "color": "Color(1.0, 1.0, 1.0, 1.0)",
+             "raycast_target": "true",
+             "graphic_enabled": "true",
+             "font_size": "20.0",
+             "auto_size": "true",
+             "font_size_min": "12.0",
+             "font_size_max": "72.0",
+             "bold": "true",
+             "italic": "false",
+             "h_align": "2",
+             "v_align": "512",
+             "character_spacing": "0.0",
+             "word_wrap": "true",
+             "kerning": "true",
+             "extra_padding": "false",
+             "margin": "Vector4(-3.7896423, 0.0, 0.0, 0.0)"
+            },
+            "meta": {},
+            "comps": [],
+            "kids": []
+           }
+          ]
+         },
+         {
+          "name": "Counter Text",
+          "type": "TmpText",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 0.0)",
+           "anchor_max_u": "Vector2(0.0, 0.0)",
+           "anchored_position": "Vector2(0.0, 0.0)",
+           "size_delta": "Vector2(0.0, 0.0)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "text": "\"0000\\n\"",
+           "font_id": "\"inconsolata_sdf\"",
+           "color": "Color(1.0, 1.0, 1.0, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "font_size": "36.0",
+           "auto_size": "false",
+           "font_size_min": "18.0",
+           "font_size_max": "72.0",
+           "bold": "false",
+           "italic": "false",
+           "h_align": "4",
+           "v_align": "512",
+           "character_spacing": "8.93",
+           "word_wrap": "true",
+           "kerning": "true",
+           "extra_padding": "false",
+           "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Transition",
+    "type": "UguiImage",
+    "active": false,
+    "props": {
+     "anchor_min_u": "Vector2(0.0, 0.0)",
+     "anchor_max_u": "Vector2(1.0, 1.0)",
+     "anchored_position": "Vector2(0.0, 0.0)",
+     "size_delta": "Vector2(1445.645, 1240.0002)",
+     "pivot": "Vector2(0.5, 0.5)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+     "color": "Color(0.0, 0.0, 0.0, 1.0)",
+     "raycast_target": "true",
+     "graphic_enabled": "true",
+     "image_type": "1",
+     "fill_center": "true",
+     "ppu_multiplier": "1.0",
+     "texture": "@background",
+     "border": "Vector4(10, 10, 10, 10)",
+     "sprite_ppu": "2.0"
+    },
+    "meta": {},
+    "comps": [],
+    "kids": []
+   },
+   {
+    "name": "Auth",
+    "type": "UguiImage",
+    "active": true,
+    "props": {
+     "anchor_min_u": "Vector2(0.5, 0.5)",
+     "anchor_max_u": "Vector2(0.5, 0.5)",
+     "anchored_position": "Vector2(3.283, 10.9435)",
+     "size_delta": "Vector2(318.1779, 243.4893)",
+     "pivot": "Vector2(0.5, 0.5)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+     "color": "Color(1.0, 1.0, 1.0, 0.90588236)",
+     "raycast_target": "true",
+     "graphic_enabled": "true",
+     "image_type": "1",
+     "fill_center": "true",
+     "ppu_multiplier": "0.5",
+     "texture": "@background",
+     "border": "Vector4(10, 10, 10, 10)",
+     "sprite_ppu": "2.0"
+    },
+    "meta": {},
+    "comps": [],
+    "kids": [
+     {
+      "name": "Username",
+      "type": "UguiImage",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 1.0)",
+       "anchor_max_u": "Vector2(0.5, 1.0)",
+       "anchored_position": "Vector2(0.0, -50.0)",
+       "size_delta": "Vector2(253.0325, 33.721497)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+       "color": "Color(1.0, 1.0, 1.0, 1.0)",
+       "raycast_target": "true",
+       "graphic_enabled": "true",
+       "image_type": "1",
+       "fill_center": "true",
+       "ppu_multiplier": "1.0",
+       "texture": "@input_field_background",
+       "border": "Vector4(10, 10, 10, 10)",
+       "sprite_ppu": "2.0"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "TmpInputField",
+        {
+         "normal_color": "Color(1.0, 1.0, 1.0, 1.0)",
+         "highlighted_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+         "pressed_color": "Color(0.78431374, 0.78431374, 0.78431374, 1.0)",
+         "selected_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+         "disabled_color": "Color(0.78431374, 0.78431374, 0.78431374, 0.5019608)",
+         "fade_duration": "0.1",
+         "interactable": "true",
+         "target_graphic": "NodePath(\"..\")",
+         "text_viewport": "NodePath(\"../Text Area\")",
+         "text_component": "NodePath(\"../Text Area/Text\")",
+         "placeholder": "NodePath(\"../Text Area/Placeholder\")",
+         "caret_blink_rate": "0.85",
+         "caret_width": "1.0",
+         "custom_caret_color": "false",
+         "caret_color": "Color(0.19607843, 0.19607843, 0.19607843, 1.0)",
+         "selection_color": "Color(0.65882355, 0.80784315, 1.0, 0.7529412)",
+         "on_focus_select_all": "true"
+        }
+       ]
+      ],
+      "kids": [
+       {
+        "name": "Text Area",
+        "type": "UguiRect",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.0, 0.0)",
+         "anchor_max_u": "Vector2(1.0, 1.0)",
+         "anchored_position": "Vector2(0.0, -0.5)",
+         "size_delta": "Vector2(-20.0, -13.0)",
+         "pivot": "Vector2(0.5, 0.5)",
+         "local_scale": "Vector3(1.0, 1.0, 1.0)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+        },
+        "meta": {},
+        "comps": [
+         [
+          "UguiMask",
+          {
+           "sprite_mask": "false",
+           "padding": "Vector4(-8.0, -5.0, -8.0, -5.0)"
+          }
+         ]
+        ],
+        "kids": [
+         {
+          "name": "Placeholder",
+          "type": "TmpText",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 0.0)",
+           "anchor_max_u": "Vector2(1.0, 1.0)",
+           "anchored_position": "Vector2(0.0, 0.0)",
+           "size_delta": "Vector2(0.0, 0.0)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "text": "\"Enter Username...\"",
+           "font_id": "\"liberation_sans_sdf\"",
+           "color": "Color(0.19607843, 0.19607843, 0.19607843, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "font_size": "20.0",
+           "auto_size": "false",
+           "font_size_min": "18.0",
+           "font_size_max": "72.0",
+           "bold": "false",
+           "italic": "true",
+           "h_align": "1",
+           "v_align": "256",
+           "character_spacing": "0.0",
+           "word_wrap": "false",
+           "kerning": "true",
+           "extra_padding": "true",
+           "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+          },
+          "meta": {
+           "ignore_layout": "true"
+          },
+          "comps": [],
+          "kids": []
+         },
+         {
+          "name": "Text",
+          "type": "TmpText",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 0.0)",
+           "anchor_max_u": "Vector2(1.0, 1.0)",
+           "anchored_position": "Vector2(0.0, 0.0)",
+           "size_delta": "Vector2(0.0, 0.0)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "text": "\"​\"",
+           "font_id": "\"liberation_sans_sdf\"",
+           "color": "Color(0.050314426, 0.050314426, 0.050314426, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "font_size": "20.0",
+           "auto_size": "false",
+           "font_size_min": "18.0",
+           "font_size_max": "72.0",
+           "bold": "false",
+           "italic": "false",
+           "h_align": "1",
+           "v_align": "256",
+           "character_spacing": "0.0",
+           "word_wrap": "false",
+           "kerning": "true",
+           "extra_padding": "true",
+           "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Password",
+      "type": "UguiImage",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 1.0)",
+       "anchor_max_u": "Vector2(0.5, 1.0)",
+       "anchored_position": "Vector2(0.0, -91.13925)",
+       "size_delta": "Vector2(253.0325, 33.721497)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+       "color": "Color(1.0, 1.0, 1.0, 1.0)",
+       "raycast_target": "true",
+       "graphic_enabled": "true",
+       "image_type": "1",
+       "fill_center": "true",
+       "ppu_multiplier": "1.0",
+       "texture": "@input_field_background",
+       "border": "Vector4(10, 10, 10, 10)",
+       "sprite_ppu": "2.0"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "TmpInputField",
+        {
+         "normal_color": "Color(1.0, 1.0, 1.0, 1.0)",
+         "highlighted_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+         "pressed_color": "Color(0.78431374, 0.78431374, 0.78431374, 1.0)",
+         "selected_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+         "disabled_color": "Color(0.78431374, 0.78431374, 0.78431374, 0.5019608)",
+         "fade_duration": "0.1",
+         "interactable": "true",
+         "target_graphic": "NodePath(\"..\")",
+         "text_viewport": "NodePath(\"../Text Area\")",
+         "text_component": "NodePath(\"../Text Area/Text\")",
+         "placeholder": "NodePath(\"../Text Area/Placeholder\")",
+         "caret_blink_rate": "0.85",
+         "caret_width": "1.0",
+         "custom_caret_color": "false",
+         "caret_color": "Color(0.19607843, 0.19607843, 0.19607843, 1.0)",
+         "selection_color": "Color(0.65882355, 0.80784315, 1.0, 0.7529412)",
+         "on_focus_select_all": "true"
+        }
+       ]
+      ],
+      "kids": [
+       {
+        "name": "Text Area",
+        "type": "UguiRect",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.0, 0.0)",
+         "anchor_max_u": "Vector2(1.0, 1.0)",
+         "anchored_position": "Vector2(0.0, -0.5)",
+         "size_delta": "Vector2(-20.0, -13.0)",
+         "pivot": "Vector2(0.5, 0.5)",
+         "local_scale": "Vector3(1.0, 1.0, 1.0)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+        },
+        "meta": {},
+        "comps": [
+         [
+          "UguiMask",
+          {
+           "sprite_mask": "false",
+           "padding": "Vector4(-8.0, -5.0, -8.0, -5.0)"
+          }
+         ]
+        ],
+        "kids": [
+         {
+          "name": "Placeholder",
+          "type": "TmpText",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 0.0)",
+           "anchor_max_u": "Vector2(1.0, 1.0)",
+           "anchored_position": "Vector2(0.0, 0.0)",
+           "size_delta": "Vector2(0.0, 0.0)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "text": "\"Enter Password...\"",
+           "font_id": "\"liberation_sans_sdf\"",
+           "color": "Color(0.19607843, 0.19607843, 0.19607843, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "font_size": "20.0",
+           "auto_size": "false",
+           "font_size_min": "18.0",
+           "font_size_max": "72.0",
+           "bold": "false",
+           "italic": "true",
+           "h_align": "1",
+           "v_align": "256",
+           "character_spacing": "0.0",
+           "word_wrap": "false",
+           "kerning": "true",
+           "extra_padding": "true",
+           "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+          },
+          "meta": {
+           "ignore_layout": "true"
+          },
+          "comps": [],
+          "kids": []
+         },
+         {
+          "name": "Text",
+          "type": "TmpText",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 0.0)",
+           "anchor_max_u": "Vector2(1.0, 1.0)",
+           "anchored_position": "Vector2(0.0, 0.0)",
+           "size_delta": "Vector2(0.0, 0.0)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "text": "\"​\"",
+           "font_id": "\"liberation_sans_sdf\"",
+           "color": "Color(0.050314426, 0.050314426, 0.050314426, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "font_size": "20.0",
+           "auto_size": "false",
+           "font_size_min": "18.0",
+           "font_size_max": "72.0",
+           "bold": "false",
+           "italic": "false",
+           "h_align": "1",
+           "v_align": "256",
+           "character_spacing": "0.0",
+           "word_wrap": "false",
+           "kerning": "true",
+           "extra_padding": "true",
+           "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Login",
+      "type": "UguiImage",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(1.0, 0.0)",
+       "anchor_max_u": "Vector2(1.0, 0.0)",
+       "anchored_position": "Vector2(-106.3, 75.7)",
+       "size_delta": "Vector2(89.1579, 45.6755)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+       "color": "Color(1.0, 1.0, 1.0, 1.0)",
+       "raycast_target": "true",
+       "graphic_enabled": "true",
+       "image_type": "1",
+       "fill_center": "true",
+       "ppu_multiplier": "1.0",
+       "texture": "@ui_sprite",
+       "border": "Vector4(10, 10, 10, 10)",
+       "sprite_ppu": "2.0"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "UguiButton",
+        {
+         "normal_color": "Color(1.0, 1.0, 1.0, 1.0)",
+         "highlighted_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+         "pressed_color": "Color(0.78431374, 0.78431374, 0.78431374, 1.0)",
+         "selected_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+         "disabled_color": "Color(0.78431374, 0.78431374, 0.78431374, 0.5019608)",
+         "fade_duration": "0.1",
+         "interactable": "true",
+         "target_graphic": "NodePath(\"..\")",
+         "persistent_calls": "Array[PackedStringArray]([PackedStringArray(\"/Connection Manager\", \"Auth\", \"OnLoginButton\", \"\")])"
+        }
+       ]
+      ],
+      "kids": [
+       {
+        "name": "Text (TMP)",
+        "type": "TmpText",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.0, 0.0)",
+         "anchor_max_u": "Vector2(1.0, 1.0)",
+         "anchored_position": "Vector2(0.0, 0.0)",
+         "size_delta": "Vector2(0.0, 0.0)",
+         "pivot": "Vector2(0.5, 0.5)",
+         "local_scale": "Vector3(1.0, 1.0, 1.0)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+         "text": "\"Login\\n\"",
+         "font_id": "\"liberation_sans_sdf\"",
+         "color": "Color(0.19607843, 0.19607843, 0.19607843, 1.0)",
+         "raycast_target": "true",
+         "graphic_enabled": "true",
+         "font_size": "20.0",
+         "auto_size": "false",
+         "font_size_min": "18.0",
+         "font_size_max": "72.0",
+         "bold": "false",
+         "italic": "false",
+         "h_align": "2",
+         "v_align": "512",
+         "character_spacing": "0.0",
+         "word_wrap": "true",
+         "kerning": "true",
+         "extra_padding": "false",
+         "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+        },
+        "meta": {},
+        "comps": [],
+        "kids": []
+       }
+      ]
+     },
+     {
+      "name": "Register",
+      "type": "UguiImage",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.0, 0.0)",
+       "anchor_max_u": "Vector2(0.0, 0.0)",
+       "anchored_position": "Vector2(90.57879, 75.0)",
+       "size_delta": "Vector2(89.1579, 45.6755)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+       "color": "Color(1.0, 1.0, 1.0, 1.0)",
+       "raycast_target": "true",
+       "graphic_enabled": "true",
+       "image_type": "1",
+       "fill_center": "true",
+       "ppu_multiplier": "1.0",
+       "texture": "@ui_sprite",
+       "border": "Vector4(10, 10, 10, 10)",
+       "sprite_ppu": "2.0"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "UguiButton",
+        {
+         "normal_color": "Color(1.0, 1.0, 1.0, 1.0)",
+         "highlighted_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+         "pressed_color": "Color(0.78431374, 0.78431374, 0.78431374, 1.0)",
+         "selected_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+         "disabled_color": "Color(0.78431374, 0.78431374, 0.78431374, 0.5019608)",
+         "fade_duration": "0.1",
+         "interactable": "true",
+         "target_graphic": "NodePath(\"..\")",
+         "persistent_calls": "Array[PackedStringArray]([PackedStringArray(\"/Connection Manager\", \"Auth\", \"OnRegisterButton\", \"\")])"
+        }
+       ]
+      ],
+      "kids": [
+       {
+        "name": "Text (TMP)",
+        "type": "TmpText",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.0, 0.0)",
+         "anchor_max_u": "Vector2(1.0, 1.0)",
+         "anchored_position": "Vector2(0.0, 0.0)",
+         "size_delta": "Vector2(0.0, 0.0)",
+         "pivot": "Vector2(0.5, 0.5)",
+         "local_scale": "Vector3(1.0, 1.0, 1.0)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+         "text": "\"Register\"",
+         "font_id": "\"liberation_sans_sdf\"",
+         "color": "Color(0.19607843, 0.19607843, 0.19607843, 1.0)",
+         "raycast_target": "true",
+         "graphic_enabled": "true",
+         "font_size": "20.0",
+         "auto_size": "false",
+         "font_size_min": "18.0",
+         "font_size_max": "72.0",
+         "bold": "false",
+         "italic": "false",
+         "h_align": "2",
+         "v_align": "512",
+         "character_spacing": "0.0",
+         "word_wrap": "true",
+         "kerning": "true",
+         "extra_padding": "false",
+         "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+        },
+        "meta": {},
+        "comps": [],
+        "kids": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "Leaderboard UI": {
+  "name": "Leaderboard UI",
+  "type": "UguiRect",
+  "active": false,
+  "props": {
+   "anchor_min_u": "Vector2(0.0, 0.0)",
+   "anchor_max_u": "Vector2(0.0, 0.0)",
+   "anchored_position": "Vector2(0.0, 0.0)",
+   "size_delta": "Vector2(0.0, 0.0)",
+   "pivot": "Vector2(0.0, 0.0)",
+   "local_scale": "Vector3(0.0, 0.0, 0.0)",
+   "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+  },
+  "meta": {},
+  "comps": [
+   [
+    "LeaderboardManager",
+    {
+     "leaderboard_id": "\"InfCube_Leaderboard\"",
+     "players_per_page": "25",
+     "item_scene": "!leaderboard_item",
+     "item_container": "NodePath(\"../Items/Viewport/Content\")",
+     "page_text": "NodePath(\"../Page Counter/Counter/Counter Text\")"
+    }
+   ]
+  ],
+  "kids": [
+   {
+    "name": "Page Counter",
+    "type": "UguiRect",
+    "active": true,
+    "props": {
+     "anchor_min_u": "Vector2(0.5, 0.0)",
+     "anchor_max_u": "Vector2(0.5, 0.0)",
+     "anchored_position": "Vector2(0.0, -1.0)",
+     "size_delta": "Vector2(100.0, 100.0)",
+     "pivot": "Vector2(0.5, 0.5)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+    },
+    "meta": {},
+    "comps": [],
+    "kids": [
+     {
+      "name": "Counter",
+      "type": "UguiImage",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.0, 0.0)",
+       "anchor_max_u": "Vector2(1.0, 1.0)",
+       "anchored_position": "Vector2(5.2086945, 42.3)",
+       "size_delta": "Vector2(25.86, -42.23)",
+       "pivot": "Vector2(0.5, 0.50000006)",
+       "local_scale": "Vector3(1.82, 1.82, 1.82)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+       "color": "Color(0.0, 0.0, 0.0, 0.6117647)",
+       "raycast_target": "false",
+       "graphic_enabled": "false",
+       "image_type": "1",
+       "fill_center": "true",
+       "ppu_multiplier": "0.52",
+       "texture": "@input_field_background",
+       "border": "Vector4(10, 10, 10, 10)",
+       "sprite_ppu": "2.0"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "UguiContentSizeFitter",
+        {
+         "horizontal_fit": "2",
+         "vertical_fit": "2"
+        }
+       ],
+       [
+        "UguiLinearLayoutGroup",
+        {
+         "pad_left": "11",
+         "pad_right": "12",
+         "pad_top": "10",
+         "pad_bottom": "10",
+         "child_alignment": "4",
+         "vertical": "true",
+         "spacing": "0.0",
+         "force_expand": "[true, true]",
+         "control_size": "[true, true]",
+         "use_scale": "[true, true]",
+         "reverse_arrangement": "false"
+        }
+       ]
+      ],
+      "kids": [
+       {
+        "name": "Counter Text",
+        "type": "TmpText",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.0, 1.0)",
+         "anchor_max_u": "Vector2(0.0, 1.0)",
+         "anchored_position": "Vector2(62.43, -28.885)",
+         "size_delta": "Vector2(102.86, 37.77)",
+         "pivot": "Vector2(0.5, 0.5)",
+         "local_scale": "Vector3(1.0, 1.0, 1.0)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+         "text": "\"00000\\n\"",
+         "font_id": "\"inconsolata_sdf\"",
+         "color": "Color(1.0, 1.0, 1.0, 1.0)",
+         "raycast_target": "true",
+         "graphic_enabled": "true",
+         "font_size": "36.0",
+         "auto_size": "false",
+         "font_size_min": "18.0",
+         "font_size_max": "72.0",
+         "bold": "false",
+         "italic": "false",
+         "h_align": "2",
+         "v_align": "512",
+         "character_spacing": "8.93",
+         "word_wrap": "true",
+         "kerning": "true",
+         "extra_padding": "false",
+         "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+        },
+        "meta": {},
+        "comps": [],
+        "kids": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Items",
+    "type": "UguiImage",
+    "active": true,
+    "props": {
+     "anchor_min_u": "Vector2(0.5, 0.5)",
+     "anchor_max_u": "Vector2(0.5, 0.5)",
+     "anchored_position": "Vector2(0.0, 0.0)",
+     "size_delta": "Vector2(455.137, 655.052)",
+     "pivot": "Vector2(0.5, 0.5)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+     "color": "Color(0.0, 0.0, 0.0, 0.70980394)",
+     "raycast_target": "true",
+     "graphic_enabled": "true",
+     "image_type": "1",
+     "fill_center": "true",
+     "ppu_multiplier": "1.0",
+     "texture": "@background",
+     "border": "Vector4(10, 10, 10, 10)",
+     "sprite_ppu": "2.0"
+    },
+    "meta": {},
+    "comps": [
+     [
+      "UguiScrollRect",
+      {
+       "content": "NodePath(\"../Viewport/Content\")",
+       "viewport": "NodePath(\"../Viewport\")",
+       "horizontal": "false",
+       "vertical": "true",
+       "elasticity": "0.1",
+       "inertia": "true",
+       "deceleration_rate": "0.135",
+       "scroll_sensitivity": "1.0",
+       "horizontal_scrollbar": "NodePath(\"../Scrollbar Horizontal\")",
+       "horizontal_scrollbar_spacing": "-3.0"
+      }
+     ]
+    ],
+    "kids": [
+     {
+      "name": "Viewport",
+      "type": "UguiImage",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.0, 0.0)",
+       "anchor_max_u": "Vector2(1.0, 1.0)",
+       "anchored_position": "Vector2(0.0, 0.0)",
+       "size_delta": "Vector2(0.0, -652.0)",
+       "pivot": "Vector2(0.0, 1.0)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+       "color": "Color(1.0, 1.0, 1.0, 1.0)",
+       "raycast_target": "true",
+       "graphic_enabled": "true",
+       "image_type": "1",
+       "fill_center": "true",
+       "ppu_multiplier": "1.0",
+       "texture": "@ui_mask",
+       "border": "Vector4(10, 10, 10, 10)",
+       "sprite_ppu": "2.0"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "UguiMask",
+        {
+         "sprite_mask": "true"
+        }
+       ]
+      ],
+      "kids": [
+       {
+        "name": "Content",
+        "type": "UguiRect",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.0, 0.0)",
+         "anchor_max_u": "Vector2(1.0, 1.0)",
+         "anchored_position": "Vector2(0.0, 0.0)",
+         "size_delta": "Vector2(0.0, 0.0)",
+         "pivot": "Vector2(0.0, 1.0)",
+         "local_scale": "Vector3(1.0, 1.0, 1.0)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+        },
+        "meta": {},
+        "comps": [
+         [
+          "UguiContentSizeFitter",
+          {
+           "horizontal_fit": "0",
+           "vertical_fit": "0"
+          }
+         ],
+         [
+          "UguiLinearLayoutGroup",
+          {
+           "pad_left": "50",
+           "pad_right": "50",
+           "pad_top": "50",
+           "pad_bottom": "50",
+           "child_alignment": "4",
+           "vertical": "true",
+           "spacing": "10.0",
+           "force_expand": "[true, true]",
+           "control_size": "[true, true]",
+           "use_scale": "[true, true]",
+           "reverse_arrangement": "false"
+          }
+         ]
+        ],
+        "kids": []
+       }
+      ]
+     },
+     {
+      "name": "Scrollbar Horizontal",
+      "type": "UguiImage",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.0, 1.0)",
+       "anchor_max_u": "Vector2(0.0, 1.0)",
+       "anchored_position": "Vector2(0.0, 0.0)",
+       "size_delta": "Vector2(11.5926, 655.0)",
+       "pivot": "Vector2(0.0, 1.0)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+       "color": "Color(1.0, 1.0, 1.0, 0.0)",
+       "raycast_target": "true",
+       "graphic_enabled": "true",
+       "image_type": "1",
+       "fill_center": "true",
+       "ppu_multiplier": "1.0",
+       "texture": "@background",
+       "border": "Vector4(10, 10, 10, 10)",
+       "sprite_ppu": "2.0"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "UguiScrollbar",
+        {
+         "normal_color": "Color(0.97304577, 0.97304577, 0.97304577, 1.0)",
+         "highlighted_color": "Color(0.832884, 0.832884, 0.832884, 1.0)",
+         "pressed_color": "Color(0.78431374, 0.78431374, 0.78431374, 1.0)",
+         "selected_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+         "disabled_color": "Color(0.78431374, 0.78431374, 0.78431374, 0.5019608)",
+         "fade_duration": "0.1",
+         "interactable": "true",
+         "target_graphic": "NodePath(\"../Sliding Area/Handle\")",
+         "handle": "NodePath(\"../Sliding Area/Handle\")",
+         "direction": "3",
+         "bar_size": "0.99999994",
+         "value": "0.0"
+        }
+       ]
+      ],
+      "kids": [
+       {
+        "name": "Sliding Area",
+        "type": "UguiRect",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.0, 0.0)",
+         "anchor_max_u": "Vector2(1.0, 1.0)",
+         "anchored_position": "Vector2(0.0, 0.0)",
+         "size_delta": "Vector2(-20.0, -20.0)",
+         "pivot": "Vector2(0.5, 0.5)",
+         "local_scale": "Vector3(1.0, 1.0, 1.0)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+        },
+        "meta": {},
+        "comps": [],
+        "kids": [
+         {
+          "name": "Handle",
+          "type": "UguiImage",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 5.9604645e-08)",
+           "anchor_max_u": "Vector2(1.0, 1.0)",
+           "anchored_position": "Vector2(0.0, 0.0)",
+           "size_delta": "Vector2(20.0, 20.0)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "color": "Color(1.0, 1.0, 1.0, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "image_type": "1",
+           "fill_center": "true",
+           "ppu_multiplier": "1.0",
+           "texture": "@ui_sprite",
+           "border": "Vector4(10, 10, 10, 10)",
+           "sprite_ppu": "2.0"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Test Add",
+    "type": "UguiImage",
+    "active": true,
+    "props": {
+     "anchor_min_u": "Vector2(0.5, 0.5)",
+     "anchor_max_u": "Vector2(0.5, 0.5)",
+     "anchored_position": "Vector2(0.0, 487.0)",
+     "size_delta": "Vector2(160.0, 30.0)",
+     "pivot": "Vector2(0.5, 0.5)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+     "color": "Color(1.0, 1.0, 1.0, 1.0)",
+     "raycast_target": "true",
+     "graphic_enabled": "true",
+     "image_type": "1",
+     "fill_center": "true",
+     "ppu_multiplier": "1.0",
+     "texture": "@ui_sprite",
+     "border": "Vector4(10, 10, 10, 10)",
+     "sprite_ppu": "2.0"
+    },
+    "meta": {},
+    "comps": [
+     [
+      "UguiButton",
+      {
+       "normal_color": "Color(1.0, 1.0, 1.0, 1.0)",
+       "highlighted_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+       "pressed_color": "Color(0.78431374, 0.78431374, 0.78431374, 1.0)",
+       "selected_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+       "disabled_color": "Color(0.78431374, 0.78431374, 0.78431374, 0.5019608)",
+       "fade_duration": "0.1",
+       "interactable": "true",
+       "target_graphic": "NodePath(\"..\")",
+       "persistent_calls": "Array[PackedStringArray]([PackedStringArray(\"null\", \"LeaderboardManager\", \"AddPlayerScore\", \"10\")])"
+      }
+     ]
+    ],
+    "kids": [
+     {
+      "name": "Text (TMP)",
+      "type": "TmpText",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.0, 0.0)",
+       "anchor_max_u": "Vector2(1.0, 1.0)",
+       "anchored_position": "Vector2(0.0, 0.0)",
+       "size_delta": "Vector2(0.0, 0.0)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+       "text": "\"Button\"",
+       "font_id": "\"liberation_sans_sdf\"",
+       "color": "Color(0.19607843, 0.19607843, 0.19607843, 1.0)",
+       "raycast_target": "true",
+       "graphic_enabled": "true",
+       "font_size": "24.0",
+       "auto_size": "false",
+       "font_size_min": "18.0",
+       "font_size_max": "72.0",
+       "bold": "false",
+       "italic": "false",
+       "h_align": "2",
+       "v_align": "512",
+       "character_spacing": "0.0",
+       "word_wrap": "true",
+       "kerning": "true",
+       "extra_padding": "false",
+       "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+      },
+      "meta": {},
+      "comps": [],
+      "kids": []
+     }
+    ]
+   }
+  ]
+ },
+ "Shop UI": {
+  "name": "Shop UI",
+  "type": "UguiRect",
+  "active": false,
+  "props": {
+   "anchor_min_u": "Vector2(0.0, 0.0)",
+   "anchor_max_u": "Vector2(0.0, 0.0)",
+   "anchored_position": "Vector2(0.0, 0.0)",
+   "size_delta": "Vector2(0.0, 0.0)",
+   "pivot": "Vector2(0.0, 0.0)",
+   "local_scale": "Vector3(0.0, 0.0, 0.0)",
+   "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+  },
+  "meta": {},
+  "comps": [],
+  "kids": [
+   {
+    "name": "Currency Counter",
+    "type": "UguiRect",
+    "active": true,
+    "props": {
+     "anchor_min_u": "Vector2(1.0, 1.0)",
+     "anchor_max_u": "Vector2(1.0, 1.0)",
+     "anchored_position": "Vector2(-113.0, -62.0)",
+     "size_delta": "Vector2(191.659, 65.79602)",
+     "pivot": "Vector2(0.5, 0.5)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+    },
+    "meta": {},
+    "comps": [],
+    "kids": [
+     {
+      "name": "Counter",
+      "type": "UguiImage",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.5, 0.5)",
+       "anchor_max_u": "Vector2(0.5, 0.5)",
+       "anchored_position": "Vector2(76.1024, 27.151905)",
+       "size_delta": "Vector2(102.65, 57.770004)",
+       "pivot": "Vector2(0.96, 0.97)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+       "color": "Color(0.0, 0.0, 0.0, 0.6117647)",
+       "raycast_target": "false",
+       "graphic_enabled": "true",
+       "image_type": "1",
+       "fill_center": "true",
+       "ppu_multiplier": "0.52",
+       "texture": "@input_field_background",
+       "border": "Vector4(10, 10, 10, 10)",
+       "sprite_ppu": "2.0"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "UguiContentSizeFitter",
+        {
+         "horizontal_fit": "2",
+         "vertical_fit": "0"
+        }
+       ],
+       [
+        "UguiLinearLayoutGroup",
+        {
+         "pad_left": "10",
+         "pad_right": "11",
+         "pad_top": "10",
+         "pad_bottom": "10",
+         "child_alignment": "2",
+         "vertical": "false",
+         "spacing": "12.79",
+         "force_expand": "[true, true]",
+         "control_size": "[true, true]",
+         "use_scale": "[true, true]",
+         "reverse_arrangement": "false"
+        }
+       ]
+      ],
+      "kids": [
+       {
+        "name": "Icon",
+        "type": "UguiRect",
+        "active": false,
+        "props": {
+         "anchor_min_u": "Vector2(0.0, 1.0)",
+         "anchor_max_u": "Vector2(0.0, 1.0)",
+         "anchored_position": "Vector2(60.0, -28.885002)",
+         "size_delta": "Vector2(0.0, 37.770004)",
+         "pivot": "Vector2(0.83, 0.5)",
+         "local_scale": "Vector3(1.0, 1.0, 1.0)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+        },
+        "meta": {},
+        "comps": [],
+        "kids": [
+         {
+          "name": "Icon",
+          "type": "UguiImage",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 0.5)",
+           "anchor_max_u": "Vector2(0.5, 0.5)",
+           "anchored_position": "Vector2(-22.7, 0.0)",
+           "size_delta": "Vector2(50.8337, 42.9486)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "color": "Color(1.0, 1.0, 1.0, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "image_type": "0",
+           "fill_center": "true",
+           "ppu_multiplier": "1.0",
+           "texture": "@crown"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         }
+        ]
+       },
+       {
+        "name": "Counter Text",
+        "type": "TmpText",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.0, 1.0)",
+         "anchor_max_u": "Vector2(0.0, 1.0)",
+         "anchored_position": "Vector2(50.825, -28.885002)",
+         "size_delta": "Vector2(81.65, 37.770004)",
+         "pivot": "Vector2(0.5, 0.5)",
+         "local_scale": "Vector3(1.0, 1.0, 1.0)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+         "text": "\"0000\\n\"",
+         "font_id": "\"inconsolata_sdf\"",
+         "color": "Color(1.0, 1.0, 1.0, 1.0)",
+         "raycast_target": "true",
+         "graphic_enabled": "true",
+         "font_size": "36.0",
+         "auto_size": "false",
+         "font_size_min": "18.0",
+         "font_size_max": "72.0",
+         "bold": "false",
+         "italic": "false",
+         "h_align": "4",
+         "v_align": "512",
+         "character_spacing": "8.93",
+         "word_wrap": "true",
+         "kerning": "true",
+         "extra_padding": "false",
+         "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+        },
+        "meta": {},
+        "comps": [],
+        "kids": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Colors",
+    "type": "UguiImage",
+    "active": true,
+    "props": {
+     "anchor_min_u": "Vector2(0.0, 0.0)",
+     "anchor_max_u": "Vector2(1.0, 0.0)",
+     "anchored_position": "Vector2(0.0, 276.0)",
+     "size_delta": "Vector2(-50.4518, 100.0487)",
+     "pivot": "Vector2(0.5, 0.5)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+     "color": "Color(0.0, 0.0, 0.0, 0.392)",
+     "raycast_target": "true",
+     "graphic_enabled": "true",
+     "image_type": "1",
+     "fill_center": "true",
+     "ppu_multiplier": "1.0",
+     "texture": "@background",
+     "border": "Vector4(10, 10, 10, 10)",
+     "sprite_ppu": "2.0"
+    },
+    "meta": {},
+    "comps": [
+     [
+      "UguiScrollRect",
+      {
+       "content": "NodePath(\"../Viewport/Content\")",
+       "viewport": "NodePath(\"../Viewport\")",
+       "horizontal": "true",
+       "vertical": "false",
+       "elasticity": "0.1",
+       "inertia": "true",
+       "deceleration_rate": "0.135",
+       "scroll_sensitivity": "1.0",
+       "horizontal_scrollbar": "NodePath(\"../Scrollbar Horizontal\")",
+       "horizontal_scrollbar_spacing": "-3.0"
+      }
+     ],
+     [
+      "ShopManager",
+      {
+       "shop_name": "\"Shop Colors\"",
+       "shop_tile": "!shop_item_button",
+       "tile_parent": "NodePath(\"../Viewport/Content\")",
+       "currency_display": "NodePath(\"../../Currency Counter/Counter/Counter Text\")",
+       "all_shop_items": "#items"
+      }
+     ]
+    ],
+    "kids": [
+     {
+      "name": "Viewport",
+      "type": "UguiImage",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.0, 0.0)",
+       "anchor_max_u": "Vector2(0.0, 0.0)",
+       "anchored_position": "Vector2(0.0, 0.0)",
+       "size_delta": "Vector2(0.0, 0.0)",
+       "pivot": "Vector2(0.0, 1.0)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+       "color": "Color(1.0, 1.0, 1.0, 1.0)",
+       "raycast_target": "true",
+       "graphic_enabled": "true",
+       "image_type": "1",
+       "fill_center": "true",
+       "ppu_multiplier": "1.0",
+       "texture": "@ui_mask",
+       "border": "Vector4(10, 10, 10, 10)",
+       "sprite_ppu": "2.0"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "UguiMask",
+        {
+         "sprite_mask": "true"
+        }
+       ]
+      ],
+      "kids": [
+       {
+        "name": "Content",
+        "type": "UguiRect",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.0, 0.5)",
+         "anchor_max_u": "Vector2(0.0, 0.5)",
+         "anchored_position": "Vector2(0.0, 50.0)",
+         "size_delta": "Vector2(0.0, 0.0)",
+         "pivot": "Vector2(0.0, 1.0)",
+         "local_scale": "Vector3(1.0, 1.0, 1.0)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+        },
+        "meta": {},
+        "comps": [
+         [
+          "UguiLinearLayoutGroup",
+          {
+           "pad_left": "50",
+           "pad_right": "50",
+           "pad_top": "50",
+           "pad_bottom": "50",
+           "child_alignment": "4",
+           "vertical": "false",
+           "spacing": "100.0",
+           "force_expand": "[true, true]",
+           "control_size": "[true, true]",
+           "use_scale": "[true, true]",
+           "reverse_arrangement": "false"
+          }
+         ],
+         [
+          "UguiContentSizeFitter",
+          {
+           "horizontal_fit": "2",
+           "vertical_fit": "2"
+          }
+         ]
+        ],
+        "kids": []
+       }
+      ]
+     },
+     {
+      "name": "Scrollbar Horizontal",
+      "type": "UguiImage",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.0, 0.0)",
+       "anchor_max_u": "Vector2(1.0, 0.0)",
+       "anchored_position": "Vector2(0.0, 0.0)",
+       "size_delta": "Vector2(0.0, 6.8098)",
+       "pivot": "Vector2(0.0, 0.0)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+       "color": "Color(1.0, 1.0, 1.0, 0.0)",
+       "raycast_target": "true",
+       "graphic_enabled": "true",
+       "image_type": "1",
+       "fill_center": "true",
+       "ppu_multiplier": "1.0",
+       "texture": "@background",
+       "border": "Vector4(10, 10, 10, 10)",
+       "sprite_ppu": "2.0"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "UguiScrollbar",
+        {
+         "normal_color": "Color(0.97304577, 0.97304577, 0.97304577, 1.0)",
+         "highlighted_color": "Color(0.832884, 0.832884, 0.832884, 1.0)",
+         "pressed_color": "Color(0.78431374, 0.78431374, 0.78431374, 1.0)",
+         "selected_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+         "disabled_color": "Color(0.78431374, 0.78431374, 0.78431374, 0.5019608)",
+         "fade_duration": "0.1",
+         "interactable": "true",
+         "target_graphic": "NodePath(\"../Sliding Area/Handle\")",
+         "handle": "NodePath(\"../Sliding Area/Handle\")",
+         "direction": "0",
+         "bar_size": "1.0",
+         "value": "0.0"
+        }
+       ]
+      ],
+      "kids": [
+       {
+        "name": "Sliding Area",
+        "type": "UguiRect",
+        "active": true,
+        "props": {
+         "anchor_min_u": "Vector2(0.0, 0.0)",
+         "anchor_max_u": "Vector2(1.0, 1.0)",
+         "anchored_position": "Vector2(0.0, 0.0)",
+         "size_delta": "Vector2(-20.0, -20.0)",
+         "pivot": "Vector2(0.5, 0.5)",
+         "local_scale": "Vector3(1.0, 1.0, 1.0)",
+         "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+        },
+        "meta": {},
+        "comps": [],
+        "kids": [
+         {
+          "name": "Handle",
+          "type": "UguiImage",
+          "active": true,
+          "props": {
+           "anchor_min_u": "Vector2(0.0, 0.0)",
+           "anchor_max_u": "Vector2(0.0, 0.0)",
+           "anchored_position": "Vector2(0.0, 0.0)",
+           "size_delta": "Vector2(20.0, 20.0)",
+           "pivot": "Vector2(0.5, 0.5)",
+           "local_scale": "Vector3(1.0, 1.0, 1.0)",
+           "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+           "color": "Color(1.0, 1.0, 1.0, 1.0)",
+           "raycast_target": "true",
+           "graphic_enabled": "true",
+           "image_type": "1",
+           "fill_center": "true",
+           "ppu_multiplier": "1.0",
+           "texture": "@ui_sprite",
+           "border": "Vector4(10, 10, 10, 10)",
+           "sprite_ppu": "2.0"
+          },
+          "meta": {},
+          "comps": [],
+          "kids": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "counter": {
+  "name": "Counter",
+  "type": "UguiRect",
+  "active": true,
+  "props": {
+   "anchor_min_u": "Vector2(1.0, 1.0)",
+   "anchor_max_u": "Vector2(1.0, 1.0)",
+   "anchored_position": "Vector2(-106.12659, -53.513367)",
+   "size_delta": "Vector2(191.659, 65.796)",
+   "pivot": "Vector2(0.5, 0.5)",
+   "local_scale": "Vector3(1.1237, 1.1237, 1.1237)",
+   "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+  },
+  "meta": {},
+  "comps": [],
+  "kids": [
+   {
+    "name": "Counter",
+    "type": "UguiImage",
+    "active": true,
+    "props": {
+     "anchor_min_u": "Vector2(1.0, 0.5)",
+     "anchor_max_u": "Vector2(1.0, 0.5)",
+     "anchored_position": "Vector2(-13.179207, 28.303402)",
+     "size_delta": "Vector2(0.0, 0.0)",
+     "pivot": "Vector2(0.96, 0.97)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+     "color": "Color(0.0, 0.0, 0.0, 0.6117647)",
+     "raycast_target": "false",
+     "graphic_enabled": "true",
+     "image_type": "1",
+     "fill_center": "true",
+     "ppu_multiplier": "0.52",
+     "texture": "@input_field_background",
+     "border": "Vector4(10, 10, 10, 10)",
+     "sprite_ppu": "2.0"
+    },
+    "meta": {},
+    "comps": [
+     [
+      "UguiContentSizeFitter",
+      {
+       "horizontal_fit": "2",
+       "vertical_fit": "2"
+      }
+     ],
+     [
+      "UguiLinearLayoutGroup",
+      {
+       "pad_left": "11",
+       "pad_right": "55",
+       "pad_top": "10",
+       "pad_bottom": "10",
+       "child_alignment": "4",
+       "vertical": "true",
+       "spacing": "19.35",
+       "force_expand": "[true, true]",
+       "control_size": "[true, true]",
+       "use_scale": "[true, true]",
+       "reverse_arrangement": "false"
+      }
+     ]
+    ],
+    "kids": [
+     {
+      "name": "Counter Text",
+      "type": "TmpText",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.0, 0.0)",
+       "anchor_max_u": "Vector2(0.0, 0.0)",
+       "anchored_position": "Vector2(0.0, 0.0)",
+       "size_delta": "Vector2(0.0, 0.0)",
+       "pivot": "Vector2(0.5, 0.5)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+       "text": "\"0\"",
+       "font_id": "\"inconsolata_sdf\"",
+       "color": "Color(1.0, 1.0, 1.0, 1.0)",
+       "raycast_target": "true",
+       "graphic_enabled": "true",
+       "font_size": "36.0",
+       "auto_size": "false",
+       "font_size_min": "18.0",
+       "font_size_max": "72.0",
+       "bold": "false",
+       "italic": "false",
+       "h_align": "4",
+       "v_align": "512",
+       "character_spacing": "8.93",
+       "word_wrap": "true",
+       "kerning": "true",
+       "extra_padding": "false",
+       "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+      },
+      "meta": {},
+      "comps": [],
+      "kids": []
+     }
+    ]
+   },
+   {
+    "name": "Icon",
+    "type": "UguiImage",
+    "active": true,
+    "props": {
+     "anchor_min_u": "Vector2(1.0, 0.5)",
+     "anchor_max_u": "Vector2(1.0, 0.5)",
+     "anchored_position": "Vector2(-18.69284, 0.0)",
+     "size_delta": "Vector2(37.385696, 40.16)",
+     "pivot": "Vector2(0.83, 0.5)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+     "color": "Color(1.0, 1.0, 1.0, 1.0)",
+     "raycast_target": "true",
+     "graphic_enabled": "true",
+     "image_type": "0",
+     "fill_center": "true",
+     "ppu_multiplier": "1.0"
+    },
+    "meta": {},
+    "comps": [],
+    "kids": []
+   }
+  ]
+ },
+ "shop_item_button": {
+  "name": "Shop Item Button",
+  "type": "UguiRect",
+  "active": true,
+  "props": {
+   "anchor_min_u": "Vector2(0.5, 0.5)",
+   "anchor_max_u": "Vector2(0.5, 0.5)",
+   "anchored_position": "Vector2(0.0, 0.0)",
+   "size_delta": "Vector2(0.0, 0.0)",
+   "pivot": "Vector2(0.5, 0.5)",
+   "local_scale": "Vector3(1.0, 1.0, 1.0)",
+   "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+  },
+  "meta": {},
+  "comps": [
+   [
+    "PunchButton",
+    {}
+   ],
+   [
+    "UguiButton",
+    {
+     "normal_color": "Color(1.0, 1.0, 1.0, 1.0)",
+     "highlighted_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+     "pressed_color": "Color(0.78431374, 0.78431374, 0.78431374, 1.0)",
+     "selected_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+     "disabled_color": "Color(0.78431374, 0.78431374, 0.78431374, 0.5019608)",
+     "fade_duration": "0.1",
+     "interactable": "true",
+     "target_graphic": "NodePath(\"../Shop Item Button\")",
+     "persistent_calls": "Array[PackedStringArray]([PackedStringArray(\"/Shop Item Button\", \"UnityEngine.UI.Selectable\", \"Select\", \"\")])"
+    }
+   ],
+   [
+    "ShopItemTile",
+    {
+     "tile_item_image": "NodePath(\"../Shop Item Button\")",
+     "tile_text": "NodePath(\"../Text (TMP)\")"
+    }
+   ]
+  ],
+  "kids": [
+   {
+    "name": "Shop Item Button",
+    "type": "UguiImage",
+    "active": true,
+    "props": {
+     "anchor_min_u": "Vector2(0.5, 0.5)",
+     "anchor_max_u": "Vector2(0.5, 0.5)",
+     "anchored_position": "Vector2(0.0, 0.0)",
+     "size_delta": "Vector2(80.0, 80.0)",
+     "pivot": "Vector2(0.5, 0.5)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+     "color": "Color(1.0, 0.4438746, 0.25, 1.0)",
+     "raycast_target": "true",
+     "graphic_enabled": "true",
+     "image_type": "0",
+     "fill_center": "true",
+     "ppu_multiplier": "0.23",
+     "texture": "@rounded_cube"
+    },
+    "meta": {},
+    "comps": [],
+    "kids": []
+   },
+   {
+    "name": "Text (TMP)",
+    "type": "TmpText",
+    "active": true,
+    "props": {
+     "anchor_min_u": "Vector2(0.0, 0.0)",
+     "anchor_max_u": "Vector2(1.0, 1.0)",
+     "anchored_position": "Vector2(0.0, 0.0)",
+     "size_delta": "Vector2(80.0, 80.0)",
+     "pivot": "Vector2(0.5, 0.5)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+     "text": "\"Button\\n\"",
+     "font_id": "\"inconsolata_sdf\"",
+     "color": "Color(0.0, 0.0, 0.0, 1.0)",
+     "raycast_target": "true",
+     "graphic_enabled": "true",
+     "font_size": "20.0",
+     "auto_size": "true",
+     "font_size_min": "13.85",
+     "font_size_max": "25.0",
+     "bold": "true",
+     "italic": "false",
+     "h_align": "2",
+     "v_align": "512",
+     "character_spacing": "0.0",
+     "word_wrap": "true",
+     "kerning": "true",
+     "extra_padding": "false",
+     "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+    },
+    "meta": {},
+    "comps": [],
+    "kids": []
+   }
+  ]
+ },
+ "leaderboard_item": {
+  "name": "Leaderboard Item",
+  "type": "UguiRect",
+  "active": true,
+  "props": {
+   "anchor_min_u": "Vector2(0.0, 0.0)",
+   "anchor_max_u": "Vector2(0.0, 0.0)",
+   "anchored_position": "Vector2(0.0, 0.0)",
+   "size_delta": "Vector2(300.0, 100.0)",
+   "pivot": "Vector2(0.5, 0.5)",
+   "local_scale": "Vector3(1.0, 1.0, 1.0)",
+   "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+  },
+  "meta": {},
+  "comps": [
+   [
+    "LeaderboardItem",
+    {
+     "name_txt": "NodePath(\"../Name\")",
+     "rank_txt": "NodePath(\"../Rank\")",
+     "score_txt": "NodePath(\"../Score\")"
+    }
+   ]
+  ],
+  "kids": [
+   {
+    "name": "Shop Item Button",
+    "type": "UguiImage",
+    "active": true,
+    "props": {
+     "anchor_min_u": "Vector2(0.0, 0.5)",
+     "anchor_max_u": "Vector2(1.0, 0.5)",
+     "anchored_position": "Vector2(0.0, 0.0)",
+     "size_delta": "Vector2(0.0, 100.0)",
+     "pivot": "Vector2(0.5, 0.5)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+     "color": "Color(0.735849, 0.735849, 0.735849, 1.0)",
+     "raycast_target": "true",
+     "graphic_enabled": "true",
+     "image_type": "1",
+     "fill_center": "true",
+     "ppu_multiplier": "0.23",
+     "texture": "@ui_sprite",
+     "border": "Vector4(10, 10, 10, 10)",
+     "sprite_ppu": "2.0"
+    },
+    "meta": {},
+    "comps": [],
+    "kids": []
+   },
+   {
+    "name": "Rank",
+    "type": "TmpText",
+    "active": true,
+    "props": {
+     "anchor_min_u": "Vector2(0.0, 0.5)",
+     "anchor_max_u": "Vector2(0.0, 0.5)",
+     "anchored_position": "Vector2(57.129, 0.0)",
+     "size_delta": "Vector2(114.2581, 182.0)",
+     "pivot": "Vector2(0.5, 0.5)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+     "text": "\"2\"",
+     "font_id": "\"inconsolata_sdf\"",
+     "color": "Color(0.0, 0.0, 0.0, 1.0)",
+     "raycast_target": "true",
+     "graphic_enabled": "true",
+     "font_size": "20.0",
+     "auto_size": "true",
+     "font_size_min": "13.85",
+     "font_size_max": "25.0",
+     "bold": "true",
+     "italic": "false",
+     "h_align": "2",
+     "v_align": "512",
+     "character_spacing": "0.0",
+     "word_wrap": "true",
+     "kerning": "true",
+     "extra_padding": "false",
+     "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+    },
+    "meta": {},
+    "comps": [],
+    "kids": []
+   },
+   {
+    "name": "Name",
+    "type": "TmpText",
+    "active": true,
+    "props": {
+     "anchor_min_u": "Vector2(0.0, 0.5)",
+     "anchor_max_u": "Vector2(1.0, 0.5)",
+     "anchored_position": "Vector2(0.0, 0.0)",
+     "size_delta": "Vector2(-170.1445, 80.0)",
+     "pivot": "Vector2(0.5, 0.5)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+     "text": "\"John Doe\"",
+     "font_id": "\"inconsolata_sdf\"",
+     "color": "Color(0.0, 0.0, 0.0, 1.0)",
+     "raycast_target": "true",
+     "graphic_enabled": "true",
+     "font_size": "20.0",
+     "auto_size": "false",
+     "font_size_min": "13.85",
+     "font_size_max": "25.0",
+     "bold": "true",
+     "italic": "false",
+     "h_align": "2",
+     "v_align": "512",
+     "character_spacing": "0.0",
+     "word_wrap": "true",
+     "kerning": "true",
+     "extra_padding": "false",
+     "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+    },
+    "meta": {},
+    "comps": [],
+    "kids": []
+   },
+   {
+    "name": "Score",
+    "type": "TmpText",
+    "active": true,
+    "props": {
+     "anchor_min_u": "Vector2(1.0, 0.5)",
+     "anchor_max_u": "Vector2(1.0, 0.5)",
+     "anchored_position": "Vector2(-60.498184, 0.0)",
+     "size_delta": "Vector2(120.9965, 182.0)",
+     "pivot": "Vector2(0.5, 0.5)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+     "text": "\"567\"",
+     "font_id": "\"inconsolata_sdf\"",
+     "color": "Color(0.0, 0.0, 0.0, 1.0)",
+     "raycast_target": "true",
+     "graphic_enabled": "true",
+     "font_size": "20.0",
+     "auto_size": "true",
+     "font_size_min": "13.85",
+     "font_size_max": "25.0",
+     "bold": "true",
+     "italic": "false",
+     "h_align": "2",
+     "v_align": "512",
+     "character_spacing": "0.0",
+     "word_wrap": "true",
+     "kerning": "true",
+     "extra_padding": "false",
+     "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+    },
+    "meta": {},
+    "comps": [],
+    "kids": []
+   }
+  ]
+ },
+ "upgrade_ui_button": {
+  "name": "Upgrade UI Button",
+  "type": "UguiImage",
+  "active": true,
+  "props": {
+   "anchor_min_u": "Vector2(0.0, 0.0)",
+   "anchor_max_u": "Vector2(0.0, 0.0)",
+   "anchored_position": "Vector2(0.0, 0.0)",
+   "size_delta": "Vector2(329.484, 73.0334)",
+   "pivot": "Vector2(0.5, 0.5)",
+   "local_scale": "Vector3(1.0, 1.0, 1.0)",
+   "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+   "color": "Color(1.0, 1.0, 1.0, 0.34901962)",
+   "raycast_target": "true",
+   "graphic_enabled": "true",
+   "image_type": "0",
+   "fill_center": "true",
+   "ppu_multiplier": "1.0"
+  },
+  "meta": {},
+  "comps": [
+   [
+    "UguiButton",
+    {
+     "normal_color": "Color(1.0, 1.0, 1.0, 1.0)",
+     "highlighted_color": "Color(0.6509434, 0.6509434, 0.6509434, 1.0)",
+     "pressed_color": "Color(0.49056602, 0.49056602, 0.49056602, 1.0)",
+     "selected_color": "Color(0.9607843, 0.9607843, 0.9607843, 1.0)",
+     "disabled_color": "Color(0.78431374, 0.78431374, 0.78431374, 0.5019608)",
+     "fade_duration": "0.1",
+     "interactable": "true",
+     "target_graphic": "NodePath(\"..\")",
+     "persistent_calls": "Array[PackedStringArray]([PackedStringArray(\"/Upgrade UI Button\", \"button\", \"OnClick\", \"\")])"
+    }
+   ],
+   [
+    "PunchButton",
+    {}
+   ],
+   [
+    "UpgradeItemTile",
+    {
+     "tile_item_image": "NodePath(\"..\")",
+     "tile_name_text": "NodePath(\"../Text (TMP)\")"
+    }
+   ]
+  ],
+  "kids": [
+   {
+    "name": "Text (TMP)",
+    "type": "TmpText",
+    "active": true,
+    "props": {
+     "anchor_min_u": "Vector2(0.0, 0.0)",
+     "anchor_max_u": "Vector2(1.0, 1.0)",
+     "anchored_position": "Vector2(0.0, 0.0)",
+     "size_delta": "Vector2(0.0, 0.0)",
+     "pivot": "Vector2(0.5, 0.5)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+     "text": "\"HELLO\"",
+     "font_id": "\"liberation_sans_sdf\"",
+     "color": "Color(0.14150941, 0.14150941, 0.14150941, 1.0)",
+     "raycast_target": "true",
+     "graphic_enabled": "true",
+     "font_size": "24.0",
+     "auto_size": "false",
+     "font_size_min": "18.0",
+     "font_size_max": "72.0",
+     "bold": "false",
+     "italic": "false",
+     "h_align": "2",
+     "v_align": "512",
+     "character_spacing": "0.0",
+     "word_wrap": "true",
+     "kerning": "true",
+     "extra_padding": "false",
+     "margin": "Vector4(0.0, 0.0, 0.0, 0.0)"
+    },
+    "meta": {},
+    "comps": [],
+    "kids": []
+   }
+  ]
+ },
+ "upgrades": {
+  "name": "Upgrades",
+  "type": "UguiImage",
+  "active": false,
+  "props": {
+   "anchor_min_u": "Vector2(0.5, 0.5)",
+   "anchor_max_u": "Vector2(0.5, 0.5)",
+   "anchored_position": "Vector2(0.0, 0.0)",
+   "size_delta": "Vector2(557.5482, 504.3047)",
+   "pivot": "Vector2(0.5, 0.5)",
+   "local_scale": "Vector3(1.0, 1.0, 1.0)",
+   "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+   "color": "Color(0.0, 0.0, 0.0, 0.392)",
+   "raycast_target": "true",
+   "graphic_enabled": "true",
+   "image_type": "1",
+   "fill_center": "true",
+   "ppu_multiplier": "1.0",
+   "texture": "@background",
+   "border": "Vector4(10, 10, 10, 10)",
+   "sprite_ppu": "2.0"
+  },
+  "meta": {},
+  "comps": [
+   [
+    "UguiScrollRect",
+    {
+     "content": "NodePath(\"../Viewport/Content\")",
+     "viewport": "NodePath(\"../Viewport\")",
+     "horizontal": "true",
+     "vertical": "true",
+     "elasticity": "0.1",
+     "inertia": "true",
+     "deceleration_rate": "0.135",
+     "scroll_sensitivity": "1.0",
+     "horizontal_scrollbar": "NodePath(\"\")",
+     "horizontal_scrollbar_spacing": "-3.0"
+    }
+   ],
+   [
+    "UpgradeUiBehaviour",
+    {
+     "tile_parent": "NodePath(\"../Viewport/Content\")",
+     "randomize_items": "false",
+     "count": "1",
+     "upgrade_ui_tile": "!upgrade_ui_button"
+    }
+   ]
+  ],
+  "kids": [
+   {
+    "name": "Viewport",
+    "type": "UguiImage",
+    "active": true,
+    "props": {
+     "anchor_min_u": "Vector2(0.0, 0.0)",
+     "anchor_max_u": "Vector2(1.0, 1.0)",
+     "anchored_position": "Vector2(0.0, 0.0)",
+     "size_delta": "Vector2(0.0, -3.8098001)",
+     "pivot": "Vector2(0.0, 1.0)",
+     "local_scale": "Vector3(1.0, 1.0, 1.0)",
+     "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)",
+     "color": "Color(1.0, 1.0, 1.0, 1.0)",
+     "raycast_target": "true",
+     "graphic_enabled": "true",
+     "image_type": "1",
+     "fill_center": "true",
+     "ppu_multiplier": "1.0",
+     "texture": "@ui_mask",
+     "border": "Vector4(10, 10, 10, 10)",
+     "sprite_ppu": "2.0"
+    },
+    "meta": {},
+    "comps": [
+     [
+      "UguiMask",
+      {
+       "sprite_mask": "true"
+      }
+     ]
+    ],
+    "kids": [
+     {
+      "name": "Content",
+      "type": "UguiRect",
+      "active": true,
+      "props": {
+       "anchor_min_u": "Vector2(0.0, 0.0)",
+       "anchor_max_u": "Vector2(1.0, 1.0)",
+       "anchored_position": "Vector2(3.0517578e-05, 0.0)",
+       "size_delta": "Vector2(0.0, 0.0)",
+       "pivot": "Vector2(0.0, 1.0)",
+       "local_scale": "Vector3(1.0, 1.0, 1.0)",
+       "local_rotation": "Quaternion(0.0, 0.0, 0.0, 1.0)"
+      },
+      "meta": {},
+      "comps": [
+       [
+        "UguiGridLayoutGroup",
+        {
+         "pad_left": "0",
+         "pad_right": "0",
+         "pad_top": "0",
+         "pad_bottom": "0",
+         "child_alignment": "0",
+         "start_corner": "0",
+         "start_axis": "1",
+         "cell_size": "Vector2(166.85, 106.62)",
+         "spacing": "Vector2(27.8, 26.31)",
+         "constraint": "1",
+         "constraint_count": "3"
+        }
+       ]
+      ],
+      "kids": []
+     }
+    ]
+   }
+  ]
+ },
+ "sprites": {
+  "ui_sprite": "KioqACoqKgAqKioAKioqADIyMgA0NDQANDQ0ADIyMgAyMjIAMTExADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADExMQAyMjIAMjIyADQ0NAA0NDQAMjIyACoqKgAqKioAKioqACoqKgAxMTEAKioqADExMQAqKioAMTExADExMQA0NDQAMjIyADIyMgAxMTEAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMTExADIyMgAyMjIANDQ0ADExMQAxMTEAKioqADIyMgAqKioAMjIyADQ0NAA0NDQAKioqACoqKgA0NDQANDQ0ADQ0NCcyMjKNMjIyzDExMfwyMjL/MjIy/zIyMv8yMjL/MjIy/zIyMv8yMjL/MjIy/zIyMv8yMjL/MjIy/zIyMv8xMTH8MjIyzDIyMo00NDQnNDQ0ADQ0NAAqKioAKioqADQ0NAA0NDQAMTExACoqKgAxMTEAKioqADExMQAxMTFyMTEx9qOjo//W1tb//f39//////////////////////////////////////////////////////////////////39/f/W1tb/o6Oj/zExMfYxMTFyMTExACoqKgAxMTEAKioqADExMQAqKioAKioqACoqKgAqKioGMjIyt4aGhv/i4uL/////////////////////////////////////////////////////////////////////////////////////////////////4uLi/4aGhv8yMjK3KioqBioqKgAqKioAKioqADExMQAxMTEAMTExADExMZCLi4v//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////4uLi/8yMjKNMjIyADIyMgAyMjIAMzMzADMzMwAzMzMtMTEx/Pr6+v///////f39//n5+f/39/f/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/39/f/+fn5//39/f//////+Pj4/zExMfwwMDAqMDAwADAwMAAxMTEAMTExADExMZCmpqb///////v7+//19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//v7+///////o6Oj/zIyMo0yMjIAMjIyADExMQAxMTEAMTEx2ODg4P/4+Pj/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//j4+P/d3d3/MjIy1TIyMgAyMjIAMjIyADIyMgAyMjL59PT0//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1/+3t7f8xMTHwMTExADExMQAyMjIAMjIyADIyMv/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1/zIyMv8yMjIAMjIyADIyMgAyMjIAMjIy//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/MjIy/zIyMgAyMjIAMjIyADIyMgAyMjL/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f8yMjL/MjIyADIyMgAyMjIAMjIyADIyMv/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1/zIyMv8yMjIAMjIyADIyMgAyMjIAMjIy//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/MjIy/zIyMgAyMjIAMjIyADIyMgAyMjL/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f8yMjL/MjIyADIyMgAyMjIAMjIyADIyMv/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1/zIyMv8yMjIAMjIyADIyMgAyMjIAMjIy//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/MjIy/zIyMgAyMjIAMjIyADIyMgAyMjL/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f8yMjL/MjIyADIyMgAyMjIAMjIyADIyMv/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1/zIyMv8yMjIAMjIyADIyMgAyMjIAMjIy//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/MjIy/zIyMgAyMjIAMjIyADIyMgAyMjL/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f8yMjL/MjIyADIyMgAyMjIAMjIyADIyMvnw8PD/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/7Ozs/zIyMvMyMjIAMjIyADIyMgAyMjIAMjIy29nZ2f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/V1dX/MjIy1TIyMgAyMjIAMjIyADIyMgAyMjKToqKi//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1/6CgoP8xMTGQMTExADExMQAzMzMAMzMzADMzMy0xMTH88/Pz//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/w8PD/MTEx/DMzMy0zMzMAMzMzADIyMgAyMjIAMjIyADIyMpOHh4f/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1/4eHh/8xMTGQMTExADExMQAxMTEAKioqACoqKgAqKioAKioqBjIyMreCgoL/2dnZ//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1/9nZ2f+CgoL/MjIytyoqKgYqKioAKioqACoqKgAxMTEAKioqADExMQAqKioAMTExADExMXIxMTH2np6e/9DQ0P/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1/9DQ0P+enp7/MTEx9jExMXIxMTEAKioqADExMQAqKioAMTExADQ0NAA0NDQAKioqACoqKgA0NDQANDQ0ADQ0NCcyMjKNMjIyzzIyMv8yMjL/MjIy/zIyMv8yMjL/MjIy/zIyMv8yMjL/MjIy/zIyMv8yMjL/MjIy/zIyMv8yMjL/MjIyzzIyMo00NDQnNDQ0ADQ0NAAqKioAKioqADQ0NAA0NDQAMjIyACoqKgAyMjIAKioqADExMQAxMTEANDQ0ADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADQ0NAAxMTEAMTExACoqKgAxMTEAKioqADExMQAqKioAKioqACoqKgAqKioAMjIyADQ0NAA0NDQAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIANDQ0ADQ0NAAyMjIAKioqACoqKgAqKioAKioqACwsLAAsLCwAMjIyADMzMwAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADMzMwAyMjIALCwsACwsLAAxMTEALCwsADMzMx1gYGCqr6+v8r6+vv++vr7/vr6+/76+vv++vr7/vr6+/6+vr/JgYGCqMzMzHSwsLAAxMTEALi4uAC4uLiampqbt+Pj4////////////////////////////////////////////+Pj4/6ampu0uLi4lLi4uADIyMgBhYWGu/f39//j4+P/29vb/9fX1//X19f/19fX/9fX1//X19f/19fX/9vb2//j4+P/8/Pz/X19frTExMQAyMjIAr6+v9Pb29v/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9vb2/6urq/EyMjIAMjIyALe3t//19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f+3t7f/MjIyADIyMgC3t7f/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/t7e3/zIyMgAyMjIAt7e3//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1/7e3t/8yMjIAMjIyALe3t//19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f+3t7f/MjIyADIyMgC3t7f/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/t7e3/zIyMgAyMjIAt7e3//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1/7e3t/8yMjIAMjIyAKurq/X19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f+oqKjyMjIyADMzMwBfX1+v9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/09PT/Xl5erjIyMgAuLi4ALi4uJqCgoO3u7u7/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/u7u7/oKCg7S4uLiYuLi4AMTExACwsLAAzMzMdXV1dqqqqqvO3t7f/t7e3/7e3t/+3t7f/t7e3/7e3t/+qqqrzXV1dqjMzMx0sLCwAMTExACwsLAAsLCwAMjIyADMzMwAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADMzMwAyMjIALCwsACwsLAAtLS0AQUFBMomJiXyPj4+Aj4+PgImJiXxBQUEyLS0tAEBAQDXo6Oj7+vr6//r6+v/6+vr/+vr6/+jo6Ps/Pz80h4eHffX19f/19fX/9fX1//X19f/19fX/9fX1/4WFhXyKioqA9fX1//X19f/19fX/9fX1//X19f/19fX/ioqKgIqKioD19fX/9fX1//X19f/19fX/9fX1//X19f+KioqAhYWFffX19f/19fX/9fX1//X19f/19fX/9fX1/4SEhHw/Pz814uLi+/X19f/19fX/9fX1//X19f/h4eH7Pz8/NS0tLQBAQEAyhYWFfYqKioCKioqAhYWFfUBAQDItLS0AhYWFWM3Nzb7Nzc2+hYWFWMjIyL/19fX/9fX1/8jIyL7IyMi/9fX1//X19f/IyMi+goKCWMjIyL/IyMi/gYGBWMnJybXJycm1x8fHtcfHx7XIyMi1",
+  "background": "KioqACoqKgAqKioAKioqADIyMgA0NDQANDQ0ADIyMgAyMjIAMTExADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADExMQAyMjIAMjIyADQ0NAA0NDQAMjIyACoqKgAqKioAKioqACoqKgAxMTEAKioqADExMQAqKioAMTExADExMQA0NDQAMjIyADIyMgAxMTEAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMTExADIyMgAyMjIANDQ0ADExMQAxMTEAKioqADIyMgAqKioAMjIyADQ0NAA0NDQAKioqACoqKgA0NDQANDQ0ADQ0NCcyMjKNMjIyzDExMfwyMjL/MjIy/zIyMv8yMjL/MjIy/zIyMv8yMjL/MjIy/zIyMv8yMjL/MjIy/zIyMv8xMTH8MjIyzDIyMo00NDQnNDQ0ADQ0NAAqKioAKioqADQ0NAA0NDQAMTExACoqKgAxMTEAKioqADExMQAxMTFyMTEx9o2Njf+1tbX/1NTU/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9TU1P+1tbX/jY2N/zExMfYxMTFyMTExACoqKgAxMTEAKioqADExMQAqKioAKioqACoqKgAqKioGMjIyt3Z2dv+/v7//1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/v7+//3Z2dv8yMjK3KioqBioqKgAqKioAKioqADExMQAxMTEAMTExADExMZB5eXn/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/3l5ef8yMjKNMjIyADIyMgAyMjIAMzMzADMzMwAzMzMtMTEx/NLS0v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/0NDQ/zExMfwwMDAqMDAwADAwMAAxMTEAMTExADExMZCPj4//1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/jY2N/zIyMo0yMjIAMjIyADExMQAxMTEAMTEx2L29vf/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v+7u7v/MjIy1TIyMgAyMjIAMjIyADIyMgAyMjL50tLS/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/8zMzP8xMTHwMTExADExMQAyMjIAMjIyADIyMv/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/zIyMv8yMjIAMjIyADIyMgAyMjIAMjIy/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/MjIy/zIyMgAyMjIAMjIyADIyMgAyMjL/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v8yMjL/MjIyADIyMgAyMjIAMjIyADIyMv/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/zIyMv8yMjIAMjIyADIyMgAyMjIAMjIy/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/MjIy/zIyMgAyMjIAMjIyADIyMgAyMjL/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v8yMjL/MjIyADIyMgAyMjIAMjIyADIyMv/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/zIyMv8yMjIAMjIyADIyMgAyMjIAMjIy/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/MjIy/zIyMgAyMjIAMjIyADIyMgAyMjL/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v8yMjL/MjIyADIyMgAyMjIAMjIyADIyMv/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/zIyMv8yMjIAMjIyADIyMgAyMjIAMjIy/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/MjIy/zIyMgAyMjIAMjIyADIyMgAyMjL/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v8yMjL/MjIyADIyMgAyMjIAMjIyADIyMvnS0tL/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/zs7O/zIyMvMyMjIAMjIyADIyMgAyMjIAMjIy27+/v//W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v+7u7v/MjIy1TIyMgAyMjIAMjIyADIyMgAyMjKTkZGR/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/4+Pj/8xMTGQMTExADExMQAzMzMAMzMzADMzMy0xMTH81NTU/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/S0tL/MTEx/DMzMy0zMzMAMzMzADIyMgAyMjIAMjIyADIyMpN5eXn/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/3l5ef8xMTGQMTExADExMQAxMTEAKioqACoqKgAqKioAKioqBjIyMrd2dnb/v7+//9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/7+/v/92dnb/MjIytyoqKgYqKioAKioqACoqKgAxMTEAKioqADExMQAqKioAMTExADExMXIxMTH2jY2N/7e3t//W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/7e3t/+NjY3/MTEx9jExMXIxMTEAKioqADExMQAqKioAMTExADQ0NAA0NDQAKioqACoqKgA0NDQANDQ0ADQ0NCcyMjKNMjIyzzIyMv8yMjL/MjIy/zIyMv8yMjL/MjIy/zIyMv8yMjL/MjIy/zIyMv8yMjL/MjIy/zIyMv8yMjL/MjIyzzIyMo00NDQnNDQ0ADQ0NAAqKioAKioqADQ0NAA0NDQAMjIyACoqKgAyMjIAKioqADExMQAxMTEANDQ0ADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADQ0NAAxMTEAMTExACoqKgAxMTEAKioqADExMQAqKioAKioqACoqKgAqKioAMjIyADQ0NAA0NDQAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIANDQ0ADQ0NAAyMjIAKioqACoqKgAqKioAKioqACwsLAAsLCwAMjIyADMzMwAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADMzMwAyMjIALCwsACwsLAAxMTEALCwsADMzMx1VVVWqlJSU8qCgoP+goKD/oKCg/6CgoP+goKD/oKCg/5SUlPJVVVWqMzMzHSwsLAAxMTEALi4uAC4uLiaOjo7t0dHR/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/0dHR/46Oju0uLi4lLi4uADIyMgBWVlau1dXV/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/V1dX/VFRUrTExMQAyMjIAlpaW9NbW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/5OTk/EyMjIAMjIyAKCgoP/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v+goKD/MjIyADIyMgCgoKD/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/oKCg/zIyMgAyMjIAoKCg/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/6CgoP8yMjIAMjIyAKCgoP/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v+goKD/MjIyADIyMgCgoKD/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/oKCg/zIyMgAyMjIAoKCg/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/6CgoP8yMjIAMjIyAJeXl/XW1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v+UlJTyMjIyADMzMwBXV1ev1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/V1dX/VlZWrjIyMgAuLi4ALi4uJo6Oju3R0dH/1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v/R0dH/jo6O7S4uLiYuLi4AMTExACwsLAAzMzMdVVVVqpWVlfOgoKD/oKCg/6CgoP+goKD/oKCg/6CgoP+VlZXzVVVVqjMzMx0sLCwAMTExACwsLAAsLCwAMjIyADMzMwAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADMzMwAyMjIALCwsACwsLAAtLS0APT09MnV1dXx5eXmAeXl5gHV1dXw9PT0yLS0tADw8PDXFxcX71tbW/9bW1v/W1tb/1tbW/8XFxfs7Ozs0dnZ2fdbW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/3V1dXx5eXmA1tbW/9bW1v/W1tb/1tbW/9bW1v/W1tb/eXl5gHl5eYDW1tb/1tbW/9bW1v/W1tb/1tbW/9bW1v95eXmAdnZ2fdbW1v/W1tb/1tbW/9bW1v/W1tb/1tbW/3V1dXw8PDw1xcXF+9bW1v/W1tb/1tbW/9bW1v/FxcX7PDw8NS0tLQA9PT0ydnZ2fXl5eYB5eXmAdnZ2fT09PTItLS0AcnJyWK+vr76vr6++cnJyWK+vr7/W1tb/1tbW/6+vr76vr6+/1tbW/9bW1v+vr6++c3NzWK+vr7+vr6+/cnJyWK6urrWurq61rq6uta6urrWurq61",
+  "input_field_background": "KioqACoqKgAqKioAKioqADIyMgA0NDQANDQ0ADIyMgAyMjIAMTExADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADExMQAyMjIAMjIyADQ0NAA0NDQAMjIyACoqKgAqKioAKioqACoqKgAxMTEAKioqADExMQAqKioAMTExADExMQA0NDQAMjIyADIyMgAxMTEAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMTExADIyMgAyMjIANDQ0ADExMQAxMTEAKioqADIyMgAqKioAMjIyADQ0NAA0NDQAKioqACoqKgA0NDQANDQ0ADQ0NCcyMjKNMjIyzDExMfwyMjL/MjIy/zIyMv8yMjL/MjIy/zIyMv8yMjL/MjIy/zIyMv8yMjL/MjIy/zIyMv8xMTH8MjIyzDIyMo00NDQnNDQ0ADQ0NAAqKioAKioqADQ0NAA0NDQAMTExACoqKgAxMTEAKioqADExMQAxMTFyMTEx9omJif+wsLD/z8/P/9LS0v/S0tL/0tLS/9LS0v/S0tL/0tLS/9LS0v/S0tL/0tLS/9LS0v/S0tL/0tLS/8/Pz/+wsLD/iYmJ/zExMfYxMTFyMTExACoqKgAxMTEAKioqADExMQAqKioAKioqACoqKgAqKioGMjIyt3Nzc/+8vLz/19fX/9ra2v/c3Nz/3d3d/93d3f/d3d3/3d3d/93d3f/d3d3/3d3d/93d3f/d3d3/3d3d/93d3f/d3d3/3Nzc/9ra2v/X19f/vLy8/3Nzc/8yMjK3KioqBioqKgAqKioAKioqADExMQAxMTEAMTExADExMZB4eHj/2NjY/9/f3//l5eX/6enp/+zs7P/u7u7/7u7u/+7u7v/u7u7/7u7u/+7u7v/u7u7/7u7u/+7u7v/u7u7/7u7u/+7u7v/s7Oz/6enp/+Xl5f/f39//2NjY/3h4eP8yMjKNMjIyADIyMgAyMjIAMzMzADMzMwAzMzMtMTEx/NfX1//k5OT/7Ozs//Pz8//29vb/+Pj4//n5+f/5+fn/+fn5//n5+f/5+fn/+fn5//n5+f/5+fn/+fn5//n5+f/5+fn/+fn5//j4+P/29vb/8/Pz/+zs7P/k5OT/1dXV/zExMfwwMDAqMDAwADAwMAAxMTEAMTExADExMZCRkZH/5ubm//Dw8P/4+Pj/+/v7//39/f/+/v7//////////////////////////////////////////////////////////////////v7+//39/f/7+/v/+Pj4//Dw8P/m5ub/j4+P/zIyMo0yMjIAMjIyADExMQAxMTEAMTEx2MrKyv/x8fH/+fn5//39/f/////////////////////////////////////////////////////////////////////////////////////////////////9/f3/+fn5//Hx8f/IyMj/MjIy1TIyMgAyMjIAMjIyADIyMgAyMjL56enp//j4+P/9/f3////////////////////////////////////////////////////////////////////////////////////////////////////////////9/f3/+Pj4/+Li4v8xMTHwMTExADExMQAyMjIAMjIyADIyMv/z8/P//Pz8///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8/Pz/8/Pz/zIyMv8yMjIAMjIyADIyMgAyMjIAMjIy//f39//+/v7///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////7+/v/29vb/MjIy/zIyMgAyMjIAMjIyADIyMgAyMjL/+Pj4//7+/v///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////v7+//j4+P8yMjL/MjIyADIyMgAyMjIAMjIyADIyMv/5+fn/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////+fn5/zIyMv8yMjIAMjIyADIyMgAyMjIAMjIy//n5+f/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////5+fn/MjIy/zIyMgAyMjIAMjIyADIyMgAyMjL/+fn5//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////n5+f8yMjL/MjIyADIyMgAyMjIAMjIyADIyMv/5+fn/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////+fn5/zIyMv8yMjIAMjIyADIyMgAyMjIAMjIy//n5+f/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////5+fn/MjIy/zIyMgAyMjIAMjIyADIyMgAyMjL/+fn5//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////n5+f8yMjL/MjIyADIyMgAyMjIAMjIyADIyMv/5+fn/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////+fn5/zIyMv8yMjIAMjIyADIyMgAyMjIAMjIy//n5+f/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////5+fn/MjIy/zIyMgAyMjIAMjIyADIyMgAyMjL/+fn5//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////n5+f8yMjL/MjIyADIyMgAyMjIAMjIyADIyMvn09PT/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8PDw/zIyMvMyMjIAMjIyADIyMgAyMjIAMjIy293d3f/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////Y2Nj/MjIy1TIyMgAyMjIAMjIyADIyMgAyMjKTpaWl/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////6Kiov8xMTGQMTExADExMQAzMzMAMzMzADMzMy0xMTH8/f39///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////5+fn/MTEx/DMzMy0zMzMAMzMzADIyMgAyMjIAMjIyADIyMpOLi4v//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////4uLi/8xMTGQMTExADExMQAxMTEAKioqACoqKgAqKioAKioqBjIyMreGhob/4uLi/////////////////////////////////////////////////////////////////////////////////////////////////+Li4v+Ghob/MjIytyoqKgYqKioAKioqACoqKgAxMTEAKioqADExMQAqKioAMTExADExMXIxMTH2o6Oj/9jY2P///////////////////////////////////////////////////////////////////////////9jY2P+jo6P/MTEx9jExMXIxMTEAKioqADExMQAqKioAMTExADQ0NAA0NDQAKioqACoqKgA0NDQANDQ0ADQ0NCcyMjKNMjIyzzIyMv8yMjL/MjIy/zIyMv8yMjL/MjIy/zIyMv8yMjL/MjIy/zIyMv8yMjL/MjIy/zIyMv8yMjL/MjIyzzIyMo00NDQnNDQ0ADQ0NAAqKioAKioqADQ0NAA0NDQAMjIyACoqKgAyMjIAKioqADExMQAxMTEANDQ0ADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADQ0NAAxMTEAMTExACoqKgAxMTEAKioqADExMQAqKioAKioqACoqKgAqKioAMjIyADQ0NAA0NDQAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIANDQ0ADQ0NAAyMjIAKioqACoqKgAqKioAKioqACwsLAAsLCwAMjIyADMzMwAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADMzMwAyMjIALCwsACwsLAAxMTEALCwsADMzMx1TU1OqkJCQ8p2dnf+dnZ3/nZ2d/52dnf+dnZ3/nZ2d/5CQkPJTU1OqMzMzHSwsLAAxMTEALi4uAC4uLiaOjo7t1tbW/+Pj4//m5ub/5ubm/+bm5v/m5ub/5ubm/+bm5v/j4+P/1tbW/46Oju0uLi4lLi4uADIyMgBXV1eu5OTk//X19f/6+vr//Pz8//z8/P/8/Pz//Pz8//z8/P/8/Pz/+vr6//X19f/k5OT/VVVVrTExMQAyMjIAo6Oj9Pj4+P//////////////////////////////////////////////////////+Pj4/6CgoPEyMjIAMjIyALe3t//+/v7///////////////////////////////////////////////////////7+/v+2trb/MjIyADIyMgC5ubn/////////////////////////////////////////////////////////////////ubm5/zIyMgAyMjIAurq6/////////////////////////////////////////////////////////////////7q6uv8yMjIAMjIyALq6uv////////////////////////////////////////////////////////////////+6urr/MjIyADIyMgC6urr/////////////////////////////////////////////////////////////////urq6/zIyMgAyMjIAurq6/////////////////////////////////////////////////////////////////7q6uv8yMjIAMjIyAK6urvX///////////////////////////////////////////////////////////////+rq6vyMjIyADMzMwBgYGCv///////////////////////////////////////////////////////////+/v7/X19frjIyMgAuLi4ALi4uJqampu34+Pj////////////////////////////////////////////4+Pj/pqam7S4uLiYuLi4AMTExACwsLAAzMzMdYGBgqrGxsfO+vr7/vr6+/76+vv++vr7/vr6+/76+vv+xsbHzYGBgqjMzMx0sLCwAMTExACwsLAAsLCwAMjIyADMzMwAyMjIAMjIyADIyMgAyMjIAMjIyADIyMgAyMjIAMjIyADMzMwAyMjIALCwsACwsLAAtLS0APT09MnNzc3x3d3eAd3d3gHNzc3w9PT0yLS0tADw8PDXU1NT78PDw//Hx8f/x8fH/8PDw/9TU1Ps7Ozs0g4ODff39/f///////////////////////f39/4GBgXyLi4uA////////////////////////////////i4uLgIyMjID///////////////////////////////+MjIyAh4eHff///////////////////////////////4aGhnxAQEA16+vr+//////////////////////r6+v7Pz8/NS0tLQBBQUEyioqKfY+Pj4CPj4+AioqKfUFBQTItLS0Aenp6WMDAwL7AwMC+enp6WM7Ozr///////////87Ozr7Pz8+////////////Pz8++hoaGWNDQ0L/Q0NC/hoaGWMnJybXJycm1z8/Ptc/Pz7XMzMy1",
+  "ui_mask": "////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////Bf///wr///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///wr///8F////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////Av///wv///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8L////Av///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8L////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8L////AP///wD///8A////AP///wD///8A////AP///wD///8A////Bf///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8F////AP///wD///8A////AP///wD///8A////AP///wD///8K////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///wr///8A////AP///wD///8A////AP///wD///8A////AP///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///wD///8A////AP///wD///8A////AP///wD///8A////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////AP///wD///8A////AP///wD///8A////AP///wD///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8A////AP///wD///8A////AP///wD///8A////AP///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///wD///8A////AP///wD///8A////AP///wD///8A////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////AP///wD///8A////AP///wD///8A////AP///wD///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8A////AP///wD///8A////AP///wD///8A////AP///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///wD///8A////AP///wD///8A////AP///wD///8A////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////AP///wD///8A////AP///wD///8A////AP///wD///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8A////AP///wD///8A////AP///wD///8A////AP///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///wD///8A////AP///wD///8A////AP///wD///8A////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////AP///wD///8A////AP///wD///8A////AP///wD///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8A////AP///wD///8A////AP///wD///8A////AP///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///wD///8A////AP///wD///8A////AP///wD///8A////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8M////AP///wD///8A////AP///wD///8A////AP///wD///8K////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///wr///8A////AP///wD///8A////AP///wD///8A////AP///wX///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Bf///wD///8A////AP///wD///8A////AP///wD///8A////AP///wv///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///wv///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////Av///wv///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8L////Av///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wX///8K////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///wz///8K////Bf///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8B////B////wz///8N////Df///w3///8N////Df///w3///8M////B////wH///8A////AP///wD///8A////B////w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8H////AP///wD///8A////AP///wz///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////DP///wD///8A////AP///wD///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8A////AP///wD///8A////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////AP///wD///8A////AP///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///wD///8A////AP///wD///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8A////AP///wD///8A////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////AP///wD///8A////AP///w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///wD///8A////AP///wD///8M////Df///w3///8N////Df///w3///8N////Df///w3///8N////Df///wz///8A////AP///wD///8A////B////w3///8N////Df///w3///8N////Df///w3///8N////Df///w3///8H////AP///wD///8A////AP///wH///8H////DP///w3///8N////Df///w3///8N////Df///wz///8H////Af///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8H////Df///w3///8N////Df///wf///8A////AP///w3///8N////Df///w3///8N////Df///wD///8A////Df///w3///8N////Df///w3///8N////AP///wD///8N////Df///w3///8N////Df///w3///8A////AP///w3///8N////Df///w3///8N////Df///wD///8A////B////w3///8N////Df///w3///8H////AP///wD///8A////AP///wD///8A////AP///wD///8A////Av///wb///8G////Av///wb///8N////Df///wb///8G////Df///w3///8G////Av///wb///8G////Av///wf///8H////B////wf///8H"
+ },
+ "items": [
+  {
+   "tint": [
+    0.99607843,
+    0.23578037,
+    0.19999996,
+    1.0
+   ],
+   "name": " Color Red",
+   "desc": "Changes color of player to red",
+   "price": 100,
+   "qty": 1,
+   "bought": 0,
+   "img": "{fileID: 21300000, guid: f5fb7f73f1dfed74daa1ea2fe298843c, type: 3}"
+  },
+  {
+   "tint": [
+    0.99607843,
+    0.49365187,
+    0.19999996,
+    1.0
+   ],
+   "name": "Color",
+   "desc": "",
+   "price": 100,
+   "qty": 1,
+   "bought": 0,
+   "img": "{fileID: 21300000, guid: f5fb7f73f1dfed74daa1ea2fe298843c, type: 3}"
+  },
+  {
+   "tint": [
+    0.99607843,
+    0.86164004,
+    0.19999996,
+    1.0
+   ],
+   "name": "Color",
+   "desc": "",
+   "price": 100,
+   "qty": 1,
+   "bought": 0,
+   "img": "{fileID: 21300000, guid: f5fb7f73f1dfed74daa1ea2fe298843c, type: 3}"
+  },
+  {
+   "tint": [
+    0.8355584,
+    0.99607843,
+    0.19999996,
+    1.0
+   ],
+   "name": "Color",
+   "desc": "",
+   "price": 100,
+   "qty": 1,
+   "bought": 0,
+   "img": "{fileID: 21300000, guid: f5fb7f73f1dfed74daa1ea2fe298843c, type: 3}"
+  },
+  {
+   "tint": [
+    0.477223,
+    0.99607843,
+    0.19999996,
+    1.0
+   ],
+   "name": "Color",
+   "desc": "",
+   "price": 100,
+   "qty": 1,
+   "bought": 0,
+   "img": "{fileID: 21300000, guid: f5fb7f73f1dfed74daa1ea2fe298843c, type: 3}"
+  },
+  {
+   "tint": [
+    0.19999996,
+    0.99607843,
+    0.74256,
+    1.0
+   ],
+   "name": "Color",
+   "desc": "",
+   "price": 100,
+   "qty": 1,
+   "bought": 0,
+   "img": "{fileID: 21300000, guid: f5fb7f73f1dfed74daa1ea2fe298843c, type: 3}"
+  },
+  {
+   "tint": [
+    0.19999996,
+    0.99607843,
+    0.93287486,
+    1.0
+   ],
+   "name": "Color",
+   "desc": "",
+   "price": 100,
+   "qty": 1,
+   "bought": 0,
+   "img": "{fileID: 21300000, guid: f5fb7f73f1dfed74daa1ea2fe298843c, type: 3}"
+  },
+  {
+   "tint": [
+    0.19999996,
+    0.64124185,
+    0.99607843,
+    1.0
+   ],
+   "name": "Color",
+   "desc": "",
+   "price": 100,
+   "qty": 1,
+   "bought": 0,
+   "img": "{fileID: 21300000, guid: f5fb7f73f1dfed74daa1ea2fe298843c, type: 3}"
+  },
+  {
+   "tint": [
+    0.19999996,
+    0.3661565,
+    0.99607843,
+    1.0
+   ],
+   "name": "Color",
+   "desc": "",
+   "price": 100,
+   "qty": 1,
+   "bought": 0,
+   "img": "{fileID: 21300000, guid: f5fb7f73f1dfed74daa1ea2fe298843c, type: 3}"
+  },
+  {
+   "tint": [
+    0.3243227,
+    0.19999996,
+    0.99607843,
+    1.0
+   ],
+   "name": "Color",
+   "desc": "",
+   "price": 100,
+   "qty": 1,
+   "bought": 0,
+   "img": "{fileID: 21300000, guid: f5fb7f73f1dfed74daa1ea2fe298843c, type: 3}"
+  },
+  {
+   "tint": [
+    0.65916884,
+    0.19999996,
+    0.99607843,
+    1.0
+   ],
+   "name": "Color",
+   "desc": "",
+   "price": 100,
+   "qty": 1,
+   "bought": 0,
+   "img": "{fileID: 21300000, guid: f5fb7f73f1dfed74daa1ea2fe298843c, type: 3}"
+  },
+  {
+   "tint": [
+    0.94197595,
+    0.19999996,
+    0.99607843,
+    1.0
+   ],
+   "name": "Color",
+   "desc": "",
+   "price": 100,
+   "qty": 1,
+   "bought": 0,
+   "img": "{fileID: 21300000, guid: f5fb7f73f1dfed74daa1ea2fe298843c, type: 3}"
+  }
+ ]
+}

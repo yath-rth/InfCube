@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="ColorItemFunction" format=3]
+
+[ext_resource type="Script" path="res://ui/shop/color_item_function.gd" id="1_pd100"]
+
+[resource]
+script = ExtResource("1_pd100")

@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/core/ugui_rect.gd" id="1_lign7"]
+[ext_resource type="Script" path="res://ui/core/punch_button.gd" id="2_r751x"]
+[ext_resource type="Script" path="res://ui/core/ugui_button.gd" id="3_xrpcq"]
+[ext_resource type="Script" path="res://ui/shop/shop_item_tile.gd" id="4_0kmsl"]
+[ext_resource type="Script" path="res://ui/core/ugui_image.gd" id="5_3nu4m"]
+[ext_resource type="Texture2D" path="res://ui/textures/rounded_cube.png" id="6_xoowg"]
+[ext_resource type="Script" path="res://ui/core/tmp_text.gd" id="7_curkk"]
+
+[node name="Shop Item Button" type="Control" unique_id=1366726798]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_lign7")
+
+[node name="_PunchButton" type="Node" parent="." unique_id=1661119612]
+script = ExtResource("2_r751x")
+
+[node name="_UguiButton" type="Node" parent="." unique_id=2015337413]
+script = ExtResource("3_xrpcq")
+persistent_calls = Array[PackedStringArray]([PackedStringArray("/Shop Item Button", "UnityEngine.UI.Selectable", "Select", "")])
+target_graphic = NodePath("../Shop Item Button")
+
+[node name="_ShopItemTile" type="Node" parent="." unique_id=1970759710]
+script = ExtResource("4_0kmsl")
+tile_item_image = NodePath("../Shop Item Button")
+tile_text = NodePath("../Text (TMP)")
+
+[node name="Shop Item Button" type="Control" parent="." unique_id=1003498992]
+texture_filter = 2
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("5_3nu4m")
+texture = ExtResource("6_xoowg")
+ppu_multiplier = 0.23
+color = Color(1, 0.4438746, 0.25, 1)
+size_delta = Vector2(80, 80)
+
+[node name="Text (TMP)" type="Control" parent="." unique_id=512373702]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("7_curkk")
+text = "Button
+"
+font_size = 20.0
+auto_size = true
+font_size_min = 13.85
+font_size_max = 25.0
+bold = true
+h_align = 2
+v_align = 512
+kerning = true
+color = Color(0, 0, 0, 1)
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+size_delta = Vector2(80, 80)

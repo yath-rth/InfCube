@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/core/ugui_rect.gd" id="1_vmog0"]
+[ext_resource type="Script" path="res://ui/leaderboard/leaderboard_item.gd" id="2_r6cjh"]
+[ext_resource type="Material" path="res://ui/textures/builtin_sprite.tres" id="3_kfypj"]
+[ext_resource type="Script" path="res://ui/core/ugui_image.gd" id="4_tvk0a"]
+[ext_resource type="Texture2D" path="res://ui/textures/ui_sprite.tres" id="5_cysg5"]
+[ext_resource type="Script" path="res://ui/core/tmp_text.gd" id="6_n5bfl"]
+
+[node name="Leaderboard Item" type="Control" unique_id=403653147]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_vmog0")
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(0, 0)
+size_delta = Vector2(300, 100)
+
+[node name="_LeaderboardItem" type="Node" parent="." unique_id=328145007]
+script = ExtResource("2_r6cjh")
+name_txt = NodePath("../Name")
+rank_txt = NodePath("../Rank")
+score_txt = NodePath("../Score")
+
+[node name="Shop Item Button" type="Control" parent="." unique_id=2055239797]
+texture_filter = 4
+material = ExtResource("3_kfypj")
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_tvk0a")
+texture = ExtResource("5_cysg5")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+ppu_multiplier = 0.23
+color = Color(0.735849, 0.735849, 0.735849, 1)
+anchor_min_u = Vector2(0, 0.5)
+anchor_max_u = Vector2(1, 0.5)
+size_delta = Vector2(0, 100)
+
+[node name="Rank" type="Control" parent="." unique_id=1263799458]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("6_n5bfl")
+text = "2"
+font_size = 20.0
+auto_size = true
+font_size_min = 13.85
+font_size_max = 25.0
+bold = true
+h_align = 2
+v_align = 512
+kerning = true
+color = Color(0, 0, 0, 1)
+anchor_min_u = Vector2(0, 0.5)
+anchor_max_u = Vector2(0, 0.5)
+anchored_position = Vector2(57.129, 0)
+size_delta = Vector2(114.2581, 182)
+
+[node name="Name" type="Control" parent="." unique_id=2129384085]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("6_n5bfl")
+text = "John Doe"
+font_size = 20.0
+font_size_min = 13.85
+font_size_max = 25.0
+bold = true
+h_align = 2
+v_align = 512
+kerning = true
+color = Color(0, 0, 0, 1)
+anchor_min_u = Vector2(0, 0.5)
+anchor_max_u = Vector2(1, 0.5)
+size_delta = Vector2(-170.1445, 80)
+
+[node name="Score" type="Control" parent="." unique_id=1532191644]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("6_n5bfl")
+text = "567"
+font_size = 20.0
+auto_size = true
+font_size_min = 13.85
+font_size_max = 25.0
+bold = true
+h_align = 2
+v_align = 512
+kerning = true
+color = Color(0, 0, 0, 1)
+anchor_min_u = Vector2(1, 0.5)
+anchor_max_u = Vector2(1, 0.5)
+anchored_position = Vector2(-60.498184, 0)
+size_delta = Vector2(120.9965, 182)

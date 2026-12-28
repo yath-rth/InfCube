@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/core/ugui_rect.gd" id="1_mqtr6"]
+[ext_resource type="Material" path="res://ui/textures/builtin_sprite.tres" id="2_dl2f4"]
+[ext_resource type="Script" path="res://ui/core/ugui_image.gd" id="3_6rv8v"]
+[ext_resource type="Texture2D" path="res://ui/textures/input_field_background.tres" id="4_yvdaw"]
+[ext_resource type="Script" path="res://ui/core/ugui_content_size_fitter.gd" id="5_tdshr"]
+[ext_resource type="Script" path="res://ui/core/ugui_linear_layout_group.gd" id="6_2uo8a"]
+[ext_resource type="Script" path="res://ui/core/tmp_text.gd" id="7_aggi6"]
+
+[node name="Counter" type="Control" unique_id=239370670]
+layout_mode = 3
+anchors_preset = 0
+scale = Vector2(1.1237, 1.1237)
+mouse_filter = 2
+script = ExtResource("1_mqtr6")
+anchor_min_u = Vector2(1, 1)
+anchor_max_u = Vector2(1, 1)
+anchored_position = Vector2(-106.12659, -53.513367)
+size_delta = Vector2(191.659, 65.796)
+local_scale = Vector3(1.1237, 1.1237, 1.1237)
+
+[node name="Counter" type="Control" parent="." unique_id=1641979448]
+texture_filter = 4
+material = ExtResource("2_dl2f4")
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("3_6rv8v")
+texture = ExtResource("4_yvdaw")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+ppu_multiplier = 0.52
+color = Color(0, 0, 0, 0.6117647)
+raycast_target = false
+anchor_min_u = Vector2(1, 0.5)
+anchor_max_u = Vector2(1, 0.5)
+anchored_position = Vector2(-13.179207, 28.303402)
+pivot = Vector2(0.96, 0.97)
+
+[node name="_UguiContentSizeFitter" type="Node" parent="Counter" unique_id=1299023419]
+script = ExtResource("5_tdshr")
+horizontal_fit = 2
+vertical_fit = 2
+
+[node name="_UguiLinearLayoutGroup" type="Node" parent="Counter" unique_id=1524100194]
+script = ExtResource("6_2uo8a")
+vertical = true
+spacing = 19.35
+use_scale = [true, true]
+pad_left = 11
+pad_right = 55
+pad_top = 10
+pad_bottom = 10
+child_alignment = 4
+
+[node name="Counter Text" type="Control" parent="Counter" unique_id=1743552974]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("7_aggi6")
+text = "0"
+h_align = 4
+v_align = 512
+character_spacing = 8.93
+kerning = true
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(0, 0)
+
+[node name="Icon" type="Control" parent="." unique_id=1109642607]
+texture_filter = 2
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("3_6rv8v")
+anchor_min_u = Vector2(1, 0.5)
+anchor_max_u = Vector2(1, 0.5)
+anchored_position = Vector2(-18.69284, 0)
+size_delta = Vector2(37.385696, 40.16)
+pivot = Vector2(0.83, 0.5)

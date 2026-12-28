@@ -12,6 +12,7 @@ var _screen := Vector2.ZERO
 
 
 func _enter_tree() -> void:
+	add_to_group(&"ugui_canvas")
 	process_priority = 1000
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visibility_changed.connect(func() -> void: dirty = true)

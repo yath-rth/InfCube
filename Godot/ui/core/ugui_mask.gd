@@ -1,13 +1,13 @@
 class_name UguiMask
 extends UguiComponent
-## RectMask2D (sprite_mask false) or Mask with the built-in UIMask sprite. UIMask is opaque from 0.88 px inside
-## its outline (two sprite pixels per unit), so its stencil is an inset rectangle here; the 5 unit corner arcs
-## never touch any content in this game.
+## RectMask2D (sprite_mask false) or Mask with the built-in UIMask sprite. The outer 3.5 pixels
+## of UIMask are transparent (two sprite pixels per unit), so its stencil is an inset rectangle here; the 5 unit
+## corner arcs never touch any content in this game.
 
 @export var sprite_mask := false
 @export var padding := Vector4.ZERO  # left, bottom, right, top
 
-const UIMASK_INSET := 0.0
+const UIMASK_INSET := 1.76
 
 
 func clip_rect() -> Rect2:
