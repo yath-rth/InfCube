@@ -141,7 +141,7 @@ def check_speed(c, a):
     c.check("the client uses the server's speed", lag < 1e-6, lag)
 
 
-def check_relay(c, a, b, tolerance=0.35, manual=False):
+def check_relay(c, a, b, tolerance=0.25, manual=False):
     """a's turns arrive at b, and b shows a mirrored in x where a really is."""
     end = min(a.events[-1]["t"], b.events[-1]["t"], *[e["t"] for e in a.all("over") + b.all("over")])
     turns = [e for e in a.all("side") if e["side"] != 0 and e["t"] < end - 0.3]
@@ -358,8 +358,11 @@ def test_manual_turns(c):
     finish(c, [a, b], 60)
     sent = {m["payload"]["side"] for m in b.all("player_move")}
     c.check("Player.turn() sends -1 and 1", -1 in sent and 1 in sent, sent)
-    after = [e["side"] for e in b.all("remote_side") if e["t"] > b.all("player_move")[min(2, len(b.all("player_move")) - 1)]["t"]]
-    c.check("so the opponent sees every manual turn as -1 (original bug)", set(after) <= {-1}, after)
+    moves = b.all("player_move")
+    shown = [e for e in b.all("track") if e["t"] > moves[0]["t"] + 0.1]
+    c.check("so the opponent always walks to -x (original bug)", len(shown) > 50 and {e["rside"] for e in shown} == {-1}, len(shown))
+    jump = max(abs(q["rx"] - p["rx"]) for p, q in zip(shown, shown[1:]))
+    c.check("and jumps back at each turn", jump > 1.0, f"{jump:.2f} units")
     c.check("the tapping player survives", not a.all("over"))
 
 
@@ -453,7 +456,7 @@ def main():
     user = os.path.join(os.environ.get("APPDATA", ""), "Godot", "app_userdata", "InfCube")
     if os.path.isdir(user):
         for f in os.listdir(user):
-            if f.startswith("test_c") and f.endswith(".json"):
+            if f.startswith(("test_c", "golden_g", "unit_save")) and f.endswith(".json"):
                 os.remove(os.path.join(user, f))
     sys.exit(1 if failed else 0)
 
