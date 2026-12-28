@@ -201,7 +201,7 @@ class Driver extends Node:
 						Input.parse_input_event(e)
 				"click":
 					var ui: GameUI = get_tree().current_scene.get_node("Canvas")
-					var target: UguiRect = ui.get_node({username = "Auth/Username", password = "Auth/Password"}.get(a[1], a[1]))
+					var target: UguiRect = ui.get_node({username = "Auth/Username", password = "Auth/Password"}.get(a[1], " ".join(a.slice(1))))
 					_click(target.screen_xform() * (target.rect_size * 0.5))
 				"type":
 					for ch in a[1]:
