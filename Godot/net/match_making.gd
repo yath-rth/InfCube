@@ -1,7 +1,7 @@
 class_name MatchMaking
 extends Node
-## MatchMaking.cs. `matchmakingUI` is not assigned in the scene, so the original throws where it is hidden:
-## after a 60 s timeout the search flag stays set and no new search can start until the scene is reloaded.
+## MatchMaking.cs. However a search ends (timeout, cancel, connection refused or lost), it leaves the server's queue
+## and a new one can start. The original stayed "searching" until the scene was reloaded.
 
 const TIMEOUT := 60.0
 const POLL := 0.5
@@ -48,6 +48,10 @@ func _matchmaking_loop(run: int) -> void:
 		await connection.connect_to_server()
 		if run != _run:
 			return
+		if not connection.is_connected_to_server:
+			print("No connection, search ended")
+			_end_search()
+			return
 
 	print("Starting search for opponent")
 	connection.send_message(ClientMessage.new(MessageTypes.JOIN, connection.room_id, connection.player_id))
@@ -58,12 +62,14 @@ func _matchmaking_loop(run: int) -> void:
 		await UnityRuntime.instance.wait_for_seconds(self, POLL)
 		if run != _run:
 			return
+		if not _opponent_found and not connection.is_connected_to_server:
+			print("Connection lost, search ended")
+			_end_search()
+			return
 
 	if not _opponent_found:
 		print("Matchmaking timed out")
-		if not _hide_ui():
-			return
-		is_searching = false
+		_end_search()
 		return
 
 	print("Opponent found")
@@ -75,18 +81,13 @@ func opponent_found() -> void:
 	_opponent_found = true
 
 
-## False where the original's SetActive on the unassigned object throws and aborts the caller
-func _hide_ui() -> bool:
-	if matchmaking_ui == null:
-		push_warning("UnassignedReferenceException: matchmakingUI of MatchMaking has not been assigned")
-		return false
+func _end_search() -> void:
+	is_searching = false
+	ConnectionManager.instance.disconnect_socket()  # the server drops closed connections from its queue
 	UnityRuntime.set_active(matchmaking_ui, false)
-	return true
 
 
 ## Not wired to any button or key in the scene
 func cancel_search() -> void:
 	_run += 1
-	is_searching = false
-	ConnectionManager.instance.disconnect_socket()
-	_hide_ui()
+	_end_search()

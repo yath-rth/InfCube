@@ -1,7 +1,7 @@
 class_name ConnectionManager
 extends Node
-## ConnectionManager.cs on top of WebSocketPeer. Kept from the original: a refused connection leaves the search
-## waiting forever, `is_connected_to_server` never goes back to false, and "opponent_disconnected" is ignored.
+## ConnectionManager.cs on top of WebSocketPeer. Unlike the original it notices when a connection is refused or lost,
+## and can connect again afterwards. Kept from the original: "opponent_disconnected" is ignored.
 
 signal message_received(message: ServerMessage)
 
@@ -18,9 +18,8 @@ var remote_players: Array[NetworkPlayer] = []
 var pending_turns: Array[InputPayload] = []
 
 var _ws: WebSocketPeer
-var _ws_opened := false
-var _ws_closed := false
-var _closing := false
+## Sockets that were told to close; polled until the server has confirmed it
+var _closing: Array[WebSocketPeer] = []
 var _has_player_id := false
 ## never set in the original either
 var _has_joined := false
@@ -41,13 +40,20 @@ func _exit_tree() -> void:
 
 func disconnect_socket() -> void:
 	if _ws == null:
-		push_warning("NullReferenceException: Disconnect without a socket")
 		return
-	if _ws.get_ready_state() == WebSocketPeer.STATE_OPEN:
-		_closing = true
-		_ws.close(1000)
+	_ws.close(1000)
+	_closing.append(_ws)
+	_forget_socket()
 
 
+func _forget_socket() -> void:
+	_ws = null
+	is_connected_to_server = false
+	_has_player_id = false
+	_has_joined = false
+
+
+## Returns once connected, or once that has failed (see `is_connected_to_server`)
 func connect_to_server() -> void:
 	if _ws != null:
 		return
@@ -57,11 +63,10 @@ func connect_to_server() -> void:
 	_ws = WebSocketPeer.new()
 	_ws.inbound_buffer_size = 1 << 20
 	_ws.handshake_headers = PackedStringArray(["Authorization: Bearer " + Auth.instance.token])
-	_ws_opened = false
-	_ws_closed = false
-	_closing = false
-	_ws.connect_to_url(url)
-	await UnityRuntime.instance.wait_until(self, func() -> bool: return is_connected_to_server)
+	if _ws.connect_to_url(url) != OK:
+		_forget_socket()
+		return
+	await UnityRuntime.instance.wait_until(self, func() -> bool: return is_connected_to_server or _ws == null)
 
 
 func _is_open() -> bool:
@@ -85,26 +90,25 @@ func _process(_delta: float) -> void:
 
 
 func _poll() -> void:
+	for old: WebSocketPeer in _closing.duplicate():
+		old.poll()
+		if old.get_ready_state() == WebSocketPeer.STATE_CLOSED:
+			_closing.erase(old)
+			print("WS Closed")
 	if _ws == null:
 		return
 	_ws.poll()
 	var state := _ws.get_ready_state()
-	if state == WebSocketPeer.STATE_OPEN and not _ws_opened:
-		_ws_opened = true
+	if state == WebSocketPeer.STATE_OPEN and not is_connected_to_server:
 		is_connected_to_server = true
 		print("WebSocket connected")
 	while _ws != null and _ws.get_available_packet_count() > 0:
 		var message := ServerMessage.parse(_ws.get_packet().get_string_from_utf8())
 		if message != null:
 			_on_message(message)
-	if state == WebSocketPeer.STATE_CLOSED and not _ws_closed:
-		_ws_closed = true
-		if not _ws_opened:
-			push_warning("WS Error: Unable to connect to the remote server")
-		print("WS Closed")
-		if _closing:  # only Disconnect() forgets the socket
-			_has_joined = false
-			_ws = null
+	if state == WebSocketPeer.STATE_CLOSED and _ws != null:
+		push_warning("WS Error: %s" % ("the server closed the connection" if is_connected_to_server else "Unable to connect to the remote server"))
+		_forget_socket()
 
 
 func send_move_input(side: int) -> void:

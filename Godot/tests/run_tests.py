@@ -218,8 +218,8 @@ def test_auth(c):
     r = x.all("refreshed")
     c.check("the session can be refreshed", bool(r) and r[0]["kept"] and r[0]["changed"])
     m = x.all("mark", text="refused")
-    c.check("a refused WebSocket leaves the client searching, unconnected, in the menu (as the original)",
-            bool(m) and m[0]["searching"] and not m[0]["connected"] and m[0]["state"] == 0 and not x.all("welcome"))
+    c.check("a refused WebSocket ends the search",
+            bool(m) and not m[0]["searching"] and not m[0]["connected"] and m[0]["state"] == 0 and not x.all("welcome"))
     c.check("no script errors", not x.script_errors())
     host, port = SERVER.split(":")
     for what, header in [("without a token", ""), ("with a false token", "Authorization: Bearer nonsense\r\n")]:
@@ -328,41 +328,33 @@ def test_disconnect(c):
 
 
 def test_cancel(c):
-    a = Client("register $ME;wait 1.1;waitfile $GO;search;wait 1;cancel;mark cancelled;wait 0.5;search;wait 4;mark again;logout;quit")
-    b = Client("register $ME;wait 1.1;waitfile $GO;timeout 2;search;wait 3;mark alone;logout;quit")
-    c.check("clients registered", all(x.wait("cmd", 40, cmd="waitfile") for x in (a, b)))
-    with QUEUE:
-        a.start_search()
-        a.wait("mark", 20, text="cancelled")
-        time.sleep(0.2)
-        b.start_search()
-        b.wait("mark", 20, text="alone")
-        b.finish(10)
-    finish(c, [a, b], 20)
-    m = a.all("mark", text="cancelled")
-    c.check("cancelled", bool(m) and not m[0]["searching"] and m[0]["state"] == 0)
-    c.check("a cancelled player is not matched", not a.all("welcome") and not b.all("welcome"))
-    m = a.all("mark", text="again")
-    c.check("searching again after a cancel stays without a connection (original bug)", bool(m) and m[0]["searching"] and m[0]["state"] == 0
-            and any("SendMessage called but ws is null" in l for l in a.other))
+    ended_search_leaves_the_queue(c, "search;wait 1;cancel", 0)
 
 
 def test_timeout(c):
-    a = Client("register $ME;wait 1.1;waitfile $GO;timeout 2;search;wait 3;mark timed_out;search;wait 6;mark later;quit")
-    b = Client(JOIN + "wait 1;quit")
+    ended_search_leaves_the_queue(c, "timeout 2;search;wait 3.5;timeout 60", 1)
+
+
+def ended_search_leaves_the_queue(c, script, timeouts):
+    a = Client(f"register $ME;wait 1.1;waitfile $GO;{script};mark ended;waitfile $NEXT;search;waitstate 1 20;mark second;quit")
+    b = Client("register $ME;wait 1.1;waitfile $GO;search;wait 2;mark alone;waitstate 1 20;mark second;quit")
     c.check("clients registered", all(x.wait("cmd", 40, cmd="waitfile") for x in (a, b)))
     with QUEUE:
         a.start_search()
-        m = a.wait("mark", 20, text="timed_out")
-        c.check("times out", any("Matchmaking timed out" in l for l in a.other) and m["state"] == 0)
-        c.check("the search flag stays set, so a new search is ignored (original bug)", m["searching"] and bool(a.wait("cmd", 2, cmd="search")))
+        a.wait("mark", 20, text="ended")
+        time.sleep(0.2)
         b.start_search()
-        b.wait("state", 20, state=1)
-        a.wait("welcome", 5)
-    finish(c, [a, b], 30)
-    c.check("still queued on the server: the next player is matched with it and plays alone (original bug)",
-            bool(a.all("welcome")) and bool(b.all("state", state=1)) and a.all("mark", text="later")[0]["state"] == 0)
-    c.check("warned about the duplicate search", any("Already searching" in l for l in a.other))
+        b.wait("mark", 20, text="alone")
+        alone = not a.all("welcome") and not b.all("welcome")
+        a.start_next()
+        for x in (a, b):
+            x.wait("mark", 25, text="second")
+    finish(c, [a, b], 20)
+    m = a.all("mark", text="ended")
+    c.check("the search has ended", bool(m) and not m[0]["searching"] and not m[0]["connected"] and m[0]["state"] == 0)
+    c.check("timed out", len([l for l in a.other if "Matchmaking timed out" in l]) == timeouts)
+    c.check("the player is no longer matched", alone)
+    c.check("a new search works", all(x.all("welcome") and x.all("mark", text="second")[0]["state"] == 1 for x in (a, b)))
 
 
 def test_two_matches(c):

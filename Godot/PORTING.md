@@ -69,10 +69,10 @@ Each fix is its own commit on `godot-port-fixes`; the exact copy is the commit b
 - Manual turns are sent as 0/1 like automatic ones, so the opponent sees them where they happen (they drifted and snapped back).
 - Closing the shop returns to the menu camera instead of the game camera.
 - A purchase without enough coins costs nothing (it took the price of the previous purchase).
+- A search that times out, is cancelled, or loses its connection leaves the queue, and a new one can start.
 
 ## Original behaviour kept on purpose
 - The player steers itself (`autoTurn`).
-- A cancelled or timed-out search blocks later searches until the scene reloads. A rejected WebSocket searches forever.
 - `opponent_disconnected` is ignored. A match found within 1 s of loading never starts.
 - Coins never spawn; the click sound never plays; Death, Wind and Highscore particles are ported but never shown.
 
