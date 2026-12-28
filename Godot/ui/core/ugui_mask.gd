@@ -7,7 +7,7 @@ extends UguiComponent
 @export var sprite_mask := false
 @export var padding := Vector4.ZERO  # left, bottom, right, top
 
-const UIMASK_INSET := 1.0
+const UIMASK_INSET := 0.5
 
 
 func clip_rect() -> Rect2:
