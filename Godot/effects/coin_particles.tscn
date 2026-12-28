@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://effects/unity_particles.gd" id="script"]
+[ext_resource type="Script" path="res://effects/unity_min_max_curve.gd" id="curve"]
+[ext_resource type="Material" path="res://effects/materials/coin.tres" id="material"]
+
+[sub_resource type="Resource" id="start_speed"]
+script = ExtResource("curve")
+scalar = 20.0
+
+[sub_resource type="Resource" id="start_size"]
+script = ExtResource("curve")
+scalar = 0.5
+
+[sub_resource type="Resource" id="start_rotation"]
+script = ExtResource("curve")
+scalar = 0.0
+
+[sub_resource type="Resource" id="size_over_lifetime"]
+script = ExtResource("curve")
+mode = 1
+scalar = 1.0
+max_keys = PackedFloat32Array(0.0, 1.0, 0.02339341, 0.02339341, 1.0, 0.0, -3.1490774, -3.1490774)
+
+[node name="Coin Collect Particles" type="Node3D"]
+transform = Transform3D(0.2, 0.0, 0.0, 0.0, 0.2, 0.0, 0.0, 0.0, 0.2, 0.0, 0.0, 0.0)
+visible = false
+script = ExtResource("script")
+duration = 0.4
+looping = false
+play_on_awake = true
+world_space = false
+max_particles = 1000
+start_lifetime = 0.2
+start_speed = SubResource("start_speed")
+start_size = SubResource("start_size")
+start_rotation = SubResource("start_rotation")
+gravity_modifier = 1.0
+rate_over_time = 10.0
+burst_count = 50
+shape = 0
+shape_radius = 0.97
+shape_angle = 25.0
+shape_scale = Vector3(1.0, 1.0, 1.0)
+size_over_lifetime = SubResource("size_over_lifetime")
+render = 1
+material = ExtResource("material")
