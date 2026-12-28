@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://pku207xlfrgi"
+path="res://.godot/imported/ssao.glsl-c253d8b1d7dae788853dc7f37c7b52f5.res"
+
+[deps]
+
+source_file="res://rendering/post/ssao.glsl"
+dest_files=["res://.godot/imported/ssao.glsl-c253d8b1d7dae788853dc7f37c7b52f5.res"]
+
+[params]
+

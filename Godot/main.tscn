@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://rendering/environment.tscn" id="env"]
+[ext_resource type="PackedScene" path="res://rendering/camera_rig.tscn" id="rig"]
+[ext_resource type="PackedScene" path="res://effects/death_particles.tscn" id="death"]
+[ext_resource type="PackedScene" path="res://effects/wind.tscn" id="wind"]
+[ext_resource type="PackedScene" path="res://ui/canvas.tscn" id="canvas"]
+[ext_resource type="PackedScene" path="res://game/game_root.tscn" id="game"]
+
+[node name="Main" type="Node3D"]
+
+[node name="Environment" parent="." instance=ExtResource("env")]
+
+[node name="CameraRig" parent="." instance=ExtResource("rig")]
+
+[node name="Death Particles" parent="CameraRig/MainCamera" instance=ExtResource("death")]
+visible = false
+
+[node name="Wind" parent="CameraRig/MainCamera" instance=ExtResource("wind")]
+visible = false
+
+[node name="Canvas" parent="." instance=ExtResource("canvas")]
+
+[node name="GameRoot" parent="." node_paths=PackedStringArray("ui", "camera_rig") instance=ExtResource("game")]
+ui = NodePath("../Canvas")
+camera_rig = NodePath("../CameraRig")
+
+[editable path="CameraRig"]

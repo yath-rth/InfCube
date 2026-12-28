@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://rendering/shaders/urp_simple_lit.gdshader" id="1_lqgwq"]
+[ext_resource type="Texture2D" path="res://rendering/post/ssao_texture.tres" id="2_vc12v"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_lqgwq")
+shader_parameter/ssao_texture = ExtResource("2_vc12v")
+shader_parameter/base_color = Color(1, 1, 1, 1)
+shader_parameter/emission = Vector3(4.5947933, 4.5947933, 4.5947933)

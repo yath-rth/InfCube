@@ -1,0 +1,26 @@
+# Isolated copy of the backend for the Godot multiplayer tests.
+# Listens on 8090 and uses a throwaway database, so it never touches the dev stack.
+#   docker compose -f Godot/tests/docker-compose.test.yml up -d --build
+name: infcube_godot_test
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: infcube_test
+      POSTGRES_USER: infcube_test
+      POSTGRES_PASSWORD: infcube_test
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U infcube_test -d infcube_test"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+  app:
+    build: ../../Backend
+    environment:
+      POSTGRES_DB: infcube_test
+      POSTGRES_USER: infcube_test
+      POSTGRES_PASSWORD: infcube_test
+    ports: ["127.0.0.1:${INFCUBE_TEST_PORT:-8090}:8080"]
+    depends_on:
+      postgres: {condition: service_healthy}

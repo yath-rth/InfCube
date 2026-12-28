@@ -1,0 +1,54 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://rendering/post/urp_ssao_effect.gd" id="1"]
+[ext_resource type="Script" path="res://rendering/post/urp_post_effect.gd" id="2"]
+[ext_resource type="Material" path="res://rendering/materials/skybox.tres" id="3"]
+[ext_resource type="Script" path="res://rendering/game_color_manager.gd" id="4"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0, 0, 0, 1)
+ambient_light_source = 1
+ambient_light_energy = 0.0
+reflected_light_source = 1
+tonemap_mode = 0
+
+[sub_resource type="CompositorEffect" id="ssao"]
+script = ExtResource("1")
+
+[sub_resource type="CompositorEffect" id="post"]
+script = ExtResource("2")
+
+[sub_resource type="Compositor" id="comp"]
+compositor_effects = Array[CompositorEffect]([SubResource("ssao"), SubResource("post")])
+
+[sub_resource type="QuadMesh" id="quad"]
+material = ExtResource("3")
+custom_aabb = AABB(-10000, -10000, -10000, 20000, 20000, 20000)
+
+[node name="Environment" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+compositor = SubResource("comp")
+
+[node name="DirectionalLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025444, -0.383022154, 0.321393776, -7e-09, 0.642787632, 0.766044424, -0.49999993, -0.663413965, 0.556670442, 0.0, 3.0, 0.0)
+light_color = Color(1, 0.8962272, 0.8091898, 1)
+light_energy = 0.9
+light_specular = 1.0
+shadow_enabled = true
+shadow_normal_bias = 2.6
+shadow_blur = 0.0
+directional_shadow_mode = 2
+directional_shadow_split_1 = 0.067
+directional_shadow_split_2 = 0.2
+directional_shadow_split_3 = 0.467
+directional_shadow_max_distance = 150.0
+
+[node name="Skybox" type="MeshInstance3D" parent="."]
+mesh = SubResource("quad")
+cast_shadow = 0
+
+[node name="GameColorManager" type="Node" parent="."]
+script = ExtResource("4")

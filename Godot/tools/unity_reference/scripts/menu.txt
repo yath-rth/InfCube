@@ -1,0 +1,52 @@
+color 5
+wait 5
+reload
+seq open_transition 0.05
+wait 1.3
+seqstop
+wait 6
+shot menu_auth
+dump menu_auth
+wait 0.3
+auth $USER $PASS
+wait 0.5
+shot menu_loggedin
+dump menu_loggedin
+particles menu_particles
+wait 0.2
+shop
+seq shop_open 0.05
+wait 1.3
+seqstop
+wait 3
+shot shop
+dump shop
+wait 0.2
+close
+wait 5
+shot after_shop_close
+wait 0.1
+leaderboard
+wait 5
+shot leaderboard_empty
+wait 0.2
+fakeboard 5
+wait 0.5
+shot leaderboard_sample_rows
+dump leaderboard
+wait 0.2
+close
+wait 1
+worldonly
+wait 0.2
+shot menu_world_only
+wait 0.1
+skyonly
+wait 0.2
+shot sky_only
+wait 0.1
+post off
+wait 0.2
+shot sky_only_no_post
+wait 0.1
+quit

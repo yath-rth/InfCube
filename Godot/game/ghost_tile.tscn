@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/tile.gd" id="tile"]
+[ext_resource type="Script" path="res://game/model.gd" id="model"]
+
+[node name="Ghost Tile" type="Node3D"]
+script = ExtResource("tile")
+unity_layer = 11
+pool_index = 3
+faller_layer = 12
+counter_layer = 20
+ghost = true
+
+[node name="Model" type="MeshInstance3D" parent="."]
+script = ExtResource("model")
+mesh_path = "res://rendering/meshes/rounded_cube.tres"
+material_paths = Array[String](["res://rendering/materials/ghost_tile.tres", "res://rendering/materials/ghost_tile.tres"])

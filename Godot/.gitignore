@@ -1,0 +1,5 @@
+.godot/
+*.tmp
+export/
+tests/output/
+__pycache__/

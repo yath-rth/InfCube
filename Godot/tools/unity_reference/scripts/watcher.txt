@@ -1,0 +1,36 @@
+color 5
+wait 5
+auth $USER $PASS
+wait 1
+search
+waitfound 100
+track match
+seq blend 0.05
+waitstate 1 5
+wait 2
+seqstop
+shot game_start
+wait 0.4
+waitturns 3 20
+shot game_turn3
+wait 0.1
+seq tiles 0.05
+wait 1.5
+seqstop
+waitturns 8 30
+shot game_turn8
+dump game_turn8
+particles game_particles
+waitover 30
+seq close_transition 0.05
+waitmenu 5
+seqstop
+seq reopen_transition 0.05
+wait 1.2
+seqstop
+trackstop
+wait 2
+shot menu_after_game
+dump menu_after_game
+wait 0.2
+quit

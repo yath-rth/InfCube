@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://effects/unity_particles.gd" id="script"]
+[ext_resource type="Script" path="res://effects/unity_min_max_curve.gd" id="curve"]
+[ext_resource type="Material" path="res://rendering/materials/player.tres" id="material"]
+
+[sub_resource type="Resource" id="start_speed"]
+script = ExtResource("curve")
+mode = 2
+scalar = 15.0
+max_keys = PackedFloat32Array(0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0)
+min_keys = PackedFloat32Array(0.0, 0.35930762, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0)
+
+[sub_resource type="Resource" id="start_size"]
+script = ExtResource("curve")
+mode = 2
+scalar = 0.5
+max_keys = PackedFloat32Array(0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0)
+min_keys = PackedFloat32Array(0.0, 0.30908814, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0)
+
+[sub_resource type="Resource" id="start_rotation"]
+script = ExtResource("curve")
+mode = 2
+scalar = 1.5707963
+max_keys = PackedFloat32Array(0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0)
+min_keys = PackedFloat32Array(0.00883102, 1.0, 0.0, 0.0, 0.99645996, -1.0, 0.0, 0.0)
+
+[sub_resource type="Resource" id="size_over_lifetime"]
+script = ExtResource("curve")
+mode = 1
+scalar = 1.0
+max_keys = PackedFloat32Array(0.0, 1.0, -0.02207045, -0.02207045, 0.8677501, 0.5738914, -1.4551163, -1.4551163, 1.0, 0.0, -0.01684907, -0.01684907)
+
+[sub_resource type="Resource" id="rotation_over_lifetime"]
+script = ExtResource("curve")
+scalar = 0.7853982
+
+[node name="Death Particles" type="Node3D"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, -0.66485461, -0.74697279, 0.0, 0.74697279, -0.66485461, -0.04685632, 9.123555, -19.229836)
+visible = false
+script = ExtResource("script")
+duration = 2.0
+looping = true
+play_on_awake = true
+world_space = false
+max_particles = 1000
+start_lifetime = 4.0
+start_speed = SubResource("start_speed")
+start_size = SubResource("start_size")
+start_rotation = SubResource("start_rotation")
+gravity_modifier = 0.0
+rate_over_time = 100.0
+shape = 12
+shape_radius = 5.05
+shape_angle = 25.0
+shape_scale = Vector3(1.0, 1.0, 1.0)
+size_over_lifetime = SubResource("size_over_lifetime")
+rotation_over_lifetime = SubResource("rotation_over_lifetime")
+render = 1
+material = ExtResource("material")

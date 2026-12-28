@@ -1,0 +1,11 @@
+color 5
+wait 5
+auth $USER $PASS
+wait 1
+search
+waitfound 100
+track match
+waitover 100
+wait 0.2
+trackstop
+quit

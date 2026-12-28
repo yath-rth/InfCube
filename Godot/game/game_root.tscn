@@ -1,0 +1,215 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/unity_runtime.gd" id="runtime"]
+[ext_resource type="Script" path="res://game/game_root.gd" id="root"]
+[ext_resource type="Script" path="res://game/object_pooler.gd" id="pooler"]
+[ext_resource type="Script" path="res://game/points_manager.gd" id="points"]
+[ext_resource type="Script" path="res://game/settings_manager.gd" id="settings"]
+[ext_resource type="Script" path="res://save/save_manager.gd" id="save"]
+[ext_resource type="Script" path="res://net/auth.gd" id="auth"]
+[ext_resource type="Script" path="res://net/connection_manager.gd" id="conn"]
+[ext_resource type="Script" path="res://net/match_making.gd" id="match"]
+[ext_resource type="Script" path="res://net/position_transmitter.gd" id="pos"]
+[ext_resource type="Script" path="res://game/scene_manager.gd" id="scenem"]
+[ext_resource type="Script" path="res://game/game_manager.gd" id="gm"]
+[ext_resource type="Script" path="res://game/path_spawner.gd" id="spawner"]
+[ext_resource type="Script" path="res://game/input_manager.gd" id="inputm"]
+[ext_resource type="Script" path="res://game/physics/trigger_box.gd" id="trigger"]
+[ext_resource type="Script" path="res://game/scene_slot.gd" id="slot"]
+[ext_resource type="Script" path="res://game/game_settings.gd" id="mode"]
+[ext_resource type="PackedScene" path="res://game/tile.tscn" id="tile"]
+[ext_resource type="PackedScene" path="res://game/ghost_tile.tscn" id="ghost_tile"]
+[ext_resource type="PackedScene" path="res://game/coin.tscn" id="coin"]
+[ext_resource type="PackedScene" path="res://game/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://game/network_player.tscn" id="network_player"]
+[ext_resource type="PackedScene" path="res://game/player_ghost.tscn" id="ghost"]
+
+[sub_resource type="Resource" id="easy"]
+script = ExtResource("mode")
+resource_name = "Easy Mode"
+
+[sub_resource type="Resource" id="medium"]
+script = ExtResource("mode")
+resource_name = "Medium Mode"
+
+[sub_resource type="Resource" id="hard"]
+script = ExtResource("mode")
+resource_name = "Hard Mode"
+
+[node name="GameRoot" type="Node3D"]
+script = ExtResource("root")
+
+[node name="UnityRuntime" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("runtime")
+
+[node name="ObjectPooler" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pooler")
+start_sizes = Array[int]([200, 10])
+prefabs = Array[PackedScene]([ExtResource("tile"), ExtResource("coin")])
+
+[node name="PointsManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("points")
+
+[node name="SettingsManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("settings")
+modes = Array[ExtResource("mode")]([SubResource("easy"), SubResource("medium"), SubResource("hard")])
+
+[node name="Player" parent="." instance=ExtResource("player")]
+unique_name_in_owner = true
+
+[node name="SaveManager" type="Node" parent="." node_paths=PackedStringArray("objects_to_save")]
+unique_name_in_owner = true
+script = ExtResource("save")
+objects_to_save = [NodePath("../Player"), NodePath("../GameManager"), NodePath("../SettingsManager"), NodePath("../PointsManager")]
+
+[node name="Auth" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("auth")
+
+[node name="ConnectionManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("conn")
+player_prefab = ExtResource("network_player")
+
+[node name="MatchMaking" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("match")
+
+[node name="PositionTransmitter" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pos")
+
+[node name="SceneManager" type="Node" parent="." node_paths=PackedStringArray("cube", "start_tiles", "tiles")]
+unique_name_in_owner = true
+script = ExtResource("scenem")
+cube = NodePath("../Cube")
+start_tiles = NodePath("../Start Tiles")
+tiles = [NodePath("../Start Tiles/Tile"), NodePath("../Start Tiles/Tile (3)"), NodePath("../Start Tiles/Tile (4)")]
+
+[node name="GameManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("gm")
+
+[node name="PathSpawner" type="Node" parent="." node_paths=PackedStringArray("player", "start_tile")]
+unique_name_in_owner = true
+script = ExtResource("spawner")
+player = NodePath("../Player")
+start_tile = NodePath("../Start Tiles/Tile (1)")
+
+[node name="InputManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("inputm")
+
+[node name="Cube" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2800293, 10.0)
+script = ExtResource("trigger")
+unity_layer = 9
+
+[node name="RandomParticles" type="Node3D" parent="."]
+script = ExtResource("slot")
+scene_path = "res://effects/random_particles.tscn"
+unique_name_in_owner = true
+
+[node name="Ghost" parent="." instance=ExtResource("ghost")]
+visible = false
+
+[node name="Start Tiles" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37, 0, 11.16)
+visible = false
+
+[node name="Ghost Tile" parent="Start Tiles" instance=ExtResource("ghost_tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, 0.37110066, -0.014, -0.5710001)
+unity_layer = 0
+component_enabled = false
+
+[node name="Ghost Tile (1)" parent="Start Tiles" instance=ExtResource("ghost_tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, 0.37110066, -0.014, -2.031)
+unity_layer = 0
+component_enabled = false
+
+[node name="Ghost Tile (2)" parent="Start Tiles" instance=ExtResource("ghost_tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, 0.37110066, -0.014, -3.47)
+unity_layer = 0
+component_enabled = false
+
+[node name="Tile" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, 0.36586237, 0.0, -0.57254696)
+faller_layer = -1
+
+[node name="Tile (1)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, 0.36586237, 0.0, 0.90999985)
+
+[node name="Tile (2)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, 0.36586237, 0.0, 2.4)
+
+[node name="Tile (3)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, 0.36586237, 0.0, -3.5)
+faller_layer = -1
+
+[node name="Tile (4)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, 0.36586237, 0.0, -2.0999994)
+faller_layer = -1
+
+[node name="Tile (5)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, -1.02, 0.0, -0.57254696)
+
+[node name="Tile (6)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, -1.02, 0.0, 0.90999985)
+
+[node name="Tile (7)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, -1.02, 0.0, -3.5)
+
+[node name="Tile (8)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, -1.02, 0.0, 2.4000006)
+
+[node name="Tile (9)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, -1.02, 0.0, -2.0999994)
+
+[node name="Tile (10)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, -2.45, 0.0, -0.57254696)
+
+[node name="Tile (11)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, -2.45, 0.0, 0.90999985)
+
+[node name="Tile (12)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, -2.45, 0.0, -3.5)
+
+[node name="Tile (13)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, -2.45, 0.0, 2.4000006)
+
+[node name="Tile (14)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, -2.45, 0.0, -2.0999994)
+
+[node name="Tile (15)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, 1.81, 0.0, -0.57254696)
+
+[node name="Tile (16)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, 1.81, 0.0, 0.90999985)
+
+[node name="Tile (17)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, 1.81, 0.0, -3.5)
+
+[node name="Tile (18)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, 1.81, 0.0, 2.4000006)
+
+[node name="Tile (19)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, 1.81, 0.0, -2.1)
+
+[node name="Tile (20)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, 3.26, 0.0, -0.57254696)
+
+[node name="Tile (21)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, 3.26, 0.0, 0.90999985)
+
+[node name="Tile (22)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, 3.26, 0.0, -3.5)
+
+[node name="Tile (23)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, 3.26, 0.0, 2.4000006)
+
+[node name="Tile (24)" parent="Start Tiles" instance=ExtResource("tile")]
+transform = Transform3D(1.25, 0, 0, 0, 0.2, 0, 0, 0, 1.25, 3.26, 0.0, -2.0999994)

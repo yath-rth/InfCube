@@ -1,0 +1,19 @@
+{
+    "entries": [
+        {
+            "id": "Player",
+            "jsonData": "{\"posx\":-1.9707728624343873,\"posz\":79.47100830078125,\"speed\":4.297294616699219}",
+            "type": "Player+PlayerData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        {
+            "id": "PointsManager",
+            "jsonData": "{\"AllCoins\":0,\"score\":105,\"highScore\":105}",
+            "type": "PointsData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        {
+            "id": "PathSpawner",
+            "jsonData": "{\"_path\":[{\"side\":-1,\"count\":10},{\"side\":1,\"count\":2},{\"side\":0,\"count\":2},{\"side\":1,\"count\":1},{\"side\":0,\"count\":2},{\"side\":1,\"count\":2},{\"side\":0,\"count\":2},{\"side\":1,\"count\":3},{\"side\":0,\"count\":2},{\"side\":1,\"count\":1},{\"side\":0,\"count\":2},{\"side\":1,\"count\":2},{\"side\":0,\"count\":3},{\"side\":1,\"count\":1},{\"side\":0,\"count\":1},{\"side\":1,\"count\":2},{\"side\":0,\"count\":2},{\"side\":1,\"count\":3},{\"side\":0,\"count\":1},{\"side\":1,\"count\":1},{\"side\":0,\"count\":2},{\"side\":1,\"count\":2},{\"side\":0,\"count\":3},{\"side\":1,\"count\":3},{\"side\":0,\"count\":3},{\"side\":1,\"count\":2},{\"side\":0,\"count\":2},{\"side\":1,\"count\":2},{\"side\":0,\"count\":1},{\"side\":1,\"count\":2},{\"side\":0,\"count\":3},{\"side\":1,\"count\":1},{\"side\":0,\"count\":2},{\"side\":1,\"count\":3},{\"side\":0,\"count\":1},{\"side\":1,\"count\":2},{\"side\":0,\"count\":1},{\"side\":1,\"count\":2},{\"side\":0,\"count\":2},{\"side\":1,\"count\":2},{\"side\":0,\"count\":3},{\"side\":1,\"count\":1},{\"side\":0,\"count\":1},{\"side\":1,\"count\":3},{\"side\":0,\"count\":1},{\"side\":1,\"count\":3},{\"side\":0,\"count\":2},{\"side\":1,\"count\":2}]}",
+            "type": "pathSpawner+PathData, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        }
+    ]
+}

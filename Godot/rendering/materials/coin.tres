@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://rendering/shaders/urp_lit.gdshader" id="1_4270d"]
+[ext_resource type="Cubemap" path="res://rendering/materials/reflection_mip6.res" id="2_jqr1c"]
+[ext_resource type="Texture2D" path="res://rendering/post/ssao_texture.tres" id="3_bt6v3"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_4270d")
+shader_parameter/ssao_texture = ExtResource("3_bt6v3")
+shader_parameter/base_color = Color(0, 0, 0, 1)
+shader_parameter/emission = Vector3(0, 7.5833817, 16.94838)
+shader_parameter/reflection_mip = ExtResource("2_jqr1c")

@@ -1,0 +1,1 @@
+{"screen":[540.0,960.0],"camera":{"position":[2.11,2.90999985,-15.43],"rotation":[0.200509876,-0.210817829,0.0218308363,0.956491],"size":2.0},"objects":[{"path":"Player","position":[-0.025,0.298,-10.842],"euler":[0.0,0.0,0.0],"scale":[0.45,0.2,0.45],"materials":["Player","Tile Outline"]}],"particles":[]}

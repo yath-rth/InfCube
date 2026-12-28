@@ -1,0 +1,227 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/core/ugui_canvas.gd" id="1_kh31y"]
+[ext_resource type="Script" path="res://ui/leaderboard/leaderboard_manager.gd" id="2_5aftt"]
+[ext_resource type="PackedScene" path="res://ui/prefabs/leaderboard_item.tscn" id="3_wsogf"]
+[ext_resource type="Script" path="res://ui/core/ugui_rect.gd" id="4_ho72g"]
+[ext_resource type="Script" path="res://ui/core/ugui_image.gd" id="5_gt706"]
+[ext_resource type="Texture2D" path="res://ui/textures/input_field_background.tres" id="6_j1nrp"]
+[ext_resource type="Script" path="res://ui/core/ugui_content_size_fitter.gd" id="7_4uf64"]
+[ext_resource type="Script" path="res://ui/core/ugui_linear_layout_group.gd" id="8_hsgpt"]
+[ext_resource type="Script" path="res://ui/core/tmp_text.gd" id="9_3r5hu"]
+[ext_resource type="Texture2D" path="res://ui/textures/background.tres" id="10_chuwp"]
+[ext_resource type="Script" path="res://ui/core/ugui_scroll_rect.gd" id="11_md7dd"]
+[ext_resource type="Texture2D" path="res://ui/textures/ui_mask.tres" id="12_50dqi"]
+[ext_resource type="Script" path="res://ui/core/ugui_mask.gd" id="13_e835a"]
+[ext_resource type="Script" path="res://ui/core/ugui_scrollbar.gd" id="14_x1vxg"]
+[ext_resource type="Texture2D" path="res://ui/textures/ui_sprite.tres" id="15_3betd"]
+[ext_resource type="Script" path="res://ui/core/ugui_button.gd" id="16_txsu2"]
+
+[node name="Leaderboard UI" type="CanvasLayer" unique_id=1792622448]
+visible = false
+script = ExtResource("1_kh31y")
+
+[node name="_LeaderboardManager" type="Node" parent="." unique_id=1403661624]
+script = ExtResource("2_5aftt")
+item_scene = ExtResource("3_wsogf")
+item_container = NodePath("../Items/Viewport/Content")
+page_text = NodePath("../Page Counter/Counter/Counter Text")
+
+[node name="Page Counter" type="Control" parent="." unique_id=455817707]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_ho72g")
+anchor_min_u = Vector2(0.5, 0)
+anchor_max_u = Vector2(0.5, 0)
+anchored_position = Vector2(0, -1)
+size_delta = Vector2(100, 100)
+
+[node name="Counter" type="Control" parent="Page Counter" unique_id=746944936]
+texture_filter = 6
+anchors_preset = 0
+scale = Vector2(1.82, 1.82)
+mouse_filter = 2
+script = ExtResource("5_gt706")
+texture = ExtResource("6_j1nrp")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+ppu_multiplier = 0.52
+color = Color(0, 0, 0, 0.6117647)
+raycast_target = false
+graphic_enabled = false
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+anchored_position = Vector2(5.2086945, 42.3)
+size_delta = Vector2(25.86, -42.23)
+pivot = Vector2(0.5, 0.50000006)
+local_scale = Vector3(1.82, 1.82, 1.82)
+
+[node name="_UguiContentSizeFitter" type="Node" parent="Page Counter/Counter" unique_id=985899882]
+script = ExtResource("7_4uf64")
+horizontal_fit = 2
+vertical_fit = 2
+
+[node name="_UguiLinearLayoutGroup" type="Node" parent="Page Counter/Counter" unique_id=338942281]
+script = ExtResource("8_hsgpt")
+vertical = true
+use_scale = [true, true]
+pad_left = 11
+pad_right = 12
+pad_top = 10
+pad_bottom = 10
+child_alignment = 4
+
+[node name="Counter Text" type="Control" parent="Page Counter/Counter" unique_id=1765798084]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("9_3r5hu")
+text = "00000
+"
+h_align = 2
+v_align = 512
+character_spacing = 8.93
+kerning = true
+anchor_min_u = Vector2(0, 1)
+anchor_max_u = Vector2(0, 1)
+anchored_position = Vector2(62.43, -28.885)
+size_delta = Vector2(102.86, 37.77)
+
+[node name="Items" type="Control" parent="." unique_id=358683623]
+texture_filter = 6
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("5_gt706")
+texture = ExtResource("10_chuwp")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+color = Color(0, 0, 0, 0.70980394)
+size_delta = Vector2(455.137, 655.052)
+
+[node name="_UguiScrollRect" type="Node" parent="Items" unique_id=1977971468]
+script = ExtResource("11_md7dd")
+content = NodePath("../Viewport/Content")
+viewport = NodePath("../Viewport")
+horizontal = false
+horizontal_scrollbar = NodePath("../Scrollbar Horizontal")
+horizontal_scrollbar_spacing = -3.0
+
+[node name="Viewport" type="Control" parent="Items" unique_id=2140914137]
+texture_filter = 6
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("5_gt706")
+texture = ExtResource("12_50dqi")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+size_delta = Vector2(0, -652)
+pivot = Vector2(0, 1)
+
+[node name="_UguiMask" type="Node" parent="Items/Viewport" unique_id=679017841]
+script = ExtResource("13_e835a")
+sprite_mask = true
+
+[node name="Content" type="Control" parent="Items/Viewport" unique_id=5728551]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_ho72g")
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+pivot = Vector2(0, 1)
+
+[node name="_UguiContentSizeFitter" type="Node" parent="Items/Viewport/Content" unique_id=1954158510]
+script = ExtResource("7_4uf64")
+
+[node name="_UguiLinearLayoutGroup" type="Node" parent="Items/Viewport/Content" unique_id=1610940203]
+script = ExtResource("8_hsgpt")
+vertical = true
+spacing = 10.0
+use_scale = [true, true]
+pad_left = 50
+pad_right = 50
+pad_top = 50
+pad_bottom = 50
+child_alignment = 4
+
+[node name="Scrollbar Horizontal" type="Control" parent="Items" unique_id=714032161]
+texture_filter = 6
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("5_gt706")
+texture = ExtResource("10_chuwp")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+color = Color(1, 1, 1, 0)
+anchor_min_u = Vector2(0, 1)
+anchor_max_u = Vector2(0, 1)
+size_delta = Vector2(11.5926, 655)
+pivot = Vector2(0, 1)
+
+[node name="_UguiScrollbar" type="Node" parent="Items/Scrollbar Horizontal" unique_id=387306548]
+script = ExtResource("14_x1vxg")
+handle = NodePath("../Sliding Area/Handle")
+direction = 3
+bar_size = 0.99999994
+target_graphic = NodePath("../Sliding Area/Handle")
+normal_color = Color(0.97304577, 0.97304577, 0.97304577, 1)
+highlighted_color = Color(0.832884, 0.832884, 0.832884, 1)
+
+[node name="Sliding Area" type="Control" parent="Items/Scrollbar Horizontal" unique_id=2063733419]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_ho72g")
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+size_delta = Vector2(-20, -20)
+
+[node name="Handle" type="Control" parent="Items/Scrollbar Horizontal/Sliding Area" unique_id=1310075527]
+texture_filter = 6
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("5_gt706")
+texture = ExtResource("15_3betd")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+anchor_min_u = Vector2(0, 5.9604645e-08)
+anchor_max_u = Vector2(1, 1)
+size_delta = Vector2(20, 20)
+
+[node name="Test Add" type="Control" parent="." unique_id=701241805]
+texture_filter = 6
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("5_gt706")
+texture = ExtResource("15_3betd")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+anchored_position = Vector2(0, 487)
+size_delta = Vector2(160, 30)
+
+[node name="_UguiButton" type="Node" parent="Test Add" unique_id=1173900179]
+script = ExtResource("16_txsu2")
+persistent_calls = Array[PackedStringArray]([PackedStringArray("null", "LeaderboardManager", "AddPlayerScore", "10")])
+target_graphic = NodePath("..")
+
+[node name="Text (TMP)" type="Control" parent="Test Add" unique_id=537872267]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("9_3r5hu")
+text = "Button"
+font_id = "liberation_sans_sdf"
+font_size = 24.0
+h_align = 2
+v_align = 512
+kerning = true
+color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
