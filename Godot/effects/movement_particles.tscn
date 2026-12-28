@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://effects/unity_particles.gd" id="script"]
+[ext_resource type="Script" path="res://effects/unity_min_max_curve.gd" id="curve"]
+[ext_resource type="Material" path="res://effects/materials/player.tres" id="material"]
+
+[sub_resource type="Resource" id="start_speed"]
+script = ExtResource("curve")
+scalar = 0.0
+
+[sub_resource type="Resource" id="start_size"]
+script = ExtResource("curve")
+scalar = 0.15
+
+[sub_resource type="Resource" id="start_rotation"]
+script = ExtResource("curve")
+scalar = 0.0
+
+[sub_resource type="Resource" id="size_over_lifetime"]
+script = ExtResource("curve")
+mode = 1
+scalar = 1.0
+max_keys = PackedFloat32Array(0.0, 0.0, 7.565023, 7.565023, 0.1217351, 0.9209288, 3.1864, 3.1864, 0.8743439, 0.02365112, -1.1922232, -1.1922232)
+
+[node name="Movement Particles" type="Node3D"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, -0.02, 0.139)
+script = ExtResource("script")
+duration = 5.0
+looping = true
+play_on_awake = true
+world_space = true
+max_particles = 1000
+start_lifetime = 1.0
+start_speed = SubResource("start_speed")
+start_size = SubResource("start_size")
+start_rotation = SubResource("start_rotation")
+gravity_modifier = 0.2
+rate_over_time = 15.0
+shape = 12
+shape_radius = 0.18
+shape_angle = 10.88
+shape_rotation = Quaternion(-0.70710678, 0.0, 0.0, 0.70710678)
+shape_scale = Vector3(1.0, 1.0, 1.0)
+size_over_lifetime = SubResource("size_over_lifetime")
+render = 2
+material = ExtResource("material")
