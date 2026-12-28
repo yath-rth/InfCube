@@ -6,7 +6,7 @@ extends Node
 ##
 ## Commands: register|login U P, logout, search, cancel, timeout S, token T, wait S, waitfile PATH, waitstate N S,
 ## waitover S, waitmenu S, waitz Z S, autoturn on|off, tap (turn by Player.turn() at each corner), trimpath N,
-## track S (sample interval), mark TEXT, quit
+## track S (sample interval), mark TEXT, quit; in main.tscn also: click username|password|NODE, type TEXT; with a window: size W H, color N, key NAME, shot PATH
 
 
 class Driver extends Node:
@@ -111,6 +111,28 @@ class Driver extends Node:
 			await get_tree().process_frame
 		return true
 
+	func _click(at: Vector2) -> void:
+		var move := InputEventMouseMotion.new()
+		move.position = at
+		move.global_position = at
+		get_viewport().push_input(move, true)
+		for pressed: bool in [true, false]:
+			var e := InputEventMouseButton.new()
+			e.button_index = MOUSE_BUTTON_LEFT
+			e.position = at
+			e.global_position = at
+			e.pressed = pressed
+			get_viewport().push_input(e, true)
+
+	func _color_manager(node: Node) -> GameColorManager:
+		if node is GameColorManager:
+			return node
+		for child in node.get_children():
+			var found := _color_manager(child)
+			if found != null:
+				return found
+		return null
+
 	func run() -> void:
 		for line in commands:
 			var a := line.strip_edges().split(" ", false)
@@ -156,8 +178,34 @@ class Driver extends Node:
 					s.mirrored_path = s.mirrored_path.slice(0, int(a[1]))
 				"track":
 					track_interval = float(a[1])
+				"size":
+					get_window().size = Vector2i(int(a[1]), int(a[2]))
+				"color":
+					_color_manager(get_tree().current_scene).set_color(int(a[1]))
+				"key":
+					for pressed: bool in [true, false]:
+						var e := InputEventKey.new()
+						e.keycode = OS.find_keycode_from_string(a[1])
+						e.physical_keycode = e.keycode
+						e.pressed = pressed
+						Input.parse_input_event(e)
+				"click":
+					var ui: GameUI = get_tree().current_scene.get_node("Canvas")
+					var target: UguiRect = ui.get_node({username = "Auth/Username", password = "Auth/Password"}.get(a[1], a[1]))
+					_click(target.screen_xform() * (target.rect_size * 0.5))
+				"type":
+					for ch in a[1]:
+						for pressed: bool in [true, false]:
+							var e := InputEventKey.new()
+							e.keycode = OS.find_keycode_from_string(ch.to_upper())
+							e.unicode = ch.unicode_at(0)
+							e.pressed = pressed
+							get_viewport().push_input(e, true)
+				"shot":
+					await RenderingServer.frame_post_draw
+					ViewportCapture.grab(get_viewport()).save_png(a[1])
 				"mark":
-					log_event("mark", {text = a[1], searching = MatchMaking.instance.is_searching, connected = ConnectionManager.instance.is_connected_to_server, state = SceneManager.game_state, authenticated = Auth.instance.is_authenticated})
+					log_event("mark", {text = a[1], searching = MatchMaking.instance.is_searching, connected = ConnectionManager.instance.is_connected_to_server, state = SceneManager.game_state, authenticated = Auth.instance.is_authenticated, auth_panel = Auth.instance.auth_ui.visible, menu = GameManager.instance.ui.main_menu_obj.visible, score_ui = GameManager.instance.ui.other_ui_obj.visible})
 				"quit":
 					break
 				_:

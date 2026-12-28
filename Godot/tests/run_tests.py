@@ -70,7 +70,7 @@ class Client:
             found = self.all(ev, **match)
             if found:
                 return found[0]
-            if self.p.poll() is not None and not self.reader.is_alive():
+            if self.script_errors() or (self.p.poll() is not None and not self.reader.is_alive()):
                 break
             time.sleep(0.02)
         found = self.all(ev, **match)
@@ -103,7 +103,10 @@ def pair(c, clients):
     c.check("clients registered", ready and all(x.wait("auth", 1, ok=True) for x in clients))
     with QUEUE:
         for x in clients:
+            # MatchService.queuePlayer queues a player before registering it, so two joins in the same instant can
+            # fail with "Exactly two players are required for a match" and drop both. Keep joins apart.
             x.start_search()
+            time.sleep(0.25)
         got = [x.wait("welcome", 20) for x in clients]
     return c.check("everyone got a welcome", all(got)) and got
 
@@ -214,6 +217,28 @@ def test_auth(c):
         status = s.recv(200).decode("latin1").split("\r\n")[0]
         s.close()
         c.check(f"WebSocket {what} is rejected", " 401" in status or " 403" in status, status)
+
+
+def test_ui(c):
+    """Signs in with mouse and keyboard on the real screen, plays, and tries to sign in again after the match."""
+    form = "click username;type $U;click password;type $P;wait 0.3;click Auth/{};wait 1.5"
+    def script(x, press):
+        return (f"wait 1.5;mark start;{form.format('Register').replace('$U', x).replace('$P', 'pw' + x)};mark in;track 0;"
+                f"waitfile $GO;{press};waitstate 1 30;wait 1;mark play;" )
+    a, b = "u" + secrets.token_hex(4), "u" + secrets.token_hex(4)
+    again = form.format("Login").replace("$U", a).replace("$P", "pw" + a)
+    x = Client(script(a, "key CapsLock") + f"autoturn off;waitover 40;waitmenu 5;wait 1.5;mark after;{again};mark again;quit", a)
+    y = Client(script(b, "key CapsLock") + "waitover 40;waitmenu 5;quit", b)
+    if not pair(c, [x, y]):
+        return finish(c, [x, y], 1)
+    finish(c, [x, y], 60)
+    m = {e["text"]: e for e in x.all("mark")}
+    c.check("login panel shown at start", m["start"]["auth_panel"] and not m["start"]["authenticated"])
+    c.check("Register button signs in and hides the panel", m["in"]["authenticated"] and not m["in"]["auth_panel"])
+    c.check("in the match the menu is hidden and the score shown", m["play"]["state"] == 1 and not m["play"]["menu"] and m["play"]["score_ui"])
+    c.check("after the match the menu and login panel are back", m["after"]["menu"] and m["after"]["auth_panel"] and not m["after"]["authenticated"])
+    refused = [e for e in x.all("auth") if not e["ok"]]
+    c.check("Login button is refused with 409 (as the original)", len(refused) == 1 and "409" in refused[0]["error"] and m["again"]["auth_panel"])
 
 
 def test_match(c):
@@ -428,7 +453,7 @@ TESTS = {
     "golden fall": godot_scene("res://tests/unit/golden_replay.tscn", "gfall", "50", "4", "fall"),
     "golden 165 fps": godot_scene("res://tests/unit/golden_replay.tscn", "g165", "165", "4", "auto", fps=165),
     "golden 60 fps speed 11": godot_scene("res://tests/unit/golden_replay.tscn", "g60f", "60", "11", "auto", fps=60),
-    "soak": test_soak, "map_over": test_map_over, "match": test_match, "two matches": test_two_matches, "interop": test_interop,
+    "ui": test_ui, "soak": test_soak, "map_over": test_map_over, "match": test_match, "two matches": test_two_matches, "interop": test_interop,
     "disconnect": test_disconnect, "manual turns": test_manual_turns, "timeout": test_timeout, "cancel": test_cancel, "auth": test_auth,
 }
 

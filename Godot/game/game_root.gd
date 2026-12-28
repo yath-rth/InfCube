@@ -14,8 +14,19 @@ func _enter_tree() -> void:
 	ShopManager.points_manager = %PointsManager
 	ShopManager.save_manager = %SaveManager
 	ColorItemFunction.set_player_color = GameColors.set_player_color
-	if ui == null:
-		return
+
+
+func _ready() -> void:
+	if camera_rig != null:
+		%Player.set_camera(camera_rig.get("game_view"))
+	%Player.bg_particles = SceneSlot.resolve(%RandomParticles)
+	if ui != null:
+		_connect_auth_ui()
+
+
+## The canvas resolves its node references in its own _ready, so this cannot run earlier. It must stay before
+## GameRoot in the tree.
+func _connect_auth_ui() -> void:
 	%Auth.auth_ui = ui.get("auth_ui")
 	%Auth.username_input = ui.get("username_input")
 	%Auth.password_input = ui.get("password_input")
@@ -23,9 +34,3 @@ func _enter_tree() -> void:
 	if ui.has_signal("login_pressed"):
 		ui.connect("login_pressed", %Auth.on_login_button)
 		ui.connect("register_pressed", %Auth.on_register_button)
-
-
-func _ready() -> void:
-	if camera_rig != null:
-		%Player.set_camera(camera_rig.get("game_view"))
-	%Player.bg_particles = SceneSlot.resolve(%RandomParticles)

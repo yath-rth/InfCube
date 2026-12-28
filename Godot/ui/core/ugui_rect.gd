@@ -155,7 +155,7 @@ func _pivot_from_corner(ps: Vector2) -> Vector2:
 
 func _mark() -> void:
 	if canvas:
-		canvas.dirty = true
+		canvas.set(&"dirty", true)  # set(): in the editor the canvas script is only a placeholder
 
 
 ## Evaluates the rect for the given parent size. Does not descend.

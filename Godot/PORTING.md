@@ -50,3 +50,28 @@ Only wire buttons that have a persistent OnClick call in the Unity scene.
 `NetworkPlayer`, `ConnectionManager`, `MatchMaking`, `Auth`, `PointsManager`, `SaveManager`, `ObjectPooler`, `Tile`.
 Server address: `http://localhost:8080` and `ws://localhost:8080/game`, overridable with `--server=host:port` after `--`
 or the `INFCUBE_SERVER` environment variable.
+
+## Running and testing
+- Open this folder in Godot 4.6.1 or run `godot --path Godot -- --server=host:port` (default localhost:8080).
+- Test backend: `docker compose -f Godot/tests/docker-compose.test.yml up -d --build` (127.0.0.1:8090, throwaway database).
+- `python Godot/tests/run_tests.py [name ...]`: unit tests, replays of recordings from the Unity build, live multiplayer.
+  `INFCUBE_UNITY_EXE` (a copy patched with `tools/unity_reference`) adds Godot against Unity.
+- `godot --headless --path Godot res://ui/tests/test_ui.tscn`, `-s res://effects/tests/test_effects.gd`,
+  `-s res://rendering/tests/test_camera_rig.gd`; `rendering/tools/compare.py` compares pixels with Unity captures.
+- Leave `physics_jitter_fix` at its default: 0 breaks the replay of the 60 fps Unity recording.
+
+## Original behaviour kept on purpose
+- The player steers itself (`autoTurn`). Manual turns send -1/1 instead of 0/1, so the opponent's view drifts and snaps.
+- On-screen buttons send S, L and Space, but the game listens for `.`, `,` and Caps Lock. Settings sends Escape, which quits from the menu.
+- After a match the client is logged out while the server keeps the session, so signing in again answers 409.
+- A cancelled or timed-out search blocks later searches until the scene reloads. A rejected WebSocket searches forever.
+- `opponent_disconnected` is ignored. A match found within 1 s of loading never starts.
+- Closing the shop leaves the game camera active. The password field shows its text. Failed purchases can still remove coins.
+- Coins never spawn; the click sound never plays; Death, Wind and Highscore particles are ported but never shown.
+
+## Known differences
+- The online leaderboard (Unity Gaming Services) is not connected: it behaves like a client that is signed out.
+- Falling tiles tumble slightly differently from PhysX (about 0.23 units on average after 0.4 s). Timing is the same.
+- Shadow edges can sit about 1 px off. The camera near plane is 0.001 instead of 0.
+- Characters missing from the original font atlases show a substitute glyph.
+- The auth token is not written to the log.
