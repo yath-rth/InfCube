@@ -10,8 +10,8 @@ extends Node
 const FIXED_DELTA := 0.02
 ## Time.maximumDeltaTime (Maximum Allowed Timestep)
 const MAX_DELTA := 0.33333334
-## A frame time may sit a hair below the exact due time
-const EPS := 1e-5
+## Unity resumes on the first frame clearly past the due time; its 32-bit clock never lands exactly on it
+const EPS := 1e-4
 
 static var instance: UnityRuntime
 ## Time.time: the fixed time inside a fixed step, the frame time otherwise
@@ -23,6 +23,8 @@ static var time_since_level_load := 0.0
 var physics := UnityPhysics.new()
 var _frame_time := 0.0
 var _waits: Array[Wait] = []
+## Started in the fixed step: they count from the time of the frame it belongs to, which Godot tells only later
+var _early_waits: Array[Wait] = []
 var _tweens: Array[ScaleTween] = []
 
 
@@ -91,6 +93,9 @@ func _begin_frame(delta: float) -> void:
 	_frame_time += delta_time
 	time = _frame_time
 	time_since_level_load += delta_time
+	for w in _early_waits:
+		w.due += delta_time
+	_early_waits.clear()
 	for t: ScaleTween in _tweens.duplicate():
 		_update_tween(t)
 
@@ -101,7 +106,7 @@ func _process(_delta: float) -> void:
 			continue  # stopped by a coroutine resumed earlier in this loop
 		if not is_instance_valid(w.owner):
 			_waits.erase(w)
-		elif (w.condition.call() if w.condition.is_valid() else time + EPS >= w.due):
+		elif (w.condition.call() if w.condition.is_valid() else time - EPS >= w.due):
 			_waits.erase(w)
 			w.done.emit()
 
@@ -109,20 +114,23 @@ func _process(_delta: float) -> void:
 # ── Coroutines: `await UnityRuntime.instance.wait_for_seconds(self, 0.5)` ──
 
 func wait_for_seconds(owner_node: Node, seconds: float) -> Signal:
-	return _add_wait(owner_node, time + seconds, Callable())
+	var w := _add_wait(owner_node, _frame_time + seconds, Callable())
+	if Engine.is_in_physics_frame():
+		_early_waits.append(w)
+	return w.done
 
 
 func wait_until(owner_node: Node, condition: Callable) -> Signal:
-	return _add_wait(owner_node, 0.0, condition)
+	return _add_wait(owner_node, 0.0, condition).done
 
 
-func _add_wait(owner_node: Node, due: float, condition: Callable) -> Signal:
+func _add_wait(owner_node: Node, due: float, condition: Callable) -> Wait:
 	var w := Wait.new()
 	w.owner = owner_node
 	w.due = due
 	w.condition = condition
 	_waits.append(w)
-	return w.done
+	return w
 
 
 ## StopAllCoroutines, also what SetActive(false) does to an object
