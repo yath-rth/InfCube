@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/tile.gd" id="tile"]
+[ext_resource type="Script" path="res://game/model.gd" id="model"]
+
+[node name="Tile" type="Node3D"]
+script = ExtResource("tile")
+unity_layer = 7
+
+[node name="Model" type="MeshInstance3D" parent="."]
+script = ExtResource("model")
+mesh_path = "res://rendering/meshes/rounded_cube.tres"
+material_paths = Array[String](["res://rendering/materials/tile.tres", "res://rendering/materials/tile_outline.tres"])

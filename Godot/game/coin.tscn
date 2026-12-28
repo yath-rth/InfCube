@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/coin.gd" id="coin"]
+[ext_resource type="Script" path="res://game/model.gd" id="model"]
+[ext_resource type="Script" path="res://game/scene_slot.gd" id="slot"]
+
+[node name="Coin" type="Node3D" node_paths=PackedStringArray("coin_mesh", "coin_particles")]
+script = ExtResource("coin")
+coin_mesh = NodePath("Coin Mesh")
+coin_particles = NodePath("Coin Collect Particles")
+
+[node name="Coin Collect Particles" type="Node3D" parent="."]
+script = ExtResource("slot")
+scene_path = "res://effects/coin_particles.tscn"
+visible = false
+
+[node name="Coin Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.181812, 0, 0, 0, 0.181812, 0, 0, 0, 0.181812, 0, 0, 0.0)
+script = ExtResource("model")
+mesh_path = "res://rendering/meshes/coin.res"
+material_paths = Array[String](["res://rendering/materials/coin.tres"])

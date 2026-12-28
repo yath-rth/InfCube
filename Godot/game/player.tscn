@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/player.gd" id="player"]
+[ext_resource type="Script" path="res://game/physics/trigger_box.gd" id="trigger"]
+[ext_resource type="Script" path="res://game/model.gd" id="model"]
+[ext_resource type="Script" path="res://game/scene_slot.gd" id="slot"]
+
+[node name="Player" type="Node3D" node_paths=PackedStringArray("move_particles", "tile_faller", "scorer")]
+transform = Transform3D(0.45, 0, 0, 0, 0.2, 0, 0, 0, 0.45, -0.025, 0.298, 10.842)
+script = ExtResource("player")
+move_particles = NodePath("Movement Particles")
+tile_faller = NodePath("TileFaller")
+scorer = NodePath("ScoreCounter")
+
+[node name="Model" type="MeshInstance3D" parent="."]
+script = ExtResource("model")
+mesh_path = "res://rendering/meshes/rounded_cube.tres"
+material_paths = Array[String](["res://rendering/materials/player.tres", "res://rendering/materials/tile_outline.tres"])
+
+[node name="TileFaller" type="Node3D" parent="."]
+transform = Transform3D(4.46857, 0, 0, 0, 2.97392, 0, 0, 0, 1.0935, 0, -0.24, 4.61)
+script = ExtResource("trigger")
+unity_layer = 9
+
+[node name="ScoreCounter" type="Node3D" parent="."]
+transform = Transform3D(1.27639, 0, 0, 0, 4.09848, 0, 0, 0, 1.17158, 0, 0, 0.0)
+script = ExtResource("trigger")
+unity_layer = 10
+
+[node name="Movement Particles" type="Node3D" parent="."]
+script = ExtResource("slot")
+scene_path = "res://effects/movement_particles.tscn"
