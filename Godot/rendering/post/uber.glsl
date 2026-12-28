@@ -34,7 +34,7 @@ vec3 neutral(vec3 x) {
 }
 
 // The internal 32^3 LUT is neutral, but it is stored as 8 bit linear values and its 128 texel curves clamp at
-// 127/128, which is why white comes out as 254 (tools/build_lut.py rebuilds the whole LUT).
+// 127/128, which is why white comes out as 254.
 vec3 lut_node(vec3 i) { return round(min(i / 31.0, 127.0 / 128.0) * 255.0) / 255.0; }
 vec3 lut(vec3 c) {
 	vec3 t = clamp(c, 0.0, 1.0) * 31.0;

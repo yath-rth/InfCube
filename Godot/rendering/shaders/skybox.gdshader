@@ -3,7 +3,7 @@
 //
 // Drawn as a full screen quad instead of a Godot Sky: for an orthographic camera Unity renders the skybox with a
 // projection whose x and y scales are both 1 (90 degrees across the width and across the height, whatever the
-// aspect ratio), which Environment.sky_custom_fov cannot express. Verified against captures at three aspect ratios.
+// aspect ratio), which Environment.sky_custom_fov cannot express. Verified against captures at 9:16, 16:9 (tools/compare.py) and 2526x1465.
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
 

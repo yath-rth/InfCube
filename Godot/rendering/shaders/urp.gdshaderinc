@@ -5,10 +5,6 @@ instance uniform float receive_shadows : hint_range(0.0, 1.0) = 1.0; // MeshRend
 uniform sampler2D ssao_texture : filter_nearest, repeat_disable, hint_default_white;
 varying flat float v_receive_shadows;
 
-vec3 srgb_to_linear(vec3 c) {
-	return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c));
-}
-
 // RenderSettings.ambientProbe as baked into the scene, times GammaToLinear(ambientIntensity 0.9).
 // The game never calls DynamicGI.UpdateEnvironment, so it does not follow the random sky colours.
 vec3 unity_ambient(vec3 n) {
