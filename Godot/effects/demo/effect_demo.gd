@@ -54,6 +54,6 @@ func _capture(dir: String) -> void:
 		await RenderingServer.frame_post_draw
 		await RenderingServer.frame_post_draw
 		var file := "%s/%s_%.2f.png" % [dir, name.to_snake_case(), stop]
-		get_viewport().get_texture().get_image().save_png(file)
+		ViewportCapture.grab(get_viewport()).save_png(file)
 		print(file, " ", _systems.map(func(p: UnityParticles) -> int: return p.particle_count()))
 	get_tree().quit()

@@ -1,0 +1,7 @@
+# Godot stores multi-line strings verbatim, so CRLF checkouts would change UI text.
+* text=auto eol=lf
+*.png binary
+*.fbx binary
+*.wav binary
+*.ttf binary
+*.res binary

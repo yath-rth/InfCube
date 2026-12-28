@@ -36,7 +36,7 @@ func _ready() -> void:
 		get_window().size = Vector2i(state.screen[0], state.screen[1])
 		for i in int(_args.frames):
 			await RenderingServer.frame_post_draw
-		get_viewport().get_texture().get_image().save_png(_args.out)
+		ViewportCapture.grab(get_viewport()).save_png(_args.out)
 		get_tree().quit()
 
 
