@@ -153,8 +153,9 @@ func turn() -> void:
 	if SceneManager.game_state == 1:
 		temp_side *= -1
 		side = temp_side
-		# Sends -1/1 where auto turn sends 0/1, so the opponent reads both manual turns as "1" (original bug)
-		ConnectionManager.instance.send_move_input(side)
+		# 0/1 like auto turn. The original sent -1/1, and the opponent read both as "1".
+		_last_sent_side = side
+		ConnectionManager.instance.send_move_input(0 if side == -1 else 1)
 
 
 func change_dir(p_side: int) -> void:

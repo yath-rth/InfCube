@@ -276,7 +276,7 @@ func test_opponent_turns() -> void:
 	var remote := ConnectionManager.instance.remote_players[0]
 	near("one unit below", remote.unity_position.y, Player.instance.unity_position.y - 1.0)
 	near("one unit ahead", remote.unity_position.z, Player.instance.unity_position.z + 1.0)
-	for c: Array in [[0, 1], [1, -1], [-1, -1]]:  # -1 only comes from Player.turn(): original bug
+	for c: Array in [[0, 1], [1, -1], [-1, -1]]:  # -1 only comes from Player.turn() in the Unity build
 		remote.handle_turn(InputPayload.new(c[0], 0, Vector3(2, 0, 5)))
 		check("wire side %d" % c[0], remote.side == c[1] and remote.unity_position.x == -2.0 and remote.unity_position.z == 5.0)
 	SceneManager.game_state = 1

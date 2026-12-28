@@ -156,7 +156,7 @@ def check_speed(c, a):
     c.check("the client uses the server's speed", lag < 1e-6, lag)
 
 
-def check_relay(c, a, b, tolerance=0.25, manual=False):
+def check_relay(c, a, b, tolerance=0.25):
     """a's turns arrive at b, and b shows a mirrored in x where a really is."""
     end = min(a.events[-1]["t"], b.events[-1]["t"], *[e["t"] for e in a.all("over") + b.all("over")])
     turns = [e for e in a.all("side") if e["side"] != 0 and e["t"] < end - 0.3]
@@ -165,13 +165,11 @@ def check_relay(c, a, b, tolerance=0.25, manual=False):
     for t, m in zip(turns, moves):
         p = m["payload"]
         late = max(late, m["t"] - t["t"])
-        side = t["side"] if manual else (0 if t["side"] == -1 else 1)
+        side = 0 if t["side"] == -1 else 1
         # an auto turn is sent from the frame before the side event is logged; both hold the same position
         wrong += p["side"] != side or abs(p["posX"] - t["x"]) > 1e-3 or abs(p["posZ"] - t["z"]) > 1e-3
     c.check(f"{a.name}: every turn arrives unchanged", len(turns) <= len(moves) and len(turns) > 0 and wrong == 0, f"{len(turns)} turns, {wrong} wrong")
     c.check(f"{a.name}: turns arrive within 0.15 s", late < 0.15, f"{late * 1000:.0f} ms at most")
-    if manual:
-        return
     own = [e for e in a.all("track") if e["t"] < end]
     shown = [e for e in b.all("track") if e["t"] < end and "rx" in e]
     if not moves or not own or not shown:
@@ -407,13 +405,12 @@ def test_manual_turns(c):
     if not pair(c, [a, b]):
         return [x.kill() for x in (a, b)]
     finish(c, [a, b], 60)
-    sent = {m["payload"]["side"] for m in b.all("player_move")}
-    c.check("Player.turn() sends -1 and 1", -1 in sent and 1 in sent, sent)
     moves = b.all("player_move")
-    shown = [e for e in b.all("track") if e["t"] > moves[0]["t"] + 0.1]
-    c.check("so the opponent always walks to -x (original bug)", len(shown) > 50 and {e["rside"] for e in shown} == {-1}, len(shown))
-    jump = max(abs(q["rx"] - p["rx"]) for p, q in zip(shown, shown[1:]))
-    c.check("and jumps back at each turn", jump > 1.0, f"{jump:.2f} units")
+    sent = {m["payload"]["side"] for m in moves}
+    c.check("Player.turn() sends 0 and 1", sent == {0, 1}, sent)
+    z = [m["payload"]["posZ"] for m in moves]
+    c.check("one tap per corner, the first one included", len(z) > 5 and min(q - p for p, q in zip(z, z[1:])) > 0.5)
+    check_relay(c, a, b)
     c.check("the tapping player survives", not a.all("over"))
 
 
