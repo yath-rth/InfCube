@@ -34,7 +34,15 @@ var text := "":
 ## Moving end of the selection (stringSelectPosition) and its fixed end (stringPosition).
 var caret := 0
 var anchor := 0
-var focused := false
+var focused := false:
+	set(v):
+		focused = v
+		if v:
+			_focused_field = self
+		elif _focused_field == self:
+			_focused_field = null
+
+static var _focused_field: TmpInputField
 
 var _original := ""
 var _caret_node: Caret
@@ -77,6 +85,11 @@ func _awake() -> void:
 func _on_disable() -> void:
 	deactivate()
 	super()
+
+
+## True while any text field has the keyboard.
+static func is_typing() -> bool:
+	return is_instance_valid(_focused_field)
 
 
 func has_selection() -> bool:

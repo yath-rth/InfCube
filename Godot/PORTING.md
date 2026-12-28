@@ -60,6 +60,10 @@ or the `INFCUBE_SERVER` environment variable.
   `-s res://rendering/tests/test_camera_rig.gd`; `rendering/tools/compare.py` compares pixels with Unity captures.
 - Leave `physics_jitter_fix` at its default: 0 breaks the replay of the 60 fps Unity recording.
 
+## Original bugs fixed after the 1:1 port
+Each fix is its own commit on `godot-port-fixes`; the exact copy is the commit before the first of them.
+- Keys typed into the user name or password no longer trigger the game (`.` opened the shop, Escape quit).
+
 ## Original behaviour kept on purpose
 - The player steers itself (`autoTurn`). Manual turns send -1/1 instead of 0/1, so the opponent's view drifts and snaps.
 - On-screen buttons send S, L and Space, but the game listens for `.`, `,` and Caps Lock. Settings sends Escape, which quits from the menu.

@@ -2,8 +2,8 @@ class_name InputManager
 extends Node
 ## InputManager.cs with the bindings of controls.inputactions: keyboard only, no touch, pointer or gamepad bindings,
 ## no interactions or processors. Keys are physical positions, as in Unity's Input System.
-## Uses _input because Unity's actions also fire while a text field has the focus (typing "." in the user name
-## opens the shop there too).
+## Keys typed into a text field are not game input. GameRoot comes after the canvas in the tree, so _input runs here
+## before the field handles the key: the Escape or Enter that ends editing still counts as typed.
 
 const BINDINGS := {
 	"right": [KEY_D, KEY_RIGHT],
@@ -24,6 +24,8 @@ var _held := {}
 func _input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key == null or key.echo:
+		return
+	if key.pressed and TmpInputField.is_typing():
 		return
 	var code := key.physical_keycode if key.physical_keycode != KEY_NONE else key.keycode
 	for action: String in BINDINGS:

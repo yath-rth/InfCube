@@ -365,6 +365,11 @@ func test_with_ui_and_camera() -> void:
 	stage.add_child(root)
 	await seconds(1.2)
 	check("menu texts", ui.high_score_text.text == "0000" and ui.coins_text.text == "00", ui.high_score_text.text)
+	ui.username_input.activate()
+	for k: Key in [KEY_PERIOD, KEY_COMMA, KEY_CAPSLOCK, KEY_ESCAPE]:
+		press(k)
+	check("typing in a field is not game input", SceneManager.game_state == 0 and not MatchMaking.instance.is_searching)
+	ui.username_input.deactivate()
 	press(KEY_PERIOD)
 	await seconds(0.1)
 	check("shop opens", ui.shop_menu_obj.visible and not ui.main_menu_obj.visible)
