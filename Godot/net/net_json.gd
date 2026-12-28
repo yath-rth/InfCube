@@ -16,7 +16,7 @@ static func string(s: String) -> String:
 static func number(v: float) -> String:
 	v = f32(v)
 	if v == 0.0:
-		return "-0.0" if 1.0 / v < 0.0 else "0.0"
+		return "0.0"  # also for -0, as Unity's Mono writes it
 	var text := _general(v, 7)
 	if f32(text.to_float()) != v:
 		text = _general(v, 9)
@@ -38,7 +38,7 @@ static func _general(v: float, digits: int) -> String:
 		exponent += 1
 	var d := str(scaled).rstrip("0")
 	var neg := "-" if v < 0.0 else ""
-	if exponent >= digits or exponent < -5:
+	if exponent >= digits or exponent < -4:
 		var frac := "." + d.substr(1) if d.length() > 1 else ""
 		return "%s%s%sE%s%02d" % [neg, d[0], frac, "+" if exponent >= 0 else "-", absi(exponent)]
 	if exponent < 0:
