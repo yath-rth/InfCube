@@ -1,7 +1,7 @@
 class_name Auth
 extends Node
-## Auth.cs. The tokens live in this node, which a scene reload destroys: after every match the player is logged out
-## in the client while the server still holds the session, so the next login answers 409. Kept from the original.
+## Auth.cs. The session is static, so it survives the scene reload after a match (the original lost it there while the
+## server kept it, and the next login answered 409). It is refreshed while the game runs and closed when it quits.
 
 signal authenticated(token: String, refresh_token: String, username: String)
 signal auth_failed(message: String)
@@ -12,16 +12,50 @@ static var instance: Auth
 @export var username_input: Node
 @export var password_input: Node
 
+## The backend's tokens last an hour, and only a token that is still valid can be refreshed
+const REFRESH_INTERVAL := 600.0
+const REFRESH_RETRY := 30.0
+const QUIT_TIMEOUT := 2.0
+
 var base_url := ServerConfig.http_url()
-var token := ""
-var refresh_token := ""
-var username := ""
+static var token := ""
+static var refresh_token := ""
+static var username := ""
+static var _refresh_at := 0.0
+static var _quitting := false
+var _refreshing := false
 var is_authenticated: bool:
 	get: return token != ""
 
 
 func _enter_tree() -> void:
 	instance = self
+
+
+func _ready() -> void:
+	get_tree().auto_accept_quit = false
+	if _quitting:  # the scene was reloaded while quit_game() waited
+		get_tree().quit()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		quit_game.call_deferred()  # no node can be added while the notification is passed on
+
+
+func _process(_delta: float) -> void:
+	if is_authenticated and not _refreshing and not _quitting and Time.get_unix_time_from_system() >= _refresh_at:
+		refresh()
+
+
+## Closes the session on the server first: it refuses a login while it still holds one.
+func quit_game() -> void:
+	if _quitting:
+		return
+	_quitting = true
+	if is_authenticated:
+		await _post("/auth/logout", "{}", ["Authorization: Bearer " + token], QUIT_TIMEOUT)
+	get_tree().quit()
 
 
 func _exit_tree() -> void:
@@ -66,18 +100,27 @@ func logout() -> void:
 	UnityRuntime.set_active(auth_ui, true)
 
 
-## Sends the refresh token as `token`, which the backend expects to be the JWT. Never called in the original.
 func refresh() -> void:
 	if refresh_token == "":
 		push_warning("No refresh token available.")
 		_clear_auth_state()
 		return
-	var r := await _post("/auth/refresh", "{\"token\":%s}" % NetJson.string(refresh_token))
-	if r.error != "":
-		push_warning("Token refresh failed: " + r.error)
-		_clear_auth_state()
+	_refreshing = true
+	var old := token
+	var r := await _post("/auth/refresh", "{\"token\":%s,\"refreshToken\":%s}" % [NetJson.string(token), NetJson.string(refresh_token)])
+	_refreshing = false
+	if token != old:  # logged out or signed in again meanwhile
 		return
-	_read_tokens(r.text)
+	if r.error == "":
+		_read_tokens(r.text)
+		return
+	push_warning("Token refresh failed: " + r.error)
+	if not r.answered:
+		_refresh_at = Time.get_unix_time_from_system() + REFRESH_RETRY
+		return
+	_clear_auth_state()
+	if SceneManager.game_state != 1:  # a running match ends with a reload, which shows the panel
+		UnityRuntime.set_active(auth_ui, true)
 
 
 func get_authenticated_game_url(original_ws_url: String) -> String:
@@ -113,23 +156,24 @@ func _fields_filled() -> bool:
 
 # ── Helpers ──
 
-## {error, text}; `error` is worded like UnityWebRequest.error and empty on success
-func _post(path: String, body: String, extra_headers: Array = []) -> Dictionary:
+## {error, text, answered}; `error` is worded like UnityWebRequest.error and empty on success
+func _post(path: String, body: String, extra_headers: Array = [], timeout := 0.0) -> Dictionary:
 	var request := HTTPRequest.new()
+	request.timeout = timeout
 	add_child(request)
 	var headers := PackedStringArray(["Content-Type: application/json"])
 	headers.append_array(PackedStringArray(extra_headers))
 	if request.request(base_url + path, headers, HTTPClient.METHOD_POST, body) != OK:
 		request.queue_free()
-		return {"error": "Cannot connect to destination host", "text": ""}
+		return {"error": "Cannot connect to destination host", "text": "", "answered": false}
 	var r: Array = await request.request_completed
 	request.queue_free()
 	var text: String = (r[3] as PackedByteArray).get_string_from_utf8()
 	if r[0] != HTTPRequest.RESULT_SUCCESS:
-		return {"error": "Cannot connect to destination host", "text": text}
+		return {"error": "Cannot connect to destination host", "text": text, "answered": false}
 	if r[1] >= 400:
-		return {"error": "HTTP/1.1 %d %s" % [r[1], REASONS.get(r[1], "")], "text": text}
-	return {"error": "", "text": text}
+		return {"error": "HTTP/1.1 %d %s" % [r[1], REASONS.get(r[1], "")], "text": text, "answered": true}
+	return {"error": "", "text": text, "answered": true}
 
 
 const REASONS := {400: "Bad Request", 401: "Unauthorized", 403: "Forbidden", 404: "Not Found", 409: "Conflict", 500: "Internal Server Error"}
@@ -139,6 +183,7 @@ func _read_tokens(text: String) -> void:
 	var d: Variant = JSON.parse_string(text)
 	token = str(d.get("token", "")) if d is Dictionary else ""
 	refresh_token = str(d.get("refreshToken", "")) if d is Dictionary else ""
+	_refresh_at = Time.get_unix_time_from_system() + REFRESH_INTERVAL
 
 
 func _clear_auth_state() -> void:

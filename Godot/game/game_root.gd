@@ -28,6 +28,8 @@ func _ready() -> void:
 ## GameRoot in the tree.
 func _connect_auth_ui() -> void:
 	%Auth.auth_ui = ui.get("auth_ui")
+	if %Auth.is_authenticated:
+		UnityRuntime.set_active(%Auth.auth_ui, false)
 	%Auth.username_input = ui.get("username_input")
 	%Auth.password_input = ui.get("password_input")
 	# Log in and register are the only buttons of the original scene that call game code

@@ -4,7 +4,7 @@ extends Node
 ## per event, prefixed with "@@ ".
 ##   godot --headless --path Godot res://tests/net/client.tscn -- --server=127.0.0.1:8090 --save=NAME --script="register u p;search;..."
 ##
-## Commands: register|login U P, logout, search, cancel, timeout S, token T, wait S, waitfile PATH, waitstate N S,
+## Commands: register|login U P, logout, search, cancel, timeout S, token T, refresh, close (as the window's button does), wait S, waitfile PATH, waitstate N S,
 ## waitover S, waitmenu S, waitz Z S, autoturn on|off, tap (turn by Player.turn() at each corner), trimpath N,
 ## track S (sample interval), mark TEXT, quit; in main.tscn also: click username|password|NODE, type TEXT; with a window: size W H, color N, key NAME, shot PATH
 
@@ -152,6 +152,14 @@ class Driver extends Node:
 					MatchMaking.instance.cancel_search()
 				"timeout":
 					MatchMaking.instance.timeout = float(a[1])
+				"refresh":
+					var old := Auth.instance.token
+					await Auth.instance.refresh()
+					log_event("refreshed", {kept = Auth.instance.is_authenticated, changed = Auth.instance.token != old})
+				"close":  # the window's close button
+					log_event("end")
+					get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
+					return
 				"token":
 					Auth.instance.token = a[1]
 				"wait":

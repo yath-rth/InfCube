@@ -64,10 +64,10 @@ or the `INFCUBE_SERVER` environment variable.
 Each fix is its own commit on `godot-port-fixes`; the exact copy is the commit before the first of them.
 - Keys typed into the user name or password no longer trigger the game (`.` opened the shop, Escape quit).
 - The menu buttons work: the game also listens for S, L and Space, the tap-to-start area is active, and Settings no longer quits (there is no settings screen). A search needs a signed-in player and the main menu.
+- The player stays signed in after a match, the token is refreshed every 10 minutes, and quitting logs out on the server. After a crash the backend still holds the session and answers 409 until it restarts; only the backend can fix that.
 
 ## Original behaviour kept on purpose
 - The player steers itself (`autoTurn`). Manual turns send -1/1 instead of 0/1, so the opponent's view drifts and snaps.
-- After a match the client is logged out while the server keeps the session, so signing in again answers 409.
 - A cancelled or timed-out search blocks later searches until the scene reloads. A rejected WebSocket searches forever.
 - `opponent_disconnected` is ignored. A match found within 1 s of loading never starts.
 - Closing the shop leaves the game camera active. The password field shows its text. Failed purchases can still remove coins.

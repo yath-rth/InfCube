@@ -124,7 +124,7 @@ func close() -> void:
 			UnityRuntime.set_active(_ui("leaderboard_obj"), false)
 			SceneManager.game_state = 0
 		0:
-			get_tree().quit()
+			Auth.instance.quit_game()
 
 
 func restart() -> void:

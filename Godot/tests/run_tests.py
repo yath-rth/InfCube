@@ -7,7 +7,7 @@ headless Godot clients on a live backend. Independent parts run at the same time
 Environment: GODOT (engine executable), INFCUBE_SERVER (default 127.0.0.1:8090),
 INFCUBE_UNITY_EXE (patched build of tools/unity_reference; without it the interop test is skipped).
 Exit code 1 if anything failed."""
-import base64, json, os, secrets, shutil, socket, struct, subprocess, sys, tempfile, threading, time
+import base64, json, os, secrets, shutil, socket, struct, subprocess, sys, tempfile, threading, time, urllib.error, urllib.request
 from bisect import bisect_left
 from concurrent.futures import ThreadPoolExecutor
 
@@ -44,7 +44,7 @@ class Client:
         self.name = name or "c" + secrets.token_hex(4)
         self.password = secrets.token_hex(6)
         self.go = os.path.join(TMP, self.name + ".go").replace("\\", "/")
-        script = script.replace("$ME", f"{self.name} {self.password}").replace("$GO", self.go)
+        script = script.replace("$ME", f"{self.name} {self.password}").replace("$GO", self.go).replace("$NEXT", self.go + "2")
         self.events, self.other, self.lock = [], [], threading.Lock()
         self.p = subprocess.Popen([GODOT, "--headless", "--max-fps", "120", "--path", PROJECT, "res://tests/net/client.tscn", "--",
                                    f"--server={SERVER}", f"--save=test_{self.name}", f"--script={script}"],
@@ -79,6 +79,9 @@ class Client:
     def start_search(self):
         open(self.go, "w").close()
 
+    def start_next(self):
+        open(self.go + "2", "w").close()
+
     def finish(self, seconds):
         try:
             self.p.wait(seconds)
@@ -95,6 +98,15 @@ class Client:
 
     def script_errors(self):
         return [l for l in self.other if "SCRIPT ERROR" in l]
+
+
+def login_status(name, password):
+    """HTTP status of a login from elsewhere: 200 if the server holds no session (it does now), 409 if it does."""
+    body = json.dumps({"username": name, "password": password}).encode()
+    try:
+        return urllib.request.urlopen(urllib.request.Request(f"http://{SERVER}/auth/login", body, {"Content-Type": "application/json"}), timeout=10).status
+    except urllib.error.HTTPError as e:
+        return e.code
 
 
 def pair(c, clients):
@@ -197,7 +209,7 @@ def godot_scene(scene, *args, fps=50):
 
 def test_auth(c):
     name, pw = "c" + secrets.token_hex(4), secrets.token_hex(6)
-    x = Client(f"register {name} {pw};register {name} {pw};login {name} {pw};logout;login {name} wrong;login no{name} {pw};login {name} {pw};logout;"
+    x = Client(f"register {name} {pw};register {name} {pw};login {name} {pw};logout;login {name} wrong;login no{name} {pw};login {name} {pw};wait 1.1;refresh;logout;"
                "token nonsense;wait 1;search;wait 2;mark refused;quit", name)
     x.finish(40)
     got = [e.get("error", "ok") if not e["ok"] else "ok" for e in x.all("auth")]
@@ -205,6 +217,8 @@ def test_auth(c):
             ("wrong password", "HTTP/1.1 401 Unauthorized"), ("unknown user", "HTTP/1.1 404 Not Found"), ("login after logout", "ok")]
     for i, (what, text) in enumerate(want):
         c.check(f"{what}: {text}", len(got) > i and got[i] == text, got[i] if len(got) > i else "nothing")
+    r = x.all("refreshed")
+    c.check("the session can be refreshed", bool(r) and r[0]["kept"] and r[0]["changed"])
     m = x.all("mark", text="refused")
     c.check("a refused WebSocket leaves the client searching, unconnected, in the menu (as the original)",
             bool(m) and m[0]["searching"] and not m[0]["connected"] and m[0]["state"] == 0 and not x.all("welcome"))
@@ -220,14 +234,13 @@ def test_auth(c):
 
 
 def test_ui(c):
-    """Signs in with mouse and keyboard on the real screen, plays, and tries to sign in again after the match."""
+    """Signs in with mouse and keyboard on the real screen, plays, and is still signed in after the match."""
     form = "click username;type $U;click password;type $P;wait 0.3;click Auth/{};wait 1.5"
     def script(x, press):
         return (f"wait 1.5;mark start;{form.format('Register').replace('$U', x).replace('$P', 'pw' + x)};mark in;track 0;"
                 f"waitfile $GO;{press};waitstate 1 30;wait 1;mark play;" )
     a, b = "u" + secrets.token_hex(4), "u" + secrets.token_hex(4)
-    again = form.format("Login").replace("$U", a).replace("$P", "pw" + a)
-    x = Client(script(a, "key CapsLock") + f"autoturn off;waitover 40;waitmenu 5;wait 1.5;mark after;{again};mark again;quit", a)
+    x = Client(script(a, "key CapsLock") + f"autoturn off;waitover 40;waitmenu 5;wait 1.5;mark after;close", a)
     y = Client(script(b, "key CapsLock") + "waitover 40;waitmenu 5;quit", b)
     if not pair(c, [x, y]):
         return finish(c, [x, y], 1)
@@ -236,17 +249,31 @@ def test_ui(c):
     c.check("login panel shown at start", m["start"]["auth_panel"] and not m["start"]["authenticated"])
     c.check("Register button signs in and hides the panel", m["in"]["authenticated"] and not m["in"]["auth_panel"])
     c.check("in the match the menu is hidden and the score shown", m["play"]["state"] == 1 and not m["play"]["menu"] and m["play"]["score_ui"])
-    c.check("after the match the menu and login panel are back", m["after"]["menu"] and m["after"]["auth_panel"] and not m["after"]["authenticated"])
-    refused = [e for e in x.all("auth") if not e["ok"]]
-    c.check("Login button is refused with 409 (as the original)", len(refused) == 1 and "409" in refused[0]["error"] and m["again"]["auth_panel"])
+    c.check("after the match the menu is back and the player still signed in", m["after"]["menu"] and not m["after"]["auth_panel"] and m["after"]["authenticated"])
+    c.check("closing the window logs out on the server", login_status(a, "pw" + a) == 200)
+    c.check("a client that just stops leaves its session behind (backend)", login_status(b, "pw" + b) == 409)
 
 
 def test_match(c):
-    a = Client(JOIN + "wait 14;autoturn off;waitover 20;waitmenu 5;wait 0.3;mark after;login $ME;quit")
-    b = Client(JOIN + "waitover 60;waitmenu 5;wait 0.3;mark after;login $ME;quit")
+    a = Client(JOIN + "wait 14;autoturn off;waitover 20;waitmenu 5;wait 1.3;mark after;waitfile $NEXT;search;waitstate 1 60;mark second;close")
+    b = Client(JOIN + "waitover 60;waitmenu 5;wait 1.3;mark after;waitfile $NEXT;search;waitstate 1 60;mark second;close")
     if not pair(c, [a, b]):
         return [x.kill() for x in (a, b)]
+    for x in (a, b):
+        x.wait("mark", 60, text="after")
+    with QUEUE:
+        for x in (a, b):
+            x.start_next()
+            time.sleep(0.25)
+        for x in (a, b):
+            x.wait("mark", 30, text="second")
     finish(c, [a, b], 60)
+    second = [x.all("welcome")[1:] for x in (a, b)]
+    c.check("both play a second match without signing in again", all(second) and all(x.all("mark", text="second")[0]["state"] == 1 for x in (a, b))
+            and second[0][0]["room"] == second[1][0]["room"] != a.all("welcome")[0]["room"])
+    # the checks below are about the first match
+    for x in (a, b):
+        x.events = x.events[:next(i for i, e in enumerate(x.events) if e["ev"] == "mark" and e["text"] == "after") + 1]
     check_same_match(c, a, b)
     check_speed(c, a)
     check_speed(c, b)
@@ -262,8 +289,7 @@ def test_match(c):
         c.check(f"{x.name}: scene reloaded into the menu, score saved", len(loaded) == 2 and m["state"] == 0 and loaded[1]["last_score"] == o[0]["score"] > 0, o[0]["score"])
         wait = loaded[1]["t"] - o[0]["t"] if len(loaded) == 2 else 0
         c.check(f"{x.name}: reload after the 1 s transition", 1.0 <= wait < 1.4, f"{wait:.2f} s")
-        c.check(f"{x.name}: logged out here, still logged in on the server: 409 (original bug)",
-                not m["authenticated"] and x.all("auth")[-1].get("error") == "HTTP/1.1 409 Conflict")
+        c.check(f"{x.name}: still signed in", m["authenticated"] and not m["auth_panel"])
     ints = [p[1] for e in a.all("update") for p in e["players"] if p[1]]
     if ints and all(p["x"] == int(p["x"]) and p["z"] == int(p["z"]) for p in ints):
         c.note(f"backend bug: positions in `update` are cut to whole numbers, e.g. {ints[-1]}")
