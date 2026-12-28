@@ -1,13 +1,13 @@
 class_name TmpInputField
 extends UguiSelectable
-## TMP_InputField, single line, content type Standard (both fields of the scene use it, the password too, so
-## the password is readable while typing, exactly like in the Unity build).
+## TMP_InputField, single line, content type Standard, or Password with `password` on.
 
 signal value_changed(text: String)
 signal submitted(text: String)
 
 const ZWSP := "\u200B"
 const SEPARATORS := " .,\t\r\n"
+const MASK := "*"
 const DOUBLE_CLICK_DELAY := 0.5
 const SCROLL_INTERVAL := 0.05
 
@@ -21,6 +21,12 @@ const SCROLL_INTERVAL := 0.05
 @export var selection_color := Color(0.65882355, 0.80784315, 1, 0.7529412)
 @export var on_focus_select_all := true
 @export var restore_on_escape := true
+
+## Shows asterisks and keeps the text out of the clipboard.
+@export var password := false:
+	set(v):
+		password = v
+		_update_label()
 
 var text := "":
 	set(v):
@@ -111,7 +117,8 @@ func activate() -> void:
 	if on_focus_select_all:
 		select_all()
 	if DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
-		DisplayServer.virtual_keyboard_show(text)
+		DisplayServer.virtual_keyboard_show(text, Rect2(),
+				DisplayServer.KEYBOARD_TYPE_PASSWORD if password else DisplayServer.KEYBOARD_TYPE_DEFAULT)
 	_update_label()
 
 
@@ -277,6 +284,8 @@ func key_event(e: InputEventKey) -> bool:
 		_:
 			if ctrl_only and e.keycode == KEY_A:
 				select_all()
+			elif ctrl_only and password and e.keycode in [KEY_C, KEY_X]:
+				pass
 			elif ctrl_only and e.keycode == KEY_C:
 				DisplayServer.clipboard_set(selected_text())
 			elif ctrl_only and e.keycode == KEY_X:
@@ -346,7 +355,7 @@ func _next_word() -> int:
 func _update_label() -> void:
 	if not _awake_done:
 		return
-	label().text = text + ZWSP
+	label().text = (MASK.repeat(text.length()) if password else text) + ZWSP
 	var ph := get_node_or_null(placeholder) as UguiGraphic
 	if ph:
 		ph.graphic_enabled = text.is_empty()

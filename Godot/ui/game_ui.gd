@@ -62,6 +62,7 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	super()
+	password_input.password = true  # content type Standard in the scene, which showed it
 	# Settings sent Escape, which quits from the menu. There is no settings screen, so it only emits its signal.
 	(get_node("Main Menu UI/SETTING/_OnScreenButton") as OnScreenButton).key = ""
 	# The tap area was switched off in the scene. It goes below the buttons, so it never takes their clicks.
