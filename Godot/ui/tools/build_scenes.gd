@@ -5,16 +5,12 @@ extends SceneTree
 const UI := "res://ui/"
 var spec: Dictionary
 var tex := {}
-var builtin_mat: ShaderMaterial
 var packed := {}
 var items: Array[ShopItem] = []
 
 
 func _init() -> void:
 	spec = JSON.parse_string(FileAccess.get_file_as_string(UI + "tools/ui_spec.json"))
-	builtin_mat = ShaderMaterial.new()
-	builtin_mat.shader = load(UI + "core/builtin_sprite.gdshader")
-	builtin_mat = _save(builtin_mat, UI + "textures/builtin_sprite.tres")
 	for n: String in spec.sprites:
 		var img := Image.create_from_data(32, 32, true, Image.FORMAT_RGBA8, Marshalls.base64_to_raw(spec.sprites[n]))
 		tex[n] = _save(ImageTexture.create_from_image(img), UI + "textures/%s.tres" % n)
@@ -93,8 +89,8 @@ func _rect(d: Dictionary) -> UguiRect:
 		_put(r, k, d.props[k])
 	if r is UguiImage:
 		if r.sprite_ppu == 2.0:
-			r.material = builtin_mat
-			r.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+			# Unity's quality level forces anisotropic filtering, which keeps the 1 px borders sharp.
+			r.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 		else:
 			r.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	for k: String in d.meta:

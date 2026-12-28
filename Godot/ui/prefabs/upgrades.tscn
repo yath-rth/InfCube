@@ -1,50 +1,47 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://ui/textures/builtin_sprite.tres" id="1_0tacu"]
-[ext_resource type="Script" path="res://ui/core/ugui_image.gd" id="2_vtu7t"]
-[ext_resource type="Texture2D" path="res://ui/textures/background.tres" id="3_xcsbj"]
-[ext_resource type="Script" path="res://ui/core/ugui_scroll_rect.gd" id="4_1gm3n"]
-[ext_resource type="Script" path="res://ui/upgrades/upgrade_ui_behaviour.gd" id="5_bwkxp"]
-[ext_resource type="PackedScene" path="res://ui/prefabs/upgrade_ui_button.tscn" id="6_61maq"]
-[ext_resource type="Texture2D" path="res://ui/textures/ui_mask.tres" id="7_ambbt"]
-[ext_resource type="Script" path="res://ui/core/ugui_mask.gd" id="8_f8so1"]
-[ext_resource type="Script" path="res://ui/core/ugui_rect.gd" id="9_6p1pn"]
-[ext_resource type="Script" path="res://ui/core/ugui_grid_layout_group.gd" id="10_pdfsn"]
+[ext_resource type="Script" path="res://ui/core/ugui_image.gd" id="1_o6q46"]
+[ext_resource type="Texture2D" path="res://ui/textures/background.tres" id="2_0tacu"]
+[ext_resource type="Script" path="res://ui/core/ugui_scroll_rect.gd" id="3_vtu7t"]
+[ext_resource type="Script" path="res://ui/upgrades/upgrade_ui_behaviour.gd" id="4_xcsbj"]
+[ext_resource type="PackedScene" path="res://ui/prefabs/upgrade_ui_button.tscn" id="5_1gm3n"]
+[ext_resource type="Texture2D" path="res://ui/textures/ui_mask.tres" id="6_bwkxp"]
+[ext_resource type="Script" path="res://ui/core/ugui_mask.gd" id="7_61maq"]
+[ext_resource type="Script" path="res://ui/core/ugui_rect.gd" id="8_ambbt"]
+[ext_resource type="Script" path="res://ui/core/ugui_grid_layout_group.gd" id="9_f8so1"]
 
-[node name="Upgrades" type="Control" unique_id=1158571723]
+[node name="Upgrades" type="Control" unique_id=147058961]
 visible = false
-texture_filter = 4
-material = ExtResource("1_0tacu")
+texture_filter = 6
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
-script = ExtResource("2_vtu7t")
-texture = ExtResource("3_xcsbj")
+script = ExtResource("1_o6q46")
+texture = ExtResource("2_0tacu")
 image_type = 1
 border = Vector4(10, 10, 10, 10)
 sprite_ppu = 2.0
 color = Color(0, 0, 0, 0.392)
 size_delta = Vector2(557.5482, 504.3047)
 
-[node name="_UguiScrollRect" type="Node" parent="." unique_id=914270016]
-script = ExtResource("4_1gm3n")
+[node name="_UguiScrollRect" type="Node" parent="." unique_id=1585357852]
+script = ExtResource("3_vtu7t")
 content = NodePath("../Viewport/Content")
 viewport = NodePath("../Viewport")
 horizontal_scrollbar_spacing = -3.0
 
-[node name="_UpgradeUiBehaviour" type="Node" parent="." unique_id=1144249155]
-script = ExtResource("5_bwkxp")
-upgrade_ui_tile = ExtResource("6_61maq")
+[node name="_UpgradeUiBehaviour" type="Node" parent="." unique_id=141097140]
+script = ExtResource("4_xcsbj")
+upgrade_ui_tile = ExtResource("5_1gm3n")
 tile_parent = NodePath("../Viewport/Content")
 count = 1
 
-[node name="Viewport" type="Control" parent="." unique_id=730113347]
-texture_filter = 4
-material = ExtResource("1_0tacu")
+[node name="Viewport" type="Control" parent="." unique_id=1558955930]
+texture_filter = 6
 anchors_preset = 0
 mouse_filter = 2
-script = ExtResource("2_vtu7t")
-texture = ExtResource("7_ambbt")
+script = ExtResource("1_o6q46")
+texture = ExtResource("6_bwkxp")
 image_type = 1
 border = Vector4(10, 10, 10, 10)
 sprite_ppu = 2.0
@@ -53,21 +50,21 @@ anchor_max_u = Vector2(1, 1)
 size_delta = Vector2(0, -3.8098001)
 pivot = Vector2(0, 1)
 
-[node name="_UguiMask" type="Node" parent="Viewport" unique_id=650353252]
-script = ExtResource("8_f8so1")
+[node name="_UguiMask" type="Node" parent="Viewport" unique_id=84205916]
+script = ExtResource("7_61maq")
 sprite_mask = true
 
-[node name="Content" type="Control" parent="Viewport" unique_id=1382311101]
+[node name="Content" type="Control" parent="Viewport" unique_id=1544581962]
 anchors_preset = 0
 mouse_filter = 2
-script = ExtResource("9_6p1pn")
+script = ExtResource("8_ambbt")
 anchor_min_u = Vector2(0, 0)
 anchor_max_u = Vector2(1, 1)
 anchored_position = Vector2(3.0517578e-05, 0)
 pivot = Vector2(0, 1)
 
-[node name="_UguiGridLayoutGroup" type="Node" parent="Viewport/Content" unique_id=134137699]
-script = ExtResource("10_pdfsn")
+[node name="_UguiGridLayoutGroup" type="Node" parent="Viewport/Content" unique_id=781435454]
+script = ExtResource("9_f8so1")
 start_axis = 1
 cell_size = Vector2(166.85, 106.62)
 spacing = Vector2(27.8, 26.31)

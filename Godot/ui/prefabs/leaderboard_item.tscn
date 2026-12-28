@@ -1,34 +1,32 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://ui/core/ugui_rect.gd" id="1_vmog0"]
-[ext_resource type="Script" path="res://ui/leaderboard/leaderboard_item.gd" id="2_r6cjh"]
-[ext_resource type="Material" path="res://ui/textures/builtin_sprite.tres" id="3_kfypj"]
-[ext_resource type="Script" path="res://ui/core/ugui_image.gd" id="4_tvk0a"]
-[ext_resource type="Texture2D" path="res://ui/textures/ui_sprite.tres" id="5_cysg5"]
-[ext_resource type="Script" path="res://ui/core/tmp_text.gd" id="6_n5bfl"]
+[ext_resource type="Script" path="res://ui/core/ugui_rect.gd" id="1_horsg"]
+[ext_resource type="Script" path="res://ui/leaderboard/leaderboard_item.gd" id="2_vmog0"]
+[ext_resource type="Script" path="res://ui/core/ugui_image.gd" id="3_r6cjh"]
+[ext_resource type="Texture2D" path="res://ui/textures/ui_sprite.tres" id="4_kfypj"]
+[ext_resource type="Script" path="res://ui/core/tmp_text.gd" id="5_tvk0a"]
 
-[node name="Leaderboard Item" type="Control" unique_id=403653147]
+[node name="Leaderboard Item" type="Control" unique_id=93722482]
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
-script = ExtResource("1_vmog0")
+script = ExtResource("1_horsg")
 anchor_min_u = Vector2(0, 0)
 anchor_max_u = Vector2(0, 0)
 size_delta = Vector2(300, 100)
 
-[node name="_LeaderboardItem" type="Node" parent="." unique_id=328145007]
-script = ExtResource("2_r6cjh")
+[node name="_LeaderboardItem" type="Node" parent="." unique_id=847248199]
+script = ExtResource("2_vmog0")
 name_txt = NodePath("../Name")
 rank_txt = NodePath("../Rank")
 score_txt = NodePath("../Score")
 
-[node name="Shop Item Button" type="Control" parent="." unique_id=2055239797]
-texture_filter = 4
-material = ExtResource("3_kfypj")
+[node name="Shop Item Button" type="Control" parent="." unique_id=712809895]
+texture_filter = 6
 anchors_preset = 0
 mouse_filter = 2
-script = ExtResource("4_tvk0a")
-texture = ExtResource("5_cysg5")
+script = ExtResource("3_r6cjh")
+texture = ExtResource("4_kfypj")
 image_type = 1
 border = Vector4(10, 10, 10, 10)
 sprite_ppu = 2.0
@@ -38,10 +36,10 @@ anchor_min_u = Vector2(0, 0.5)
 anchor_max_u = Vector2(1, 0.5)
 size_delta = Vector2(0, 100)
 
-[node name="Rank" type="Control" parent="." unique_id=1263799458]
+[node name="Rank" type="Control" parent="." unique_id=137618191]
 anchors_preset = 0
 mouse_filter = 2
-script = ExtResource("6_n5bfl")
+script = ExtResource("5_tvk0a")
 text = "2"
 font_size = 20.0
 auto_size = true
@@ -57,10 +55,10 @@ anchor_max_u = Vector2(0, 0.5)
 anchored_position = Vector2(57.129, 0)
 size_delta = Vector2(114.2581, 182)
 
-[node name="Name" type="Control" parent="." unique_id=2129384085]
+[node name="Name" type="Control" parent="." unique_id=2055913153]
 anchors_preset = 0
 mouse_filter = 2
-script = ExtResource("6_n5bfl")
+script = ExtResource("5_tvk0a")
 text = "John Doe"
 font_size = 20.0
 font_size_min = 13.85
@@ -74,10 +72,10 @@ anchor_min_u = Vector2(0, 0.5)
 anchor_max_u = Vector2(1, 0.5)
 size_delta = Vector2(-170.1445, 80)
 
-[node name="Score" type="Control" parent="." unique_id=1532191644]
+[node name="Score" type="Control" parent="." unique_id=1575323044]
 anchors_preset = 0
 mouse_filter = 2
-script = ExtResource("6_n5bfl")
+script = ExtResource("5_tvk0a")
 text = "567"
 font_size = 20.0
 auto_size = true

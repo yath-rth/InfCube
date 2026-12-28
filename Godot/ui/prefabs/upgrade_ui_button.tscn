@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://ui/upgrades/upgrade_item_tile.gd" id="4_fawj0"]
 [ext_resource type="Script" path="res://ui/core/tmp_text.gd" id="5_df8ws"]
 
-[node name="Upgrade UI Button" type="Control" unique_id=1511020802]
+[node name="Upgrade UI Button" type="Control" unique_id=534024132]
 texture_filter = 2
 layout_mode = 3
 anchors_preset = 0
@@ -17,22 +17,22 @@ anchor_min_u = Vector2(0, 0)
 anchor_max_u = Vector2(0, 0)
 size_delta = Vector2(329.484, 73.0334)
 
-[node name="_UguiButton" type="Node" parent="." unique_id=402219507]
+[node name="_UguiButton" type="Node" parent="." unique_id=1099067895]
 script = ExtResource("2_m6y5a")
 persistent_calls = Array[PackedStringArray]([PackedStringArray("/Upgrade UI Button", "button", "OnClick", "")])
 target_graphic = NodePath("..")
 highlighted_color = Color(0.6509434, 0.6509434, 0.6509434, 1)
 pressed_color = Color(0.49056602, 0.49056602, 0.49056602, 1)
 
-[node name="_PunchButton" type="Node" parent="." unique_id=2055706281]
+[node name="_PunchButton" type="Node" parent="." unique_id=377332667]
 script = ExtResource("3_fgvl7")
 
-[node name="_UpgradeItemTile" type="Node" parent="." unique_id=1357788349]
+[node name="_UpgradeItemTile" type="Node" parent="." unique_id=1425779195]
 script = ExtResource("4_fawj0")
 tile_item_image = NodePath("..")
 tile_name_text = NodePath("../Text (TMP)")
 
-[node name="Text (TMP)" type="Control" parent="." unique_id=565542322]
+[node name="Text (TMP)" type="Control" parent="." unique_id=1561841981]
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("5_df8ws")

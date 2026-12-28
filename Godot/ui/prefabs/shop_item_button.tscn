@@ -8,26 +8,26 @@
 [ext_resource type="Texture2D" path="res://ui/textures/rounded_cube.png" id="6_xoowg"]
 [ext_resource type="Script" path="res://ui/core/tmp_text.gd" id="7_curkk"]
 
-[node name="Shop Item Button" type="Control" unique_id=1366726798]
+[node name="Shop Item Button" type="Control" unique_id=30649378]
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("1_lign7")
 
-[node name="_PunchButton" type="Node" parent="." unique_id=1661119612]
+[node name="_PunchButton" type="Node" parent="." unique_id=1537540159]
 script = ExtResource("2_r751x")
 
-[node name="_UguiButton" type="Node" parent="." unique_id=2015337413]
+[node name="_UguiButton" type="Node" parent="." unique_id=1268069247]
 script = ExtResource("3_xrpcq")
 persistent_calls = Array[PackedStringArray]([PackedStringArray("/Shop Item Button", "UnityEngine.UI.Selectable", "Select", "")])
 target_graphic = NodePath("../Shop Item Button")
 
-[node name="_ShopItemTile" type="Node" parent="." unique_id=1970759710]
+[node name="_ShopItemTile" type="Node" parent="." unique_id=1914112089]
 script = ExtResource("4_0kmsl")
 tile_item_image = NodePath("../Shop Item Button")
 tile_text = NodePath("../Text (TMP)")
 
-[node name="Shop Item Button" type="Control" parent="." unique_id=1003498992]
+[node name="Shop Item Button" type="Control" parent="." unique_id=1355384441]
 texture_filter = 2
 anchors_preset = 0
 mouse_filter = 2
@@ -37,7 +37,7 @@ ppu_multiplier = 0.23
 color = Color(1, 0.4438746, 0.25, 1)
 size_delta = Vector2(80, 80)
 
-[node name="Text (TMP)" type="Control" parent="." unique_id=512373702]
+[node name="Text (TMP)" type="Control" parent="." unique_id=1409742034]
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("7_curkk")
