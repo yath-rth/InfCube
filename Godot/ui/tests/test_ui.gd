@@ -429,7 +429,7 @@ func _test_shop() -> void:
 	check(coins.all_coins == 150 and colors.size() == 2, "owned item applies its colour for free")
 	_click(_center(tiles[1]))
 	_click(_center(tiles[2]))
-	check(coins.all_coins == -50, "Unity quirk: failed purchase still removes the last cost (%d)" % coins.all_coins)
+	check(coins.all_coins == 50 and colors.size() == 3 and shop.items[2].item_quantity == 1, "a purchase without enough coins changes nothing (%d)" % coins.all_coins)
 	check(shop.save_data().shopItems[0] == {itemPrice = 100, itemQuantity = 0, isPurchased = true}, "save data")
 	# Dragging scrolls and never clicks; beyond the end it is elastic.
 	var before := colors.size()

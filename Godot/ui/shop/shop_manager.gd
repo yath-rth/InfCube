@@ -21,7 +21,6 @@ var id: String:
 var player_currency := 0
 var items: Array[ShopItem] = []
 var _loaded := false
-var _cost := 0
 
 
 func _awake() -> void:
@@ -59,14 +58,14 @@ func purchase_item(item: ShopItem) -> void:
 			for e in item.effects:
 				e.apply_effect(item)
 		return
-	if item.item_price <= player_currency:
-		item.is_purchased = true
-		_cost = item.item_price
-		item.item_quantity -= 1
-		for e in item.effects:
-			e.apply_effect(item)
-	# Kept from Unity: a purchase that fails still removes the cost of the previous successful one.
-	points_manager.remove_coins(_cost)
+	# The original went on here and took the price of the previous purchase
+	if item.item_price > player_currency:
+		return
+	item.is_purchased = true
+	item.item_quantity -= 1
+	for e in item.effects:
+		e.apply_effect(item)
+	points_manager.remove_coins(item.item_price)
 	_show_currency(points_manager.all_coins)
 	if is_instance_valid(save_manager):
 		save_manager.save_data()
