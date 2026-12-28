@@ -8,12 +8,13 @@ var root: GameRoot
 
 
 func _ready() -> void:
-	SaveManager.path = "user://unit_save.json"
+	SaveManager.path = "user://unit_save_%d.json" % OS.get_process_id()  # several runs at once
 	for m in get_method_list():
 		if str(m.name).begins_with("test_"):
 			var before := failed
 			await call(m.name)
 			print("%s %s" % ["ok  " if failed == before else "FAIL", m.name])
+	DirAccess.remove_absolute(SaveManager.path)
 	print("unit tests: %d checks, %d failed" % [passed + failed, failed])
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -311,10 +312,7 @@ const ADDED_KEYS := {"space": [KEY_SPACE], "shop": [KEY_S], "leaderboard": [KEY_
 
 
 func test_bindings_match_inputactions() -> void:
-	var file := ProjectSettings.globalize_path("res://").path_join("../Assets/Scripts/Player/controls.inputactions")
-	if not FileAccess.file_exists(file):
-		print("  skipped: Unity project not next to the Godot project")
-		return
+	var file := "res://tests/golden/controls.inputactions"  # copied from the Unity project
 	var want := {}
 	for map: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(file)).maps:
 		for b: Dictionary in map.bindings:

@@ -1,6 +1,6 @@
 # InfCube: Unity to Godot port contract
 
-Source of truth: `Assets/Scenes/GameView 2.unity` (the only enabled build scene), Unity 6000.3.6f1, URP.
+Source of truth (branch `legacy-unity`): `Assets/Scenes/GameView 2.unity` (the only enabled build scene), Unity 6000.3.6f1, URP.
 Target: Godot 4.6.1, Forward+, GDScript (typed). Reproduce behaviour, including quirks; list anything
 that cannot match in the "Known differences" section of your area's notes.
 

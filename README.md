@@ -1,4 +1,28 @@
-# InfCube Server Architecture
+# InfCube
+
+A two-player online endless runner: a Godot client and a Spring Boot server.
+
+| Folder | Content |
+|---|---|
+| `Godot/` | The game client (Godot 4.6). See [Godot/PORTING.md](Godot/PORTING.md) for its structure and the differences from the Unity version. |
+| `Backend/` | The game server, described below. |
+
+The original Unity client is on the `legacy-unity` branch.
+
+## Running the client
+
+Start the server (see [How to Run](#how-to-run)), then open `Godot/` in Godot 4.6 and press Play. The client connects to `localhost:8080`; for another address, start it with `-- --server=HOST:PORT`. Sign in, tap to start, and steer with a tap, W or Up.
+
+To run the multiplayer tests (needs Docker and Python):
+
+```bash
+docker compose -f Godot/tests/docker-compose.test.yml up -d --build
+python Godot/tests/run_tests.py
+```
+
+---
+
+# Server Architecture
 
 A real-time multiplayer game server built with Spring Boot, handling user authentication and live WebSocket-based gameplay for a 2-player competitive arena.
 
@@ -35,7 +59,7 @@ A real-time multiplayer game server built with Spring Boot, handling user authen
 
 ```
 ┌──────────────┐          ┌─────────────────────────────────────────┐
-│   Unity      │◄────────►│         Spring Boot Server              │
+│   Godot      │◄────────►│         Spring Boot Server              │
 │   Clients    │  WS/JSON │                                         │
 └──────────────┘          └─────────────────────────────────────────┘
                             │
@@ -218,7 +242,7 @@ java -jar build/libs/InfCube-0.0.1-SNAPSHOT.jar \
 **Request:**
 
 ```json
-{ "token": "<refresh token>" }
+{ "token": "<current access token>", "refreshToken": "<refresh token>" }
 ```
 
 ### POST `/auth/logout`
@@ -229,7 +253,7 @@ java -jar build/libs/InfCube-0.0.1-SNAPSHOT.jar \
 
 ## WebSocket Protocol Details
 
-All messages are JSON-encoded strings sent over the single `/game` WebSocket endpoint. Authentication is **not** performed at the handshake layer (the `CustomHandshakeInterceptor` is currently disabled — access tokens are expected to be passed as query parameters or in a header by the Unity client).
+All messages are JSON-encoded strings sent over the single `/game` WebSocket endpoint. Authentication is **not** performed at the handshake layer (the `CustomHandshakeInterceptor` is currently disabled — access tokens are expected to be passed as query parameters or in a header by the client).
 
 ### Message Schema
 
