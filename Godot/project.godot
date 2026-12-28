@@ -1,0 +1,39 @@
+; Port of the Unity project in the repository root.
+config_version=5
+
+[application]
+
+config/name="InfCube"
+config/version="0.1.0"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.6", "Forward Plus")
+run/max_fps=165
+
+[display]
+
+window/size/viewport_width=540
+window/size/viewport_height=960
+window/size/resizable=true
+
+[layer_names]
+
+3d_physics/layer_1="Default"
+3d_physics/layer_7="Player"
+3d_physics/layer_8="Tile"
+3d_physics/layer_9="Coin"
+3d_physics/layer_10="Tile Faller"
+3d_physics/layer_11="Score Counter"
+3d_physics/layer_12="GhostTiles"
+3d_physics/layer_13="GhostFaller"
+3d_physics/layer_14="GhostPlayer"
+3d_physics/layer_15="GhostScoreCounter"
+
+[physics]
+
+common/physics_ticks_per_second=50
+3d/default_gravity=9.81
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+viewport/hdr_2d=false
