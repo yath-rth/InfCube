@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://rendering/shaders/skybox.gdshader" id="1_okhxa"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_okhxa")
+shader_parameter/sky_color = Color(0.7647059, 0.76124066, 0.18823528, 0)
+shader_parameter/horizon_color = Color(0.8, 0.2824634, 0.2588236, 0)
+shader_parameter/horizon_amt = 0.673
