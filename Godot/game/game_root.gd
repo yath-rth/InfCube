@@ -11,6 +11,9 @@ extends Node3D
 func _enter_tree() -> void:
 	%SceneManager.camera_rig = camera_rig
 	%GameManager.ui = ui
+	ShopManager.points_manager = %PointsManager
+	ShopManager.save_manager = %SaveManager
+	ColorItemFunction.set_player_color = GameColors.set_player_color
 	if ui == null:
 		return
 	%Auth.auth_ui = ui.get("auth_ui")

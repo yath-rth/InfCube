@@ -1,6 +1,6 @@
 extends Node
-## A real game client driven by a script, for the multiplayer tests in tests/run_tests.py. It loads game_root.tscn
-## as the current scene, lives beside it (so it survives the scene reload after a match) and prints one JSON object
+## A real game client driven by a script, for the multiplayer tests in tests/run_tests.py. It loads main.tscn
+## (game_root.tscn while that does not exist) as the current scene, lives beside it (so it survives the scene reload after a match) and prints one JSON object
 ## per event, prefixed with "@@ ".
 ##   godot --headless --path Godot res://tests/net/client.tscn -- --server=127.0.0.1:8090 --save=NAME --script="register u p;search;..."
 ##
@@ -174,4 +174,5 @@ func _ready() -> void:
 		elif arg.begins_with("--script="):
 			driver.commands = arg.trim_prefix("--script=").split(";", false)
 	get_tree().root.add_child.call_deferred(driver)
-	get_tree().change_scene_to_file.call_deferred("res://game/game_root.tscn")
+	var main := "res://main.tscn"
+	get_tree().change_scene_to_file.call_deferred(main if ResourceLoader.exists(main) else "res://game/game_root.tscn")

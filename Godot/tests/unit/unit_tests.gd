@@ -32,7 +32,7 @@ func near(what: String, got: float, want: float, tolerance := 1e-4) -> void:
 
 ## A fresh game scene; `save` is the text of the save file, or "" for none
 func game(save := "") -> void:
-	if root != null:
+	if is_instance_valid(root):
 		root.free()
 	DirAccess.remove_absolute(SaveManager.path)
 	if save != "":
@@ -345,6 +345,47 @@ func test_keys() -> void:
 	check("Up turns", Player.instance.side == -1)
 	press(KEY_SPACE)
 	check("space does nothing", Player.instance.side == -1)
+
+
+# ── With the real UI and camera ──
+
+func test_with_ui_and_camera() -> void:
+	await game()
+	root.free()
+	var stage := Node3D.new()
+	add_child(stage)
+	var ui: GameUI = load("res://ui/canvas.tscn").instantiate()
+	stage.add_child(ui)
+	var rig: CameraRig = load("res://rendering/camera_rig.tscn").instantiate()
+	stage.add_child(rig)
+	root = load("res://game/game_root.tscn").instantiate()
+	root.ui = ui
+	root.camera_rig = rig
+	DirAccess.remove_absolute(SaveManager.path)
+	stage.add_child(root)
+	await seconds(1.2)
+	check("menu texts", ui.high_score_text.text == "0000" and ui.coins_text.text == "00", ui.high_score_text.text)
+	press(KEY_PERIOD)
+	await seconds(0.1)
+	check("shop opens", ui.shop_menu_obj.visible and not ui.main_menu_obj.visible)
+	check("shop is registered for saving", SaveManager.instance.objects_to_save.any(func(o: Node) -> bool: return o is ShopManager))
+	press(KEY_ESCAPE)
+	check("shop closes", not ui.shop_menu_obj.visible and ui.main_menu_obj.visible)
+	var cam_start := rig.game_view.global_position
+	var player_start := Player.instance.global_position
+	welcome(some_path(50))
+	SceneManager.instance.game()
+	await seconds(4)
+	check("score shown", PointsManager.instance.score > 5 and ui.score_text.text == "%03d" % PointsManager.instance.score, ui.score_text.text)
+	check("score counter shown instead of the menu", ui.other_ui_obj.visible and not ui.main_menu_obj.visible)
+	check("the game camera keeps its offset", (rig.game_view.global_position - cam_start).distance_to(Player.instance.global_position - player_start) < 0.12,
+		[rig.game_view.global_position - cam_start, Player.instance.global_position - player_start])
+	SaveManager.instance.save_data()
+	var entries: Array = JSON.parse_string(FileAccess.get_file_as_string(SaveManager.path)).entries
+	var shop: Dictionary = entries.back()
+	check("shop entry in the save", shop.id == "Shop Colors" and str(shop.type).begins_with("ShopData") and str(shop.jsonData).begins_with('{"shopItems":[{"itemPrice":'), str(shop.jsonData).left(80))
+	stage.free()
+	root = null
 
 
 # ── Unused parts of the original ──

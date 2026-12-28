@@ -37,8 +37,8 @@ func _exit_tree() -> void:
 static func save_id(obj: Object) -> String:
 	if obj == null or not obj.has_method("save_data") or not obj.has_method("load_data") or obj is SaveManager:
 		return ""
-	if "save_id" in obj:
-		return obj.get("save_id")
+	if obj is ShopManager:
+		return (obj as ShopManager).id
 	return str(obj.get_script().get_script_constant_map().get("SAVE_ID", ""))
 
 

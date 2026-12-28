@@ -75,10 +75,8 @@ func game_over() -> void:
 
 	if SaveManager.instance != null:
 		SaveManager.instance.save_data()
-	# LeaderboardManager.instance.AddPlayerScore(highScore): the object is only awake once the board was opened
-	var board := _ui("leaderboard_manager")
-	if board != null and board.has_method("add_player_score"):
-		board.call("add_player_score", PointsManager.instance.high_score)
+	if LeaderboardManager.instance != null:  # only set once the board was opened
+		LeaderboardManager.instance.add_player_score(PointsManager.instance.high_score)
 
 	_call_ui("play_close_transition")
 	await UnityRuntime.instance.wait_for_seconds(self, 1.0)
