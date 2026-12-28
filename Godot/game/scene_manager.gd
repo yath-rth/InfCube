@@ -61,8 +61,10 @@ func shop_view() -> void:
 	_set_priority(VIEW_SHOP, 10)
 
 
-func game_view() -> void:
-	_set_priority(VIEW_GAME, 10)
+## Back from the shop. The original switched to the game camera here, which left the menu in the wrong view.
+func menu_view() -> void:
+	_set_priority(VIEW_MAIN_MENU, 10)
+	_set_priority(VIEW_GAME, 0)
 	_set_priority(VIEW_SHOP, 0)
 
 

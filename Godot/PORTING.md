@@ -67,12 +67,13 @@ Each fix is its own commit on `godot-port-fixes`; the exact copy is the commit b
 - The player stays signed in after a match, the token is refreshed every 10 minutes, and quitting logs out on the server. After a crash the backend still holds the session and answers 409 until it restarts; only the backend can fix that.
 - The password field shows asterisks, and its text cannot be copied.
 - Manual turns are sent as 0/1 like automatic ones, so the opponent sees them where they happen (they drifted and snapped back).
+- Closing the shop returns to the menu camera instead of the game camera.
 
 ## Original behaviour kept on purpose
 - The player steers itself (`autoTurn`).
 - A cancelled or timed-out search blocks later searches until the scene reloads. A rejected WebSocket searches forever.
 - `opponent_disconnected` is ignored. A match found within 1 s of loading never starts.
-- Closing the shop leaves the game camera active. Failed purchases can still remove coins.
+- Failed purchases can still remove coins.
 - Coins never spawn; the click sound never plays; Death, Wind and Highscore particles are ported but never shown.
 
 ## Known differences

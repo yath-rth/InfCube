@@ -389,6 +389,7 @@ func test_with_ui_and_camera() -> void:
 	check("shop is registered for saving", SaveManager.instance.objects_to_save.any(func(o: Node) -> bool: return o is ShopManager))
 	press(KEY_ESCAPE)
 	check("shop closes", not ui.shop_menu_obj.visible and ui.main_menu_obj.visible)
+	check("back to the menu camera", rig.get_priority(SceneManager.VIEW_MAIN_MENU) > maxi(rig.get_priority(SceneManager.VIEW_GAME), rig.get_priority(SceneManager.VIEW_SHOP)))
 	var cam_start := rig.game_view.global_position
 	var player_start := Player.instance.global_position
 	welcome(some_path(50))

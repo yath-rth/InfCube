@@ -115,7 +115,7 @@ func shop() -> void:
 func close() -> void:
 	match SceneManager.game_state:
 		2:
-			SceneManager.instance.game_view()
+			SceneManager.instance.menu_view()
 			UnityRuntime.set_active(_ui("main_menu_obj"), true)
 			UnityRuntime.set_active(_ui("shop_menu_obj"), false)
 			SceneManager.game_state = 0
