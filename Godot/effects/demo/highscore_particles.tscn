@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://effects/demo/effect_demo.gd" id="demo"]
+[ext_resource type="PackedScene" path="res://effects/highscore_particles.tscn" id="effect"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.72, 0.6, 0.24, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.5
+glow_enabled = true
+
+[node name="HighscoreParticles" type="Node3D"]
+script = ExtResource("demo")
+effect = ExtResource("effect")
+times = PackedFloat32Array(0.1, 0.3, 0.6)
+pin_to_origin = false
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8660254, -0.3830222, 0.3213938, 0, 0.6427876, 0.7660444, -0.5, -0.6634139, 0.5566704, 0, 3, 0)
+light_energy = 0.9
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 0.819152, 0.5735764, -0, -0.5735764, 0.819152, 5.8, -2, -8)
+current = true
+far = 1000.0

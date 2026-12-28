@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://effects/unity_particles.gd" id="script"]
+[ext_resource type="Script" path="res://effects/unity_min_max_curve.gd" id="curve"]
+[ext_resource type="Material" path="res://effects/materials/wind.tres" id="material"]
+[ext_resource type="Material" path="res://rendering/materials/trail.tres" id="trail"]
+
+[sub_resource type="Resource" id="start_speed"]
+script = ExtResource("curve")
+scalar = 0.0
+
+[sub_resource type="Resource" id="start_size"]
+script = ExtResource("curve")
+scalar = 1.0
+
+[sub_resource type="Resource" id="start_rotation"]
+script = ExtResource("curve")
+scalar = 0.0
+
+[sub_resource type="Resource" id="size_over_lifetime"]
+script = ExtResource("curve")
+mode = 1
+scalar = 1.0
+max_keys = PackedFloat32Array(0.0, 0.0, 0.0, 0.0, 0.4370194, 1.0, -0.2605626, -0.2605626, 1.0, 0.0, 1.0, 1.0)
+
+[sub_resource type="Resource" id="velocity_x"]
+script = ExtResource("curve")
+mode = 1
+scalar = 6.0
+max_keys = PackedFloat32Array(0.0, 1.0, 0.0, 0.0, 0.18315375, 1.0, 0.0, 0.0, 0.30092585, -0.98666674, 0.0, 0.0, 0.44780162, 0.99333334, 0.04015724, 0.04015724, 0.9649806, 1.0, 0.0, 0.0)
+
+[sub_resource type="Resource" id="velocity_y"]
+script = ExtResource("curve")
+mode = 1
+scalar = 10.0
+max_keys = PackedFloat32Array(0.0, 0.02732241, 0.0, 0.0, 0.07175924, 0.20065571, 0.0, 0.0, 0.14120367, 0.02732241, 0.0, 0.0, 0.2106498, 0.81399053, 0.0, 0.0, 0.379616, -0.6533203, 0.0, 0.0, 0.511574, 0.02732241, 0.0, 0.0, 0.611111, 0.28731692, 0.0, 0.0, 0.7939813, -0.27267754, 0.0, 0.0, 0.97276264, 0.02732241, 0.0, 0.0)
+
+[sub_resource type="Resource" id="velocity_z"]
+script = ExtResource("curve")
+mode = 1
+scalar = 10.0
+max_keys = PackedFloat32Array(0.0077821, 0.01639342, 0.0, 0.0, 0.98832685, 0.01639342, 0.0, 0.0)
+
+[sub_resource type="Resource" id="trail_width"]
+script = ExtResource("curve")
+mode = 1
+scalar = 0.28
+max_keys = PackedFloat32Array(0.0017662, 0.3397293, 0.0, 0.0, 0.5377029, 0.7200418, 0.0, 0.0, 1.0, 0.4823419, 0.0, 0.0)
+
+[node name="Wind" type="Node3D"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 0.74697276, -0.66485465, 0.0, 0.66485465, 0.74697276, -5.77, -0.24776459, -51.387062)
+visible = false
+script = ExtResource("script")
+duration = 5.0
+looping = true
+play_on_awake = true
+world_space = false
+max_particles = 1000
+start_lifetime = 5.0
+start_speed = SubResource("start_speed")
+start_size = SubResource("start_size")
+start_rotation = SubResource("start_rotation")
+gravity_modifier = 0.0
+rate_over_time = 0.75
+shape = 12
+shape_radius = 14.08
+shape_angle = 25.0
+shape_rotation = Quaternion(0.0, 0.0, 0.70710678, 0.70710678)
+shape_scale = Vector3(1.0, 1.0, 1.0)
+size_over_lifetime = SubResource("size_over_lifetime")
+velocity_x = SubResource("velocity_x")
+velocity_y = SubResource("velocity_y")
+velocity_z = SubResource("velocity_z")
+trails = true
+trail_lifetime = 0.22
+trail_min_distance = 0.2
+trail_width = SubResource("trail_width")
+trail_alpha_times = PackedFloat32Array(0.0, 0.45882353, 1.0)
+trail_alphas = PackedFloat32Array(0.0, 0.7764706, 0.0)
+trail_material = ExtResource("trail")
+render = 0
+material = ExtResource("material")

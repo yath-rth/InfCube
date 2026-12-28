@@ -1,0 +1,1308 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/game_ui.gd" id="1_avwva"]
+[ext_resource type="Script" path="res://ui/core/ugui_rect.gd" id="2_amwe3"]
+[ext_resource type="Script" path="res://ui/core/menu_opener.gd" id="3_vycxt"]
+[ext_resource type="Script" path="res://ui/core/ugui_image.gd" id="4_yr8r3"]
+[ext_resource type="Texture2D" path="res://ui/textures/input_field_background.tres" id="5_gw8uc"]
+[ext_resource type="Script" path="res://ui/core/ugui_content_size_fitter.gd" id="6_r5sik"]
+[ext_resource type="Script" path="res://ui/core/ugui_linear_layout_group.gd" id="7_tlq0t"]
+[ext_resource type="Script" path="res://ui/core/tmp_text.gd" id="8_ay4ca"]
+[ext_resource type="Script" path="res://ui/core/punch_button.gd" id="9_5eb6q"]
+[ext_resource type="Script" path="res://ui/core/ugui_button.gd" id="10_w07tq"]
+[ext_resource type="Script" path="res://ui/shop/shop_item_tile.gd" id="11_ly8ts"]
+[ext_resource type="Texture2D" path="res://ui/textures/rounded_cube.png" id="12_dbs20"]
+[ext_resource type="Texture2D" path="res://ui/textures/cube.png" id="13_b6iqe"]
+[ext_resource type="Script" path="res://ui/core/on_screen_button.gd" id="14_u4j48"]
+[ext_resource type="Texture2D" path="res://ui/textures/shop_icon.png" id="15_mskuj"]
+[ext_resource type="Texture2D" path="res://ui/textures/leaderboard.png" id="16_p44uu"]
+[ext_resource type="Texture2D" path="res://ui/textures/settings.png" id="17_2w8hs"]
+[ext_resource type="Texture2D" path="res://ui/textures/crown.png" id="18_1kan8"]
+[ext_resource type="Texture2D" path="res://ui/textures/background.tres" id="19_cf7qm"]
+[ext_resource type="Script" path="res://ui/core/tmp_input_field.gd" id="20_oi07j"]
+[ext_resource type="Script" path="res://ui/core/ugui_mask.gd" id="21_81l3v"]
+[ext_resource type="Texture2D" path="res://ui/textures/ui_sprite.tres" id="22_2nyal"]
+[ext_resource type="Script" path="res://ui/core/ugui_event_system.gd" id="23_y0lk1"]
+[ext_resource type="PackedScene" path="res://ui/leaderboard_ui.tscn" id="24_jtnn7"]
+[ext_resource type="Script" path="res://ui/core/ugui_canvas.gd" id="25_jygg2"]
+[ext_resource type="PackedScene" path="res://ui/shop_ui.tscn" id="26_xrqiu"]
+
+[node name="Canvas" type="CanvasLayer" unique_id=86079227]
+layer = 2
+script = ExtResource("1_avwva")
+
+[node name="End Screen" type="Control" parent="." unique_id=721212898]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+
+[node name="_MenuOpener" type="Node" parent="End Screen" unique_id=1552552997]
+script = ExtResource("3_vycxt")
+objects = Array[NodePath]([NodePath(""), NodePath("../Counter"), NodePath("../Score"), NodePath("../Counter (1)"), NodePath("../High Score"), NodePath("../main menu button parent")])
+open_time = 0.7
+wait_time = 0.1
+
+[node name="Counter" type="Control" parent="End Screen" unique_id=242632325]
+anchors_preset = 0
+scale = Vector2(1.4812614, 1.4812614)
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchored_position = Vector2(113, 98)
+size_delta = Vector2(191.659, 65.79599)
+local_scale = Vector3(1.4812614, 1.4812614, 1.4812614)
+local_rotation = Quaternion(-0.028397255, -0.20627321, 0.13344832, 0.9689357)
+
+[node name="Counter" type="Control" parent="End Screen/Counter" unique_id=1662039700]
+texture_filter = 6
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("5_gw8uc")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+ppu_multiplier = 0.52
+color = Color(0, 0, 0, 0)
+raycast_target = false
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+anchored_position = Vector2(-26.0682, -2.7166004)
+size_delta = Vector2(-66.798996, -8.025986)
+pivot = Vector2(0.96, 0.97)
+
+[node name="_UguiContentSizeFitter" type="Node" parent="End Screen/Counter/Counter" unique_id=2139429926]
+script = ExtResource("6_r5sik")
+horizontal_fit = 2
+vertical_fit = 2
+
+[node name="_UguiLinearLayoutGroup" type="Node" parent="End Screen/Counter/Counter" unique_id=522405242]
+script = ExtResource("7_tlq0t")
+vertical = true
+spacing = 19.35
+use_scale = [true, true]
+pad_left = 11
+pad_right = 11
+pad_top = 10
+pad_bottom = 10
+child_alignment = 4
+
+[node name="Counter Text" type="Control" parent="End Screen/Counter/Counter" unique_id=734232279]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "0"
+h_align = 4
+v_align = 512
+character_spacing = 8.93
+kerning = true
+anchor_min_u = Vector2(0, 1)
+anchor_max_u = Vector2(0, 1)
+anchored_position = Vector2(62.43, -28.885)
+size_delta = Vector2(102.86, 37.77)
+
+[node name="Counter (1)" type="Control" parent="End Screen" unique_id=303633280]
+anchors_preset = 0
+scale = Vector2(1.4812614, 1.4812614)
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchored_position = Vector2(113.000015, 3)
+size_delta = Vector2(191.659, 65.79599)
+local_scale = Vector3(1.4812614, 1.4812614, 1.4812614)
+local_rotation = Quaternion(-0.02676152, -0.2253786, 0.1653896, 0.95975757)
+
+[node name="Counter" type="Control" parent="End Screen/Counter (1)" unique_id=285088849]
+texture_filter = 6
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("5_gw8uc")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+ppu_multiplier = 0.52
+color = Color(0, 0, 0, 0)
+raycast_target = false
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+anchored_position = Vector2(-26.0682, -2.7166004)
+size_delta = Vector2(-66.798996, -8.025986)
+pivot = Vector2(0.96, 0.97)
+
+[node name="_UguiContentSizeFitter" type="Node" parent="End Screen/Counter (1)/Counter" unique_id=1188767974]
+script = ExtResource("6_r5sik")
+horizontal_fit = 2
+vertical_fit = 2
+
+[node name="_UguiLinearLayoutGroup" type="Node" parent="End Screen/Counter (1)/Counter" unique_id=946362961]
+script = ExtResource("7_tlq0t")
+vertical = true
+spacing = 19.35
+use_scale = [true, true]
+pad_left = 11
+pad_right = 11
+pad_top = 10
+pad_bottom = 10
+child_alignment = 4
+
+[node name="Counter Text" type="Control" parent="End Screen/Counter (1)/Counter" unique_id=1046912311]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "0"
+h_align = 4
+v_align = 512
+character_spacing = 8.93
+kerning = true
+anchor_min_u = Vector2(0, 1)
+anchor_max_u = Vector2(0, 1)
+anchored_position = Vector2(62.43, -28.885)
+size_delta = Vector2(102.86, 37.77)
+
+[node name="Score" type="Control" parent="End Screen" unique_id=1916522810]
+anchors_preset = 0
+scale = Vector2(1.3182, 1.3182)
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "SCORE : "
+font_id = "liberation_sans_sdf"
+font_size = 29.8
+kerning = true
+anchored_position = Vector2(-55, 78)
+size_delta = Vector2(200, 50)
+local_scale = Vector3(1.3182, 1.3182, 1.3182)
+local_rotation = Quaternion(-0.022364957, 0.172202, -0.109110296, 0.97874475)
+
+[node name="High Score" type="Control" parent="End Screen" unique_id=1894908178]
+anchors_preset = 0
+scale = Vector2(1.3182, 1.3182)
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "HIGH SCORE:"
+font_id = "liberation_sans_sdf"
+font_size = 30.94
+kerning = true
+anchored_position = Vector2(-48, 0)
+size_delta = Vector2(200, 50)
+local_scale = Vector3(1.3182, 1.3182, 1.3182)
+local_rotation = Quaternion(-0.020841226, 0.17239305, -0.11776177, 0.97774154)
+
+[node name="main menu button parent" type="Control" parent="End Screen" unique_id=50358970]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchored_position = Vector2(113, -114.999985)
+size_delta = Vector2(202.6757, 162.61)
+
+[node name="_PunchButton" type="Node" parent="End Screen/main menu button parent" unique_id=767575686]
+script = ExtResource("9_5eb6q")
+
+[node name="main menu button" type="Control" parent="End Screen/main menu button parent" unique_id=468524489]
+anchors_preset = 0
+scale = Vector2(0.53851265, 0.5385126)
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchored_position = Vector2(1, 6.0000305)
+size_delta = Vector2(105.4954, 382.3001)
+local_scale = Vector3(0.53851265, 0.5385126, 0.53851265)
+local_rotation = Quaternion(0.09190389, -0.2781323, -0.5093671, 0.8091608)
+
+[node name="_PunchButton" type="Node" parent="End Screen/main menu button parent/main menu button" unique_id=1960047875]
+script = ExtResource("9_5eb6q")
+
+[node name="_UguiButton" type="Node" parent="End Screen/main menu button parent/main menu button" unique_id=1912640557]
+script = ExtResource("10_w07tq")
+persistent_calls = Array[PackedStringArray]([PackedStringArray("/Canvas/End Screen/main menu button parent/main menu button", "UnityEngine.UI.Selectable", "Select", "")])
+target_graphic = NodePath("../Shop Item Button")
+
+[node name="_ShopItemTile" type="Node" parent="End Screen/main menu button parent/main menu button" unique_id=564995570]
+script = ExtResource("11_ly8ts")
+tile_item_image = NodePath("../Shop Item Button")
+tile_text = NodePath("../Text (TMP)")
+
+[node name="Shop Item Button" type="Control" parent="End Screen/main menu button parent/main menu button" unique_id=1915620074]
+texture_filter = 2
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("12_dbs20")
+ppu_multiplier = 0.23
+color = Color(1, 0.4438746, 0.25, 1)
+size_delta = Vector2(80, 80)
+
+[node name="Text (TMP)" type="Control" parent="End Screen/main menu button parent/main menu button" unique_id=718932568]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "MAIN MENU"
+font_size = 52.3
+auto_size = true
+font_size_min = 13.85
+font_size_max = 25.0
+bold = true
+h_align = 2
+v_align = 512
+kerning = true
+margin = Vector4(0, 0, -16.342983, 0)
+color = Color(0, 0, 0, 1)
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+size_delta = Vector2(333.5964, -326.3533)
+
+[node name="Pause Menu" type="Control" parent="." unique_id=1818910673]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+
+[node name="_MenuOpener" type="Node" parent="Pause Menu" unique_id=1969465295]
+script = ExtResource("3_vycxt")
+objects = Array[NodePath]([NodePath("../Background"), NodePath("../Counter"), NodePath("../Score"), NodePath("../resume button parent"), NodePath("../restart button parent"), NodePath("../main menu button parent")])
+open_time = 0.7
+wait_time = 0.1
+
+[node name="Background" type="Control" parent="Pause Menu" unique_id=1606329461]
+texture_filter = 2
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("13_b6iqe")
+size_delta = Vector2(784.1162, 837.677)
+
+[node name="Counter" type="Control" parent="Pause Menu" unique_id=332936028]
+anchors_preset = 0
+scale = Vector2(1.4812614, 1.4812614)
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchored_position = Vector2(113, 75)
+size_delta = Vector2(191.659, 65.79599)
+local_scale = Vector3(1.4812614, 1.4812614, 1.4812614)
+local_rotation = Quaternion(-0.029765926, -0.17107809, 0.109927624, 0.97865325)
+
+[node name="Counter" type="Control" parent="Pause Menu/Counter" unique_id=174594967]
+texture_filter = 6
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("5_gw8uc")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+ppu_multiplier = 0.52
+color = Color(0, 0, 0, 0)
+raycast_target = false
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+anchored_position = Vector2(-26.0682, -2.7166004)
+size_delta = Vector2(-66.798996, -8.025986)
+pivot = Vector2(0.96, 0.97)
+
+[node name="_UguiContentSizeFitter" type="Node" parent="Pause Menu/Counter/Counter" unique_id=1665259677]
+script = ExtResource("6_r5sik")
+horizontal_fit = 2
+vertical_fit = 2
+
+[node name="_UguiLinearLayoutGroup" type="Node" parent="Pause Menu/Counter/Counter" unique_id=1701089285]
+script = ExtResource("7_tlq0t")
+vertical = true
+spacing = 19.35
+use_scale = [true, true]
+pad_left = 11
+pad_right = 11
+pad_top = 10
+pad_bottom = 10
+child_alignment = 4
+
+[node name="Counter Text" type="Control" parent="Pause Menu/Counter/Counter" unique_id=1947902797]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "0"
+h_align = 4
+v_align = 512
+character_spacing = 8.93
+kerning = true
+anchor_min_u = Vector2(0, 1)
+anchor_max_u = Vector2(0, 1)
+anchored_position = Vector2(62.43, -28.885)
+size_delta = Vector2(102.86, 37.77)
+
+[node name="Score" type="Control" parent="Pause Menu" unique_id=41875583]
+anchors_preset = 0
+scale = Vector2(1.3182, 1.3182)
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "SCORE : "
+font_id = "liberation_sans_sdf"
+kerning = true
+anchored_position = Vector2(-76, 61)
+size_delta = Vector2(200, 50)
+local_scale = Vector3(1.3182, 1.3182, 1.3182)
+local_rotation = Quaternion(-0.026568092, 0.1716037, -0.085150205, 0.98111963)
+
+[node name="resume button parent" type="Control" parent="Pause Menu" unique_id=937272169]
+anchors_preset = 0
+rotation = 0.0013544031
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchored_position = Vector2(-98.64399, -34.800823)
+size_delta = Vector2(220.6118, 162.6131)
+local_rotation = Quaternion(0, 0, -0.00067720155, 0.9999998)
+
+[node name="_PunchButton" type="Node" parent="Pause Menu/resume button parent" unique_id=1516578959]
+script = ExtResource("9_5eb6q")
+
+[node name="restart button" type="Control" parent="Pause Menu/resume button parent" unique_id=1462549796]
+anchors_preset = 0
+scale = Vector2(0.56715983, 0.56715983)
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchored_position = Vector2(0, 5)
+size_delta = Vector2(105.4954, 382.3001)
+local_scale = Vector3(0.56715983, 0.56715983, 0.5671599)
+local_rotation = Quaternion(-0.17149787, 0.11828104, -0.78033185, 0.58964425)
+
+[node name="_PunchButton" type="Node" parent="Pause Menu/resume button parent/restart button" unique_id=2042072754]
+script = ExtResource("9_5eb6q")
+
+[node name="_UguiButton" type="Node" parent="Pause Menu/resume button parent/restart button" unique_id=972197200]
+script = ExtResource("10_w07tq")
+persistent_calls = Array[PackedStringArray]([PackedStringArray("/Canvas/Pause Menu/resume button parent/restart button", "UnityEngine.UI.Selectable", "Select", "")])
+target_graphic = NodePath("../Shop Item Button")
+
+[node name="_ShopItemTile" type="Node" parent="Pause Menu/resume button parent/restart button" unique_id=1139854535]
+script = ExtResource("11_ly8ts")
+tile_item_image = NodePath("../Shop Item Button")
+tile_text = NodePath("../Text (TMP)")
+
+[node name="Shop Item Button" type="Control" parent="Pause Menu/resume button parent/restart button" unique_id=1776165673]
+texture_filter = 2
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("12_dbs20")
+ppu_multiplier = 0.23
+color = Color(1, 0.4438746, 0.25, 1)
+size_delta = Vector2(80, 80)
+
+[node name="Text (TMP)" type="Control" parent="Pause Menu/resume button parent/restart button" unique_id=1280728838]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "RESUME"
+font_size = 54.41
+auto_size = true
+font_size_min = 13.85
+font_size_max = 25.0
+bold = true
+h_align = 2
+v_align = 512
+kerning = true
+margin = Vector4(0, 0, -16.342983, 0)
+color = Color(0, 0, 0, 1)
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+size_delta = Vector2(333.5964, -326.3533)
+
+[node name="restart button parent" type="Control" parent="Pause Menu" unique_id=648327653]
+anchors_preset = 0
+rotation = 0.029178048
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchored_position = Vector2(-98.644, -115.2)
+size_delta = Vector2(220.6118, 162.6131)
+local_rotation = Quaternion(0, 0, -0.014588507, 0.9998936)
+
+[node name="_PunchButton" type="Node" parent="Pause Menu/restart button parent" unique_id=1002308436]
+script = ExtResource("9_5eb6q")
+
+[node name="restart button" type="Control" parent="Pause Menu/restart button parent" unique_id=1649584490]
+anchors_preset = 0
+scale = Vector2(0.56715983, 0.56715983)
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchored_position = Vector2(0, 5)
+size_delta = Vector2(105.4954, 382.3001)
+local_scale = Vector3(0.56715983, 0.56715983, 0.5671599)
+local_rotation = Quaternion(-0.17149787, 0.11828104, -0.78033185, 0.58964425)
+
+[node name="_PunchButton" type="Node" parent="Pause Menu/restart button parent/restart button" unique_id=1167250850]
+script = ExtResource("9_5eb6q")
+
+[node name="_UguiButton" type="Node" parent="Pause Menu/restart button parent/restart button" unique_id=1639078524]
+script = ExtResource("10_w07tq")
+persistent_calls = Array[PackedStringArray]([PackedStringArray("/Canvas/Pause Menu/restart button parent/restart button", "UnityEngine.UI.Selectable", "Select", "")])
+target_graphic = NodePath("../Shop Item Button")
+
+[node name="_ShopItemTile" type="Node" parent="Pause Menu/restart button parent/restart button" unique_id=1176658161]
+script = ExtResource("11_ly8ts")
+tile_item_image = NodePath("../Shop Item Button")
+tile_text = NodePath("../Text (TMP)")
+
+[node name="Shop Item Button" type="Control" parent="Pause Menu/restart button parent/restart button" unique_id=544051990]
+texture_filter = 2
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("12_dbs20")
+ppu_multiplier = 0.23
+color = Color(1, 0.4438746, 0.25, 1)
+size_delta = Vector2(80, 80)
+
+[node name="Text (TMP)" type="Control" parent="Pause Menu/restart button parent/restart button" unique_id=391202492]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "RESTART"
+font_size = 54.41
+auto_size = true
+font_size_min = 13.85
+font_size_max = 25.0
+bold = true
+h_align = 2
+v_align = 512
+kerning = true
+margin = Vector4(0, 0, -16.342983, 0)
+color = Color(0, 0, 0, 1)
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+size_delta = Vector2(333.5964, -326.3533)
+
+[node name="main menu button parent" type="Control" parent="Pause Menu" unique_id=1212627759]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchored_position = Vector2(113, -52)
+size_delta = Vector2(202.6757, 162.61)
+
+[node name="_PunchButton" type="Node" parent="Pause Menu/main menu button parent" unique_id=1268907283]
+script = ExtResource("9_5eb6q")
+
+[node name="main menu button" type="Control" parent="Pause Menu/main menu button parent" unique_id=236215797]
+anchors_preset = 0
+scale = Vector2(0.53851265, 0.5385126)
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchored_position = Vector2(1.0000153, 6.000019)
+size_delta = Vector2(105.4954, 382.3001)
+local_scale = Vector3(0.53851265, 0.5385126, 0.53851265)
+local_rotation = Quaternion(0.06704871, -0.28514597, -0.57865876, 0.7611507)
+
+[node name="_PunchButton" type="Node" parent="Pause Menu/main menu button parent/main menu button" unique_id=1351850447]
+script = ExtResource("9_5eb6q")
+
+[node name="_UguiButton" type="Node" parent="Pause Menu/main menu button parent/main menu button" unique_id=1832624920]
+script = ExtResource("10_w07tq")
+persistent_calls = Array[PackedStringArray]([PackedStringArray("/Canvas/Pause Menu/main menu button parent/main menu button", "UnityEngine.UI.Selectable", "Select", "")])
+target_graphic = NodePath("../Shop Item Button")
+
+[node name="_ShopItemTile" type="Node" parent="Pause Menu/main menu button parent/main menu button" unique_id=1944964338]
+script = ExtResource("11_ly8ts")
+tile_item_image = NodePath("../Shop Item Button")
+tile_text = NodePath("../Text (TMP)")
+
+[node name="Shop Item Button" type="Control" parent="Pause Menu/main menu button parent/main menu button" unique_id=1879731705]
+texture_filter = 2
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("12_dbs20")
+ppu_multiplier = 0.23
+color = Color(1, 0.4438746, 0.25, 1)
+size_delta = Vector2(80, 80)
+
+[node name="Text (TMP)" type="Control" parent="Pause Menu/main menu button parent/main menu button" unique_id=1244504797]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "MAIN MENU"
+font_size = 52.3
+auto_size = true
+font_size_min = 13.85
+font_size_max = 25.0
+bold = true
+h_align = 2
+v_align = 512
+kerning = true
+margin = Vector4(0, 0, -16.342983, 0)
+color = Color(0, 0, 0, 1)
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+size_delta = Vector2(333.5964, -326.3533)
+
+[node name="Other UI" type="Control" parent="." unique_id=627542131]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+
+[node name="_MenuOpener" type="Node" parent="Other UI" unique_id=1483889105]
+script = ExtResource("3_vycxt")
+objects = Array[NodePath]([NodePath("../Score Counter"), NodePath("../Coin Counter")])
+open_time = 0.3
+wait_time = 0.1
+
+[node name="Score Counter" type="Control" parent="Other UI" unique_id=1472821599]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchor_min_u = Vector2(0.5, 0)
+anchor_max_u = Vector2(0.5, 0)
+anchored_position = Vector2(-1.5258789e-05, 32.89795)
+size_delta = Vector2(191.659, 65.79602)
+
+[node name="Counter" type="Control" parent="Other UI/Score Counter" unique_id=1319035944]
+texture_filter = 6
+anchors_preset = 0
+scale = Vector2(1.82, 1.82)
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("5_gw8uc")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+ppu_multiplier = 0.52
+color = Color(0, 0, 0, 0.6117647)
+raycast_target = false
+graphic_enabled = false
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+anchored_position = Vector2(5.2086945, 42.3)
+size_delta = Vector2(-65.798996, -8.02602)
+pivot = Vector2(0.5, 0.50000006)
+local_scale = Vector3(1.82, 1.82, 1.82)
+
+[node name="_UguiContentSizeFitter" type="Node" parent="Other UI/Score Counter/Counter" unique_id=1799232872]
+script = ExtResource("6_r5sik")
+horizontal_fit = 2
+vertical_fit = 2
+
+[node name="_UguiLinearLayoutGroup" type="Node" parent="Other UI/Score Counter/Counter" unique_id=1983891759]
+script = ExtResource("7_tlq0t")
+vertical = true
+use_scale = [true, true]
+pad_left = 11
+pad_right = 12
+pad_top = 10
+pad_bottom = 10
+child_alignment = 4
+
+[node name="Counter Text" type="Control" parent="Other UI/Score Counter/Counter" unique_id=1406776667]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "00000
+"
+h_align = 2
+v_align = 512
+character_spacing = 8.93
+kerning = true
+anchor_min_u = Vector2(0, 1)
+anchor_max_u = Vector2(0, 1)
+anchored_position = Vector2(62.43, -28.885)
+size_delta = Vector2(102.86, 37.77)
+
+[node name="Coin Counter" type="Control" parent="Other UI" unique_id=1630938096]
+visible = false
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchor_min_u = Vector2(1, 1)
+anchor_max_u = Vector2(1, 1)
+anchored_position = Vector2(-117.9, -112.8)
+size_delta = Vector2(191.659, 65.796)
+
+[node name="Counter" type="Control" parent="Other UI/Coin Counter" unique_id=1532401197]
+texture_filter = 6
+anchors_preset = 0
+scale = Vector2(1.5794414, 1.5794414)
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("5_gw8uc")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+ppu_multiplier = 0.52
+color = Color(0, 0, 0, 0.6117647)
+raycast_target = false
+graphic_enabled = false
+anchor_min_u = Vector2(1, 0.5)
+anchor_max_u = Vector2(1, 0.5)
+anchored_position = Vector2(-5.5205994, 28.720022)
+size_delta = Vector2(127.86, 57.770004)
+pivot = Vector2(0.96, 0.97)
+local_scale = Vector3(1.5794414, 1.5794414, 1.5794414)
+
+[node name="_UguiContentSizeFitter" type="Node" parent="Other UI/Coin Counter/Counter" unique_id=192206431]
+script = ExtResource("6_r5sik")
+horizontal_fit = 2
+vertical_fit = 2
+
+[node name="_UguiLinearLayoutGroup" type="Node" parent="Other UI/Coin Counter/Counter" unique_id=273085944]
+script = ExtResource("7_tlq0t")
+vertical = true
+spacing = 19.35
+use_scale = [true, true]
+pad_left = 11
+pad_right = 14
+pad_top = 10
+pad_bottom = 10
+child_alignment = 4
+
+[node name="Counter Text" type="Control" parent="Other UI/Coin Counter/Counter" unique_id=143928025]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "0"
+h_align = 4
+v_align = 512
+character_spacing = 8.93
+kerning = true
+anchor_min_u = Vector2(0, 1)
+anchor_max_u = Vector2(0, 1)
+anchored_position = Vector2(62.43, -28.885)
+size_delta = Vector2(102.86, 37.77)
+
+[node name="Button" type="Control" parent="Other UI" unique_id=1633728678]
+texture_filter = 2
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+color = Color(1, 1, 1, 0)
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+anchored_position = Vector2(0, -106.1692)
+size_delta = Vector2(0, -212.3384)
+
+[node name="_OnScreenButton" type="Node" parent="Other UI/Button" unique_id=1958488176]
+script = ExtResource("14_u4j48")
+key = "w"
+
+[node name="Pause" type="Control" parent="Other UI" unique_id=1635018357]
+visible = false
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+
+[node name="_PunchButton" type="Node" parent="Other UI/Pause" unique_id=548119802]
+script = ExtResource("9_5eb6q")
+
+[node name="Pause Button" type="Control" parent="Other UI/Pause" unique_id=265944015]
+anchors_preset = 0
+rotation = -1.5707964
+scale = Vector2(0.38694376, 0.47517407)
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchor_min_u = Vector2(0, 1)
+anchor_max_u = Vector2(0, 1)
+anchored_position = Vector2(51.80005, -58.19995)
+size_delta = Vector2(167.2094, 163.4927)
+local_scale = Vector3(0.38694376, 0.47517407, 0.47517407)
+local_rotation = Quaternion(0, 0, 0.7071068, 0.7071068)
+
+[node name="_PunchButton" type="Node" parent="Other UI/Pause/Pause Button" unique_id=1805285313]
+script = ExtResource("9_5eb6q")
+
+[node name="_UguiButton" type="Node" parent="Other UI/Pause/Pause Button" unique_id=1456416351]
+script = ExtResource("10_w07tq")
+persistent_calls = Array[PackedStringArray]([PackedStringArray("/Canvas/Other UI/Pause/Pause Button", "UnityEngine.UI.Selectable", "Select", "")])
+target_graphic = NodePath("../Shop Item Button")
+
+[node name="_ShopItemTile" type="Node" parent="Other UI/Pause/Pause Button" unique_id=1318410910]
+script = ExtResource("11_ly8ts")
+tile_item_image = NodePath("../Shop Item Button")
+tile_text = NodePath("../Text (TMP)")
+
+[node name="Shop Item Button" type="Control" parent="Other UI/Pause/Pause Button" unique_id=1197969093]
+texture_filter = 2
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("12_dbs20")
+ppu_multiplier = 0.23
+color = Color(1, 0.4438746, 0.25, 1)
+size_delta = Vector2(80, 80)
+
+[node name="Text (TMP)" type="Control" parent="Other UI/Pause/Pause Button" unique_id=803625350]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "||"
+font_size = 100.07
+auto_size = true
+font_size_min = 13.85
+font_size_max = 25.0
+bold = true
+h_align = 2
+v_align = 512
+character_spacing = 12.37
+kerning = true
+color = Color(0, 0, 0, 1)
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+anchored_position = Vector2(-9.900002, 0)
+size_delta = Vector2(-62.4144, -99.4487)
+
+[node name="Main Menu UI" type="Control" parent="." unique_id=436895733]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+
+[node name="_MenuOpener" type="Node" parent="Main Menu UI" unique_id=1004765393]
+script = ExtResource("3_vycxt")
+objects = Array[NodePath]([NodePath("../Header"), NodePath("../Tap to Start"), NodePath("../SHOP"), NodePath("../LEADERBOARD"), NodePath("../SETTING"), NodePath("../Image")])
+
+[node name="Header" type="Control" parent="Main Menu UI" unique_id=843775867]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "INFCUBE"
+font_size = 36.72
+auto_size = true
+font_size_max = 200.0
+bold = true
+h_align = 2
+v_align = 512
+kerning = true
+anchor_min_u = Vector2(0.5, 1)
+anchor_max_u = Vector2(0.5, 1)
+anchored_position = Vector2(0, -135)
+size_delta = Vector2(431.0589, 152.026)
+
+[node name="Tap to Start" type="Control" parent="Main Menu UI" unique_id=748832552]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "TAP TO START"
+font_size = 36.72
+auto_size = true
+font_size_max = 200.0
+bold = true
+h_align = 2
+v_align = 512
+kerning = true
+anchored_position = Vector2(0, 297.99994)
+size_delta = Vector2(458.4669, 40.436188)
+
+[node name="SHOP" type="Control" parent="Main Menu UI" unique_id=1571820450]
+anchors_preset = 0
+rotation = 1.5706294
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchor_min_u = Vector2(0.5, 0)
+anchor_max_u = Vector2(0.5, 0)
+anchored_position = Vector2(-115, 126)
+size_delta = Vector2(177.29822, 182.9497)
+local_rotation = Quaternion(0, 0, -0.70704776, 0.70716584)
+
+[node name="_UguiButton" type="Node" parent="Main Menu UI/SHOP" unique_id=1800517677]
+script = ExtResource("10_w07tq")
+persistent_calls = Array[PackedStringArray]([PackedStringArray("/Canvas/Main Menu UI/SHOP", "button", "OnClick", "")])
+
+[node name="_OnScreenButton" type="Node" parent="Main Menu UI/SHOP" unique_id=1972998234]
+script = ExtResource("14_u4j48")
+key = "s"
+
+[node name="_PunchButton" type="Node" parent="Main Menu UI/SHOP" unique_id=1150724984]
+script = ExtResource("9_5eb6q")
+
+[node name="Text (TMP)" type="Control" parent="Main Menu UI/SHOP" unique_id=1477504832]
+texture_filter = 2
+anchors_preset = 0
+rotation = -1.5707964
+scale = Vector2(0.6, 0.6)
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("15_mskuj")
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+size_delta = Vector2(-75.0224, -91.2055)
+local_scale = Vector3(0.6, 0.6, 0.71723)
+local_rotation = Quaternion(0, 0, 0.7071068, 0.7071068)
+
+[node name="LEADERBOARD" type="Control" parent="Main Menu UI" unique_id=1301110894]
+anchors_preset = 0
+rotation = 1.5706294
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchor_min_u = Vector2(0.5, 0)
+anchor_max_u = Vector2(0.5, 0)
+anchored_position = Vector2(0, 125.99997)
+size_delta = Vector2(177.29822, 182.9497)
+local_rotation = Quaternion(0, 0, -0.70704776, 0.70716584)
+
+[node name="_UguiButton" type="Node" parent="Main Menu UI/LEADERBOARD" unique_id=1513542026]
+script = ExtResource("10_w07tq")
+persistent_calls = Array[PackedStringArray]([PackedStringArray("/Canvas/Main Menu UI/LEADERBOARD", "button", "OnClick", "")])
+
+[node name="_OnScreenButton" type="Node" parent="Main Menu UI/LEADERBOARD" unique_id=668369751]
+script = ExtResource("14_u4j48")
+key = "l"
+
+[node name="_PunchButton" type="Node" parent="Main Menu UI/LEADERBOARD" unique_id=1013110795]
+script = ExtResource("9_5eb6q")
+
+[node name="Text (TMP)" type="Control" parent="Main Menu UI/LEADERBOARD" unique_id=1745737318]
+texture_filter = 2
+anchors_preset = 0
+rotation = -1.5707964
+scale = Vector2(0.6, 0.6)
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("16_p44uu")
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+size_delta = Vector2(-41.5059, -64.1704)
+local_scale = Vector3(0.6, 0.6, 0.71723)
+local_rotation = Quaternion(0, 0, 0.7071068, 0.7071068)
+
+[node name="SETTING" type="Control" parent="Main Menu UI" unique_id=885037388]
+anchors_preset = 0
+rotation = 1.5706294
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchor_min_u = Vector2(0.5, 0)
+anchor_max_u = Vector2(0.5, 0)
+anchored_position = Vector2(115, 125.99997)
+size_delta = Vector2(177.29822, 182.9497)
+local_rotation = Quaternion(0, 0, -0.70704776, 0.70716584)
+
+[node name="_UguiButton" type="Node" parent="Main Menu UI/SETTING" unique_id=817021588]
+script = ExtResource("10_w07tq")
+persistent_calls = Array[PackedStringArray]([PackedStringArray("/Canvas/Main Menu UI/SETTING", "button", "OnClick", "")])
+
+[node name="_OnScreenButton" type="Node" parent="Main Menu UI/SETTING" unique_id=727826926]
+script = ExtResource("14_u4j48")
+key = "escape"
+
+[node name="_PunchButton" type="Node" parent="Main Menu UI/SETTING" unique_id=338987686]
+script = ExtResource("9_5eb6q")
+
+[node name="Text (TMP)" type="Control" parent="Main Menu UI/SETTING" unique_id=1853060651]
+texture_filter = 2
+anchors_preset = 0
+rotation = -1.5707964
+scale = Vector2(0.6, 0.6)
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("17_2w8hs")
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+size_delta = Vector2(16.0586, 12.7785)
+local_scale = Vector3(0.6, 0.6, 0.71723)
+local_rotation = Quaternion(0, 0, 0.7071068, 0.7071068)
+
+[node name="Image" type="Control" parent="Main Menu UI" unique_id=698882828]
+visible = false
+texture_filter = 2
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+color = Color(1, 1, 1, 0)
+anchored_position = Vector2(0, 102.7147)
+size_delta = Vector2(846.4724, 828.4792)
+
+[node name="_OnScreenButton" type="Node" parent="Main Menu UI/Image" unique_id=1101170614]
+script = ExtResource("14_u4j48")
+key = "space"
+
+[node name="HighScroe Counter" type="Control" parent="Main Menu UI" unique_id=1333394805]
+anchors_preset = 0
+scale = Vector2(1.1237, 1.1237)
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchored_position = Vector2(0, 211.4)
+size_delta = Vector2(191.659, 65.79599)
+local_scale = Vector3(1.1237, 1.1237, 1.1237)
+
+[node name="Counter" type="Control" parent="Main Menu UI/HighScroe Counter" unique_id=2112611912]
+texture_filter = 6
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("5_gw8uc")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+ppu_multiplier = 0.52
+color = Color(0, 0, 0, 0.6117647)
+raycast_target = false
+anchored_position = Vector2(76.1024, 27.151905)
+size_delta = Vector2(0, 57.770004)
+pivot = Vector2(0.96, 0.97)
+
+[node name="_UguiContentSizeFitter" type="Node" parent="Main Menu UI/HighScroe Counter/Counter" unique_id=838023110]
+script = ExtResource("6_r5sik")
+horizontal_fit = 2
+
+[node name="_UguiLinearLayoutGroup" type="Node" parent="Main Menu UI/HighScroe Counter/Counter" unique_id=917083780]
+script = ExtResource("7_tlq0t")
+spacing = 12.79
+use_scale = [true, true]
+pad_left = 60
+pad_right = 11
+pad_top = 10
+pad_bottom = 10
+child_alignment = 2
+
+[node name="Icon" type="Control" parent="Main Menu UI/HighScroe Counter/Counter" unique_id=873432883]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(0, 0)
+pivot = Vector2(0.83, 0.5)
+
+[node name="Icon" type="Control" parent="Main Menu UI/HighScroe Counter/Counter/Icon" unique_id=791519481]
+texture_filter = 2
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("18_1kan8")
+anchor_min_u = Vector2(0, 0.5)
+anchored_position = Vector2(-23.7, 0)
+size_delta = Vector2(45.4, 38.9327)
+
+[node name="Counter Text" type="Control" parent="Main Menu UI/HighScroe Counter/Counter" unique_id=305645981]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "0000
+"
+h_align = 4
+v_align = 512
+character_spacing = 8.93
+kerning = true
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(0, 0)
+
+[node name="Last Scrore" type="Control" parent="Main Menu UI" unique_id=2019783672]
+anchors_preset = 0
+scale = Vector2(1.1237, 1.1237)
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchored_position = Vector2(0, 129.4)
+size_delta = Vector2(191.659, 65.79599)
+local_scale = Vector3(1.1237, 1.1237, 1.1237)
+
+[node name="Counter" type="Control" parent="Main Menu UI/Last Scrore" unique_id=1862677491]
+texture_filter = 6
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("5_gw8uc")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+ppu_multiplier = 0.52
+color = Color(0, 0, 0, 0.6117647)
+raycast_target = false
+anchored_position = Vector2(76.1024, 27.151905)
+size_delta = Vector2(0, 57.770004)
+pivot = Vector2(0.96, 0.97)
+
+[node name="_UguiContentSizeFitter" type="Node" parent="Main Menu UI/Last Scrore/Counter" unique_id=1461890305]
+script = ExtResource("6_r5sik")
+horizontal_fit = 2
+
+[node name="_UguiLinearLayoutGroup" type="Node" parent="Main Menu UI/Last Scrore/Counter" unique_id=1264932277]
+script = ExtResource("7_tlq0t")
+spacing = 12.79
+use_scale = [true, true]
+pad_left = 60
+pad_right = 11
+pad_top = 10
+pad_bottom = 10
+child_alignment = 2
+
+[node name="Icon" type="Control" parent="Main Menu UI/Last Scrore/Counter" unique_id=503822143]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(0, 0)
+pivot = Vector2(0.83, 0.5)
+
+[node name="Icon" type="Control" parent="Main Menu UI/Last Scrore/Counter/Icon" unique_id=1425666769]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "LAST
+SCORE"
+font_id = "liberation_sans_sdf"
+font_size = 20.0
+auto_size = true
+font_size_min = 12.0
+bold = true
+h_align = 2
+v_align = 512
+kerning = true
+margin = Vector4(-3.7896423, 0, 0, 0)
+anchor_min_u = Vector2(0, 0.5)
+anchored_position = Vector2(-22.7, 0)
+size_delta = Vector2(45.4, 42.9486)
+
+[node name="Counter Text" type="Control" parent="Main Menu UI/Last Scrore/Counter" unique_id=1322939070]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "0000
+"
+h_align = 4
+v_align = 512
+character_spacing = 8.93
+kerning = true
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(0, 0)
+
+[node name="Transition" type="Control" parent="." unique_id=309152497]
+visible = false
+texture_filter = 6
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("19_cf7qm")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+color = Color(0, 0, 0, 1)
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+size_delta = Vector2(1445.645, 1240.0002)
+
+[node name="Auth" type="Control" parent="." unique_id=1531992802]
+texture_filter = 6
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("19_cf7qm")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+ppu_multiplier = 0.5
+color = Color(1, 1, 1, 0.90588236)
+anchored_position = Vector2(3.283, 10.9435)
+size_delta = Vector2(318.1779, 243.4893)
+
+[node name="Username" type="Control" parent="Auth" unique_id=1601841777]
+texture_filter = 6
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("5_gw8uc")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+anchor_min_u = Vector2(0.5, 1)
+anchor_max_u = Vector2(0.5, 1)
+anchored_position = Vector2(0, -50)
+size_delta = Vector2(253.0325, 33.721497)
+
+[node name="_TmpInputField" type="Node" parent="Auth/Username" unique_id=550556976]
+script = ExtResource("20_oi07j")
+text_viewport = NodePath("../Text Area")
+text_component = NodePath("../Text Area/Text")
+placeholder = NodePath("../Text Area/Placeholder")
+target_graphic = NodePath("..")
+
+[node name="Text Area" type="Control" parent="Auth/Username" unique_id=837343525]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+anchored_position = Vector2(0, -0.5)
+size_delta = Vector2(-20, -13)
+
+[node name="_UguiMask" type="Node" parent="Auth/Username/Text Area" unique_id=1533675410]
+script = ExtResource("21_81l3v")
+padding = Vector4(-8, -5, -8, -5)
+
+[node name="Placeholder" type="Control" parent="Auth/Username/Text Area" unique_id=1788024661]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "Enter Username..."
+font_id = "liberation_sans_sdf"
+font_size = 20.0
+italic = true
+word_wrap = false
+kerning = true
+extra_padding = true
+color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+metadata/ignore_layout = true
+
+[node name="Text" type="Control" parent="Auth/Username/Text Area" unique_id=473203788]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "​"
+font_id = "liberation_sans_sdf"
+font_size = 20.0
+word_wrap = false
+kerning = true
+extra_padding = true
+color = Color(0.050314426, 0.050314426, 0.050314426, 1)
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+
+[node name="Password" type="Control" parent="Auth" unique_id=1689106951]
+texture_filter = 6
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("5_gw8uc")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+anchor_min_u = Vector2(0.5, 1)
+anchor_max_u = Vector2(0.5, 1)
+anchored_position = Vector2(0, -91.13925)
+size_delta = Vector2(253.0325, 33.721497)
+
+[node name="_TmpInputField" type="Node" parent="Auth/Password" unique_id=438714203]
+script = ExtResource("20_oi07j")
+text_viewport = NodePath("../Text Area")
+text_component = NodePath("../Text Area/Text")
+placeholder = NodePath("../Text Area/Placeholder")
+target_graphic = NodePath("..")
+
+[node name="Text Area" type="Control" parent="Auth/Password" unique_id=2134559044]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_amwe3")
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+anchored_position = Vector2(0, -0.5)
+size_delta = Vector2(-20, -13)
+
+[node name="_UguiMask" type="Node" parent="Auth/Password/Text Area" unique_id=318719885]
+script = ExtResource("21_81l3v")
+padding = Vector4(-8, -5, -8, -5)
+
+[node name="Placeholder" type="Control" parent="Auth/Password/Text Area" unique_id=487246615]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "Enter Password..."
+font_id = "liberation_sans_sdf"
+font_size = 20.0
+italic = true
+word_wrap = false
+kerning = true
+extra_padding = true
+color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+metadata/ignore_layout = true
+
+[node name="Text" type="Control" parent="Auth/Password/Text Area" unique_id=220419522]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "​"
+font_id = "liberation_sans_sdf"
+font_size = 20.0
+word_wrap = false
+kerning = true
+extra_padding = true
+color = Color(0.050314426, 0.050314426, 0.050314426, 1)
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+
+[node name="Login" type="Control" parent="Auth" unique_id=208045855]
+texture_filter = 6
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("22_2nyal")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+anchor_min_u = Vector2(1, 0)
+anchor_max_u = Vector2(1, 0)
+anchored_position = Vector2(-106.3, 75.7)
+size_delta = Vector2(89.1579, 45.6755)
+
+[node name="_UguiButton" type="Node" parent="Auth/Login" unique_id=1209382926]
+script = ExtResource("10_w07tq")
+persistent_calls = Array[PackedStringArray]([PackedStringArray("/Connection Manager", "Auth", "OnLoginButton", "")])
+target_graphic = NodePath("..")
+
+[node name="Text (TMP)" type="Control" parent="Auth/Login" unique_id=1516299306]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "Login
+"
+font_id = "liberation_sans_sdf"
+font_size = 20.0
+h_align = 2
+v_align = 512
+kerning = true
+color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+
+[node name="Register" type="Control" parent="Auth" unique_id=688790018]
+texture_filter = 6
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_yr8r3")
+texture = ExtResource("22_2nyal")
+image_type = 1
+border = Vector4(10, 10, 10, 10)
+sprite_ppu = 2.0
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(0, 0)
+anchored_position = Vector2(90.57879, 75)
+size_delta = Vector2(89.1579, 45.6755)
+
+[node name="_UguiButton" type="Node" parent="Auth/Register" unique_id=517232930]
+script = ExtResource("10_w07tq")
+persistent_calls = Array[PackedStringArray]([PackedStringArray("/Connection Manager", "Auth", "OnRegisterButton", "")])
+target_graphic = NodePath("..")
+
+[node name="Text (TMP)" type="Control" parent="Auth/Register" unique_id=1489733171]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_ay4ca")
+text = "Register"
+font_id = "liberation_sans_sdf"
+font_size = 20.0
+h_align = 2
+v_align = 512
+kerning = true
+color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+anchor_min_u = Vector2(0, 0)
+anchor_max_u = Vector2(1, 1)
+
+[node name="EventSystem" type="Node" parent="." unique_id=895606836]
+script = ExtResource("23_y0lk1")
+
+[node name="Leaderboard UI" type="CanvasLayer" parent="." unique_id=1792622448 instance=ExtResource("24_jtnn7")]
+visible = false
+script = ExtResource("25_jygg2")
+
+[node name="Shop UI" type="CanvasLayer" parent="." unique_id=517018179 instance=ExtResource("26_xrqiu")]
+layer = 3
+visible = false
+script = ExtResource("25_jygg2")

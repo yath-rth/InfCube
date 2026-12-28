@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://effects/unity_particles.gd" id="script"]
+[ext_resource type="Script" path="res://effects/unity_min_max_curve.gd" id="curve"]
+[ext_resource type="Material" path="res://rendering/materials/highscore_particles.tres" id="material"]
+[ext_resource type="Script" path="res://effects/particle_group.gd" id="group"]
+
+[sub_resource type="Resource" id="start_speed"]
+script = ExtResource("curve")
+scalar = 10.0
+
+[sub_resource type="Resource" id="start_size"]
+script = ExtResource("curve")
+scalar = 0.3
+
+[sub_resource type="Resource" id="start_rotation"]
+script = ExtResource("curve")
+scalar = 0.0
+
+[sub_resource type="Resource" id="size_over_lifetime"]
+script = ExtResource("curve")
+mode = 1
+scalar = 1.0
+max_keys = PackedFloat32Array(0.0, 1.0, -0.10285287, -0.10285287, 0.70192206, 0.9278053, -0.28877878, -0.28877878, 1.0, 0.0, -3.1126266, -3.1126266)
+
+[node name="Highscore Particles" type="Node3D"]
+script = ExtResource("group")
+
+[node name="HighScore Right" type="Node3D" parent="."]
+transform = Transform3D(-0.66923959, 0.43685028, 0.6010659, 0.06546938, 0.84044204, -0.5379321, -0.74015683, -0.32065404, -0.5910574, 13.0700035, -16.78, -31.339998)
+script = ExtResource("script")
+duration = 0.5
+looping = false
+play_on_awake = false
+world_space = false
+max_particles = 1000
+start_lifetime = 0.75
+start_speed = SubResource("start_speed")
+start_size = SubResource("start_size")
+start_rotation = SubResource("start_rotation")
+gravity_modifier = 0.0
+random_color_times = PackedFloat32Array(0.50000763, 1.0)
+random_colors = PackedColorArray(0.98431373, 1.0, 0.36470588, 1, 1.0, 0.3254902, 0.3254902, 1)
+rate_over_time = 10.0
+burst_count = 150
+shape = 4
+shape_radius = 1.0
+shape_angle = 25.0
+shape_scale = Vector3(1.0, 1.0, 1.0)
+size_over_lifetime = SubResource("size_over_lifetime")
+render = 1
+material = ExtResource("material")
+
+[node name="HighScore Left" type="Node3D" parent="."]
+transform = Transform3D(-0.72881446, -0.32794724, -0.6010658, 0.06546537, 0.84044214, -0.53793243, 0.68157448, -0.43140192, -0.59105719, -1.4699969, -16.78, -31.339998)
+script = ExtResource("script")
+duration = 0.5
+looping = false
+play_on_awake = false
+world_space = false
+max_particles = 1000
+start_lifetime = 0.75
+start_speed = SubResource("start_speed")
+start_size = SubResource("start_size")
+start_rotation = SubResource("start_rotation")
+gravity_modifier = 0.0
+random_color_times = PackedFloat32Array(0.50000763, 1.0)
+random_colors = PackedColorArray(0.98431373, 1.0, 0.36470588, 1, 1.0, 0.3254902, 0.3254902, 1)
+rate_over_time = 10.0
+burst_count = 150
+shape = 4
+shape_radius = 1.0
+shape_angle = 25.0
+shape_scale = Vector3(1.0, 1.0, 1.0)
+size_over_lifetime = SubResource("size_over_lifetime")
+render = 1
+material = ExtResource("material")

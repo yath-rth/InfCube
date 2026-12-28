@@ -1,0 +1,17 @@
+color 5
+wait 5
+auth $USER $PASS
+wait 1
+autoturn off
+auto on 12
+search
+waitfound 100
+track match
+waitturns 5 30
+shot manual_turn5
+waitturns 9 30
+shot manual_turn9
+waitover 30
+wait 0.2
+trackstop
+quit
