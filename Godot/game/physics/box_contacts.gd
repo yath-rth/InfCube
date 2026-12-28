@@ -48,6 +48,8 @@ static func generate(pa: Vector3, a: Basis, ha: Vector3, pb: Vector3, b: Basis, 
 		return [axis, Vector4(p.x, p.y, p.z, (pts[0] - pts[1]).dot(axis))]
 	# reference face on b (or a), incident face on the other box
 	var points: Array[Vector4]
+	if kind < 2:
+		kind = _reference(kind, axis, a, b)
 	if kind == 1:
 		points = _clip(pb, b, hb, axis, pa, a, ha, max_distance)
 	else:
@@ -57,6 +59,14 @@ static func generate(pa: Vector3, a: Basis, ha: Vector3, pb: Vector3, b: Basis, 
 	var out: Array = [axis]
 	out.append_array(_reduce(points))
 	return out
+
+
+## When both boxes have a face square to the axis, the other box's face is the reference (closest to PhysX)
+static func _reference(kind: int, axis: Vector3, a: Basis, b: Basis) -> int:
+	for i in 3:
+		if absf((b if kind == 0 else a)[i].dot(axis)) > 0.99999:
+			return 1 - kind
+	return kind
 
 
 static func _separation(d: Vector3, n: Vector3, a: Basis, ha: Vector3, b: Basis, hb: Vector3) -> float:

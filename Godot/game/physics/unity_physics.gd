@@ -14,6 +14,8 @@ extends RefCounted
 const GRAVITY := -9.81
 const POSITION_ITERATIONS := 6
 const VELOCITY_ITERATIONS := 1
+## PhysX solves friction in the last three position iterations and in the velocity iterations
+const FRICTION_ITERATIONS := 3
 const ANGULAR_DAMPING := 0.05
 const MAX_DEPENETRATION_VELOCITY := 10.0
 const BIAS_COEFFICIENT := 0.8
@@ -232,7 +234,6 @@ class Manifold:
 	var b: Body
 	var points: Array[Contact] = []
 	var friction: Array[Contact] = []
-	var friction_scale := 1.0
 
 
 func _step_dynamics(dt: float) -> void:
@@ -264,7 +265,7 @@ func _step_dynamics(dt: float) -> void:
 	if not manifolds.is_empty():
 		for i in POSITION_ITERATIONS:
 			for m in manifolds:
-				_solve(m, true, POSITION_ITERATIONS - i <= 3)
+				_solve(m, true, POSITION_ITERATIONS - i <= FRICTION_ITERATIONS)
 	for b in dynamic:
 		b.pos += b.velocity * dt
 		b.rot = _integrate(b.rot, b.angular, dt)
@@ -297,7 +298,7 @@ static func _solve(m: Manifold, position: bool, do_friction: bool) -> void:
 		_apply(a, b, c, f, ma, mb)
 	if not do_friction:
 		return
-	var limit := total * FRICTION * m.friction_scale
+	var limit := total * FRICTION
 	for c in m.friction:
 		var vt := a.velocity.dot(c.normal) + a.angular.dot(c.ra_x_n) - b.velocity.dot(c.normal) - b.angular.dot(c.rb_x_n)
 		var wanted := clampf(c.applied - vt * c.vel_mult, -limit, limit)
@@ -336,8 +337,7 @@ func _collide(a: Body, b: Body, dt: float) -> Manifold:
 	var m := Manifold.new()
 	m.a = a
 	m.b = b
-	for i in range(1, hit.size()):
-		var p: Vector4 = hit[i]
+	for p: Vector4 in hit.slice(1):
 		var c := _row(a, b, Vector3(p.x, p.y, p.z), n)
 		var bias: float
 		if p.w > 0.0:
@@ -367,7 +367,6 @@ static func _add_friction(m: Manifold, n: Vector3) -> void:
 				anchors[1] = p
 		elif d1 > d:
 			anchors[0] = p
-	m.friction_scale = 0.5 if anchors.size() == 2 else 1.0
 	var v := m.a.velocity - m.b.velocity
 	var t0 := v - n * v.dot(n)
 	if t0.length_squared() > 1e-8:
