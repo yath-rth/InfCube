@@ -304,6 +304,10 @@ const KEYS := {"d": KEY_D, "a": KEY_A, "w": KEY_W, "rightArrow": KEY_RIGHT, "lef
 	"escape": KEY_ESCAPE, "capsLock": KEY_CAPSLOCK, "slash": KEY_SLASH, "period": KEY_PERIOD, "comma": KEY_COMMA}
 
 
+## What the on-screen menu buttons send; missing in controls.inputactions
+const ADDED_KEYS := {"space": [KEY_SPACE], "shop": [KEY_S], "leaderboard": [KEY_L]}
+
+
 func test_bindings_match_inputactions() -> void:
 	var file := ProjectSettings.globalize_path("res://").path_join("../Assets/Scripts/Player/controls.inputactions")
 	if not FileAccess.file_exists(file):
@@ -321,6 +325,7 @@ func test_bindings_match_inputactions() -> void:
 	for action: String in want:
 		var a: Array = want[action].duplicate()
 		var b: Array = InputManager.BINDINGS.get(action, []).duplicate()
+		a.append_array(ADDED_KEYS.get(action, []))
 		a.sort()
 		b.sort()
 		check(action, a == b, "%s %s" % [a, b])
@@ -337,6 +342,14 @@ func test_keys() -> void:
 	press(KEY_COMMA)
 	check("leaderboard", SceneManager.game_state == 3)
 	press(KEY_ESCAPE)
+	press(KEY_S)
+	check("S opens the shop", SceneManager.game_state == 2)
+	press(KEY_ESCAPE)
+	press(KEY_L)
+	check("L opens the leaderboard", SceneManager.game_state == 3)
+	press(KEY_ESCAPE)
+	press(KEY_SPACE)
+	check("no search without signing in", not MatchMaking.instance.is_searching)
 	SceneManager.game_state = 1
 	Player.instance.change_dir(0)
 	press(KEY_W)
@@ -344,7 +357,7 @@ func test_keys() -> void:
 	press(KEY_UP)
 	check("Up turns", Player.instance.side == -1)
 	press(KEY_SPACE)
-	check("space does nothing", Player.instance.side == -1)
+	check("space does nothing in a match", Player.instance.side == -1)
 
 
 # ── With the real UI and camera ──

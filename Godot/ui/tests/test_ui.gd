@@ -289,7 +289,7 @@ func _test_buttons() -> void:
 		_click(_center(ui.get_node(path)))
 	check(_signals == ["shop_pressed", "leaderboard_pressed", "settings_pressed", "login_pressed", "register_pressed"], "button signals %s" % [_signals])
 	await frames(1)
-	check(_keys_seen == [KEY_S, KEY_L, KEY_ESCAPE], "on-screen keys %s" % [_keys_seen])
+	check(_keys_seen == [KEY_S, KEY_L], "on-screen keys (settings sends none) %s" % [_keys_seen])
 	var punch := shop.component(PunchButton) as PunchButton
 	punch.set_process(false)
 	punch.on_click()
@@ -322,6 +322,17 @@ func _test_buttons() -> void:
 	check(UguiEventSystem.instance.selected == null, "background click deselects")
 	# The auth panel covers what is behind it, and the tap area sends W once the game runs.
 	ui.auth_ui.visible = false
+	for size: Vector2i in SIZES:
+		vp.size = size
+		await frames(3)
+		for c: Array in [["Tap to Start", [KEY_SPACE]], ["SHOP", [KEY_S]], ["LEADERBOARD", [KEY_L]], ["SETTING", []]]:
+			_keys_seen.clear()
+			_click(_center(ui.get_node("Main Menu UI/" + c[0])))
+			await frames(1)
+			check(_keys_seen == c[1], "%s at %s sends %s" % [c[0], size, _keys_seen])
+	vp.size = SIZES[0]
+	await frames(3)
+	_signals.clear()
 	ui.main_menu_obj.visible = false
 	ui.other_ui_obj.visible = true
 	_keys_seen.clear()

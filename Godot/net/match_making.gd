@@ -32,6 +32,9 @@ func start_search() -> void:
 	if is_searching:
 		push_warning("Already searching for a match - ignoring duplicate StartSearch call.")
 		return
+	if not Auth.instance.is_authenticated:
+		push_warning("Sign in before searching for a match.")
+		return
 	is_searching = true
 	_run += 1
 	_matchmaking_loop(_run)

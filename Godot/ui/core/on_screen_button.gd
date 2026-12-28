@@ -27,6 +27,8 @@ func _on_disable() -> void:
 
 func _send(down: bool) -> void:
 	_is_down = down
+	if key == "":
+		return
 	var e := InputEventKey.new()
 	e.keycode = OS.find_keycode_from_string(key.capitalize())
 	e.physical_keycode = e.keycode

@@ -4,10 +4,8 @@ extends UguiCanvas
 ## Text formats used by GameManager: coins D2, score D3, high/last score D4.
 ##
 ## The Unity menu buttons do not call the game directly. They are On-Screen Buttons that press a virtual key
-## (S, L, Escape, W, Space); the OnScreenButton components inject those keys as InputEventKey, so binding the
-## input actions as in controls.inputactions reproduces the game, including its dead buttons: shop is bound to
-## "." and leaderboard to ",", so S and L do nothing. The *_pressed signals fire on the same press for callers
-## that prefer signals. Use one of the two, not both.
+## (S, L, W, Space); the OnScreenButton components inject those keys as InputEventKey and InputManager listens for
+## them. The *_pressed signals fire on the same press for callers that prefer signals. Use one of the two, not both.
 
 signal shop_pressed
 signal leaderboard_pressed
@@ -64,6 +62,12 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	super()
+	# Settings sent Escape, which quits from the menu. There is no settings screen, so it only emits its signal.
+	(get_node("Main Menu UI/SETTING/_OnScreenButton") as OnScreenButton).key = ""
+	# The tap area was switched off in the scene. It goes below the buttons, so it never takes their clicks.
+	var tap_area: UguiRect = $"Main Menu UI/Image"
+	main_menu_obj.move_child(tap_area, $"Main Menu UI/SHOP".get_index())
+	tap_area.visible = true
 	_on_screen("Main Menu UI/SHOP").connect(shop_pressed.emit)
 	_on_screen("Main Menu UI/LEADERBOARD").connect(leaderboard_pressed.emit)
 	_on_screen("Main Menu UI/SETTING").connect(settings_pressed.emit)
