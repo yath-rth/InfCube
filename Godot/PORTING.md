@@ -72,9 +72,9 @@ Each fix is its own commit on `godot-port-fixes`; the exact copy is the commit b
 - A search that times out, is cancelled, or loses its connection leaves the queue, and a new one can start.
 - When the opponent leaves or the connection is lost, the match ends (the original played on alone).
 - A match found within 1 s of loading, or while the shop or leaderboard is open, now starts.
+- The player steers with a tap, W or Up; the cube no longer steers itself. Set `auto_turn` on the Player node to get that back.
 
 ## Original behaviour kept on purpose
-- The player steers itself (`autoTurn`).
 - Coins never spawn; the click sound never plays; Death, Wind and Highscore particles are ported but never shown.
 
 ## Known differences

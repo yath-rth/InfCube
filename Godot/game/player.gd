@@ -17,8 +17,8 @@ static var instance: Player
 @export_range(0, 100) var rotation_speed := 35.0
 @export var side := 0
 @export var temp_side := 0
-## On in the shipped scene: the cube follows the path by itself
-@export var auto_turn := true
+## The cube follows the path by itself. On in the Unity scene, where it left the player nothing to do.
+@export var auto_turn := false
 @export var tile_layer := 128
 
 var unity_position: Vector3:

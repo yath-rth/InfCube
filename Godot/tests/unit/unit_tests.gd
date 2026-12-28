@@ -185,6 +185,7 @@ func test_object_pooler() -> void:
 
 func test_path_placement_and_mirroring() -> void:
 	await game()
+	Player.instance.auto_turn = true  # stay on the path
 	await seconds(1.2)
 	var path := some_path(200)
 	var start := Unity.flip(PathSpawner.instance.start_tile.global_position)
@@ -225,6 +226,7 @@ func test_path_placement_and_mirroring() -> void:
 
 func test_spawner_timing_and_map_over() -> void:
 	await game()
+	Player.instance.auto_turn = true  # stay on the path
 	await seconds(1.2)
 	welcome(some_path(60))
 	var frames := 0
@@ -403,6 +405,8 @@ func test_with_ui_and_camera() -> void:
 	check("back to the menu camera", rig.get_priority(SceneManager.VIEW_MAIN_MENU) > maxi(rig.get_priority(SceneManager.VIEW_GAME), rig.get_priority(SceneManager.VIEW_SHOP)))
 	var cam_start := rig.game_view.global_position
 	var player_start := Player.instance.global_position
+	check("the player steers", not Player.instance.auto_turn)
+	Player.instance.auto_turn = true
 	welcome(some_path(50))
 	SceneManager.instance.game()
 	await seconds(4)

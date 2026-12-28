@@ -196,7 +196,7 @@ def ended_early(clients):
     return any(e["t"] < quits for x in clients for e in x.all("over") + x.all("game_over"))
 
 
-JOIN = "register $ME;wait 1.1;waitfile $GO;search;waitstate 1 60;track 0.05;"
+JOIN = "register $ME;wait 1.1;waitfile $GO;search;waitstate 1 60;autoturn on;track 0.05;"
 
 
 # ── Tests ──
@@ -242,7 +242,7 @@ def test_ui(c):
     form = "click username;type $U;click password;type $P;wait 0.3;click Auth/{};wait 1.5"
     def script(x, press):
         return (f"wait 1.5;mark start;{form.format('Register').replace('$U', x).replace('$P', 'pw' + x)};mark in;track 0;"
-                f"waitfile $GO;{press};waitstate 1 30;wait 1;mark play;" )
+                f"waitfile $GO;{press};waitstate 1 30;autoturn on;wait 1;mark play;" )
     a, b = "u" + secrets.token_hex(4), "u" + secrets.token_hex(4)
     x = Client(script(a, "key CapsLock") + f"autoturn off;waitover 40;waitmenu 5;wait 1.5;mark after;close", a)
     y = Client(script(b, "key CapsLock") + "waitover 40;waitmenu 5;quit", b)
