@@ -190,6 +190,12 @@ def check_relay(c, a, b, tolerance=0.25):
     c.check(f"{a.name}: opponent height never changes", len({e["ry"] for e in shown}) == 1, shown[0]["ry"])
 
 
+def ended_early(clients):
+    """Whether the match was over before one of its players quit, which ends it for the other one."""
+    quits = min(x.all("end")[0]["t"] for x in clients)
+    return any(e["t"] < quits for x in clients for e in x.all("over") + x.all("game_over"))
+
+
 JOIN = "register $ME;wait 1.1;waitfile $GO;search;waitstate 1 60;track 0.05;"
 
 
@@ -253,8 +259,8 @@ def test_ui(c):
 
 
 def test_match(c):
-    a = Client(JOIN + "wait 14;autoturn off;waitover 20;waitmenu 5;wait 1.3;mark after;waitfile $NEXT;search;waitstate 1 60;mark second;close")
-    b = Client(JOIN + "waitover 60;waitmenu 5;wait 1.3;mark after;waitfile $NEXT;search;waitstate 1 60;mark second;close")
+    a = Client(JOIN + "wait 14;autoturn off;waitover 20;waitmenu 5;wait 1.3;mark after;waitfile $NEXT;search;waitstate 1 60;mark second;wait 2;close")
+    b = Client(JOIN + "waitover 60;waitmenu 5;wait 1.3;mark after;waitfile $NEXT;search;waitstate 1 60;mark second;wait 2;close")
     if not pair(c, [a, b]):
         return [x.kill() for x in (a, b)]
     for x in (a, b):
@@ -304,7 +310,7 @@ def test_map_over(c):
         c.check(f"{x.name}: asks at 50 segments and gets 1000 more", len(m) >= 1 and m[0]["segments"] == 1000, len(m))
         c.check(f"{x.name}: the extension repeats the same path", all(e["path"] == w["path"] for e in m))
         last = x.all("track")[-1]
-        c.check(f"{x.name}: plays on past the 52 original segments", not x.all("over") and last["y"] > 0 and last["left"] < 1000 * len(m) - 5, last["left"])
+        c.check(f"{x.name}: plays on past the 52 original segments", not ended_early(clients) and last["y"] > 0 and last["left"] < 1000 * len(m) - 5, last["left"])
     if len(a.all("map_update")) == 2:
         c.note("each client's map_over extends both paths, so two clients get two extensions per request")
     check_relay(c, a, b)
@@ -312,7 +318,7 @@ def test_map_over(c):
 
 
 def test_disconnect(c):
-    a, b = Client(JOIN + "wait 12;mark later;quit"), Client(JOIN + "wait 60;quit")
+    a, b = Client(JOIN + "waitover 40;waitmenu 5;wait 1.3;mark later;quit"), Client(JOIN + "wait 60;quit")
     if not pair(c, [a, b]):
         return [x.kill() for x in (a, b)]
     b.wait("state", 20, state=1)
@@ -322,9 +328,39 @@ def test_disconnect(c):
     finish(c, [a], 30)
     gone = a.all("opponent_disconnected")
     c.check("the other player is told", bool(gone) and gone[0]["t"] - killed < 2, f"{gone[0]['t'] - killed:.2f} s" if gone else "")
-    c.check("and plays on alone (the original ignores the message)", a.all("mark", text="later")[0]["state"] == 1 and not a.all("over"))
-    after = [e for e in a.all("update") if gone and e["t"] > gone[0]["t"] + 0.2]
-    c.check("the server stopped the match: no more updates", bool(gone) and not after, len(after))
+    over, later = a.all("over", over=True), a.all("mark", text="later")
+    c.check("the match ends at once, as after a fall", bool(gone and over) and abs(over[0]["t"] - gone[0]["t"]) < 0.1 and over[0]["y"] > 0)
+    c.check("back in the menu, signed in, score saved", bool(later) and later[0]["state"] == 0 and later[0]["authenticated"]
+            and a.all("loaded")[-1]["last_score"] == over[0]["score"] > 0)
+
+
+def test_left_early(c):
+    """The opponent leaves between being found and the start of the match."""
+    a, b = Client("register $ME;wait 1.1;waitfile $GO;search;wait 6;mark later;quit"), Client("register $ME;wait 1.1;waitfile $GO;search;wait 30;quit")
+    c.check("clients registered", all(x.wait("cmd", 40, cmd="waitfile") for x in (a, b)))
+    with QUEUE:
+        a.start_search()
+        time.sleep(0.25)
+        b.start_search()
+        welcome = b.wait("welcome", 20)
+        b.kill()
+        a.wait("welcome", 5)
+    finish(c, [a], 30)
+    m = a.all("mark", text="later")
+    c.check("matched, then left", bool(welcome) and bool(a.all("opponent_disconnected")))
+    c.check("back in a fresh menu, not searching", bool(m) and m[0]["state"] == 0 and m[0]["menu"] and not m[0]["searching"] and len(a.all("loaded")) == 2)
+    c.note("left before the start" if not a.all("state", state=1) else "the match had already started")
+
+
+def test_connection_lost(c):
+    a, b = Client(JOIN + "wait 3;drop;waitover 5;waitmenu 5;wait 1.3;mark later;quit"), Client(JOIN + "waitover 20;waitmenu 5;quit")
+    if not pair(c, [a, b]):
+        return [x.kill() for x in (a, b)]
+    finish(c, [a, b], 40)
+    m = a.all("mark", text="later")
+    c.check("a player who loses the connection is back in the menu, not searching", bool(a.all("over", over=True)) and bool(m)
+            and m[0]["state"] == 0 and not m[0]["searching"] and not m[0]["connected"])
+    c.check("the other player's match ends too", bool(b.all("opponent_disconnected")) and bool(b.all("over", over=True)))
 
 
 def test_cancel(c):
@@ -336,8 +372,8 @@ def test_timeout(c):
 
 
 def ended_search_leaves_the_queue(c, script, timeouts):
-    a = Client(f"register $ME;wait 1.1;waitfile $GO;{script};mark ended;waitfile $NEXT;search;waitstate 1 20;mark second;quit")
-    b = Client("register $ME;wait 1.1;waitfile $GO;search;wait 2;mark alone;waitstate 1 20;mark second;quit")
+    a = Client(f"register $ME;wait 1.1;waitfile $GO;{script};mark ended;waitfile $NEXT;search;waitstate 1 20;mark second;wait 2;quit")
+    b = Client("register $ME;wait 1.1;waitfile $GO;search;wait 2;mark alone;waitstate 1 20;mark second;wait 2;quit")
     c.check("clients registered", all(x.wait("cmd", 40, cmd="waitfile") for x in (a, b)))
     with QUEUE:
         a.start_search()
@@ -370,7 +406,7 @@ def test_two_matches(c):
     check_same_match(c, *first)
     check_same_match(c, *second)
     c.check("the first match ends by a fall", all(x.all("over", over=True) for x in first))
-    c.check("the second one goes on", not any(x.all("over") or x.all("game_over") for x in second))
+    c.check("the second one goes on until a player quits", not ended_early(second))
     for a, b in (first, first[::-1], second, second[::-1]):
         check_relay(c, a, b)
     for a, b in (second, second[::-1]):
@@ -379,7 +415,7 @@ def test_two_matches(c):
 
 
 def test_soak(c):
-    clients = [Client(JOIN + "wait 60;mark end;quit") for _ in range(2)]
+    clients = [Client(JOIN + "wait 60;mark end;wait 2;quit") for _ in range(2)]
     if not pair(c, clients):
         return [x.kill() for x in clients]
     finish(c, clients, 100)
@@ -388,7 +424,7 @@ def test_soak(c):
         check_relay(c, a, b)
         check_speed(c, a)
         t = a.all("track")
-        c.check(f"{a.name}: 60 s without a fall", a.all("mark", text="end")[0]["state"] == 1 and not a.all("over") and min(e["y"] for e in t) > 0,
+        c.check(f"{a.name}: 60 s without a fall", a.all("mark", text="end")[0]["state"] == 1 and not ended_early(clients) and min(e["y"] for e in t) > 0,
                 f"score {t[-1]['score']}, {t[-1]['tiles']} tiles, z {t[-1]['z']:.0f}")
 
 
@@ -403,7 +439,7 @@ def test_manual_turns(c):
     z = [m["payload"]["posZ"] for m in moves]
     c.check("one tap per corner, the first one included", len(z) > 5 and min(q - p for p, q in zip(z, z[1:])) > 0.5)
     check_relay(c, a, b)
-    c.check("the tapping player survives", not a.all("over"))
+    c.check("the tapping player survives", not ended_early([a, b]))
 
 
 def test_interop(c):
@@ -469,7 +505,7 @@ TESTS = {
     "golden 165 fps": godot_scene("res://tests/unit/golden_replay.tscn", "g165", "165", "4", "auto", fps=165),
     "golden 60 fps speed 11": godot_scene("res://tests/unit/golden_replay.tscn", "g60f", "60", "11", "auto", fps=60),
     "ui": test_ui, "soak": test_soak, "map_over": test_map_over, "match": test_match, "two matches": test_two_matches, "interop": test_interop,
-    "disconnect": test_disconnect, "manual turns": test_manual_turns, "timeout": test_timeout, "cancel": test_cancel, "auth": test_auth,
+    "disconnect": test_disconnect, "connection lost": test_connection_lost, "left early": test_left_early, "manual turns": test_manual_turns, "timeout": test_timeout, "cancel": test_cancel, "auth": test_auth,
 }
 
 

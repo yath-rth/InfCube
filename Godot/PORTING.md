@@ -70,10 +70,11 @@ Each fix is its own commit on `godot-port-fixes`; the exact copy is the commit b
 - Closing the shop returns to the menu camera instead of the game camera.
 - A purchase without enough coins costs nothing (it took the price of the previous purchase).
 - A search that times out, is cancelled, or loses its connection leaves the queue, and a new one can start.
+- When the opponent leaves or the connection is lost, the match ends (the original played on alone).
 
 ## Original behaviour kept on purpose
 - The player steers itself (`autoTurn`).
-- `opponent_disconnected` is ignored. A match found within 1 s of loading never starts.
+- A match found within 1 s of loading never starts.
 - Coins never spawn; the click sound never plays; Death, Wind and Highscore particles are ported but never shown.
 
 ## Known differences

@@ -1,7 +1,7 @@
 class_name ConnectionManager
 extends Node
 ## ConnectionManager.cs on top of WebSocketPeer. Unlike the original it notices when a connection is refused or lost,
-## and can connect again afterwards. Kept from the original: "opponent_disconnected" is ignored.
+## and can connect again afterwards. A match ends when the opponent leaves; the original ignored that message.
 
 signal message_received(message: ServerMessage)
 
@@ -108,7 +108,22 @@ func _poll() -> void:
 			_on_message(message)
 	if state == WebSocketPeer.STATE_CLOSED and _ws != null:
 		push_warning("WS Error: %s" % ("the server closed the connection" if is_connected_to_server else "Unable to connect to the remote server"))
+		var was_matched := _has_player_id
 		_forget_socket()
+		if was_matched:
+			_match_lost()
+
+
+## The opponent or the server is gone. A running match ends as after a fall; one that has not started yet is dropped
+## by reloading the menu, because its path has already replaced the start tiles.
+func _match_lost() -> void:
+	if GameManager.instance.is_game_over:
+		return
+	if SceneManager.game_state == 1:
+		GameManager.instance.on_player_died()
+	else:
+		disconnect_socket()
+		SceneManager.instance.main_menu()
 
 
 func send_move_input(side: int) -> void:
@@ -179,4 +194,6 @@ func _on_message(msg: ServerMessage) -> void:
 			PathSpawner.instance.update_path(NewMapPayload.from_dict(msg.payload).extension)
 		MessageTypes.GAME_OVER:
 			GameManager.instance.on_player_died()
+		MessageTypes.OPPONENT_DISCONNECTED:
+			_match_lost()
 	message_received.emit(msg)
