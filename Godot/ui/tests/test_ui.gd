@@ -66,26 +66,31 @@ func fresh(s: Vector2i) -> void:
 func _ready() -> void:
 	vp = SubViewport.new()
 	add_child(vp)
-	await _test_dumps()
-	await _test_rect_maths()
-	await _test_transition()
-	await _test_menu_opening()
-	await _test_buttons()
-	await _test_input_fields()
-	await _test_shop()
-	await _test_leaderboard()
-	_test_curves()
-	_test_names()
+	# `-- dumps0`, `-- dumps1`, `-- rest` run one part each, so that the parts can run at the same time
+	var parts := OS.get_cmdline_user_args()
+	for i in SIZES.size():
+		if parts.is_empty() or parts.has("dumps%d" % i):
+			await _test_dumps(SIZES[i])
+	if parts.is_empty() or parts.has("rest"):
+		await _test_rect_maths()
+		await _test_transition()
+		await _test_menu_opening()
+		await _test_buttons()
+		await _test_input_fields()
+		await _test_shop()
+		await _test_leaderboard()
+		_test_curves()
+		_test_names()
 	print("%d checks, %d failures" % [checks, failures])
 	get_tree().quit(mini(failures, 100))
 
 
 ## Every UI object in the Unity player's state dumps: pivot position, size, scale, fitted font size.
-func _test_dumps() -> void:
+func _test_dumps(size: Vector2i) -> void:
 	var ref: Dictionary = (load("res://ui/tests/unity_rects.json") as JSON).data
 	var n := 0
 	var worst := 0.0
-	for s: Vector2i in SIZES:
+	for s: Vector2i in [size]:
 		for state: String in ["menu_auth", "menu_loggedin", "shop", "leaderboard"]:
 			await fresh(s)
 			ui.auth_ui.visible = state == "menu_auth"
