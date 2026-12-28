@@ -27,8 +27,13 @@ func _exit_tree() -> void:
 
 
 func game() -> void:
-	# A match found within the first second after loading never starts, as in the original
-	if game_state == 0 and UnityRuntime.time_since_level_load > 1.0:
+	# In the original a match found in the first second after loading, or with the shop or the leaderboard open,
+	# never started
+	if UnityRuntime.time_since_level_load <= 1.0:
+		await UnityRuntime.instance.wait_until(self, func() -> bool: return UnityRuntime.time_since_level_load > 1.0)
+	if game_state == State.SHOP or game_state == State.LEADERBOARD:
+		GameManager.instance.close()
+	if game_state == 0:
 		if cube != null:
 			UnityRuntime.instance.do_scale(cube, Vector3.ONE * 10.0, 0.25, _on_cube_grown)
 

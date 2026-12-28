@@ -362,6 +362,17 @@ func test_keys() -> void:
 
 # ── With the real UI and camera ──
 
+func test_match_found_early() -> void:
+	for key: Key in [KEY_NONE, KEY_S, KEY_L]:
+		await game()
+		press(key)
+		welcome(some_path(50))
+		SceneManager.instance.game()
+		check("not in the first second", SceneManager.game_state != 1)
+		await seconds(1.5)
+		check("starts afterwards, from any screen", SceneManager.game_state == 1, SceneManager.game_state)
+
+
 func test_with_ui_and_camera() -> void:
 	await game()
 	root.free()
