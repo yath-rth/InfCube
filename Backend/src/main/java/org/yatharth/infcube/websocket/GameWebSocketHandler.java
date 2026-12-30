@@ -33,7 +33,7 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
         if (decodedMsg.type == null) return;
         switch (decodedMsg.type) {
             case "input" -> gameController.handleInput(session, decodedMsg);
-            case "join" -> gameController.handleJoin(session, decodedMsg);
+            case "join" -> gameController.handleJoin(session);
             case "map_over" -> gameController.handleNewMap(session);
             case "position" -> gameController.handlePosition(session, decodedMsg);
         }

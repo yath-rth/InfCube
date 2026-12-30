@@ -1,5 +1,6 @@
 package org.yatharth.infcube.util;
 
+import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
 
@@ -18,6 +19,14 @@ public final class WebSocketUtil {
             }
         } catch (Exception e) {
             System.err.println("Failed to send message to " + session.getId() + ": " + e.getMessage());
+        }
+    }
+
+    public static void safeClose(WebSocketSession session) {
+        try {
+            session.close(CloseStatus.SESSION_NOT_RELIABLE);
+        } catch (Exception e) {
+            System.err.println("Failed to close " + session.getId() + ": " + e.getMessage());
         }
     }
 

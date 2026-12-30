@@ -2,6 +2,7 @@ package org.yatharth.infcube.game;
 
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
@@ -12,7 +13,11 @@ public class MatchMakingQueue {
     //Stores the session ids of all players currently searching for a match
     private final Queue<String> matchMakingQueue = new ConcurrentLinkedQueue<String>();
 
-    public void addPlayer(String sessionId) {
+    public synchronized void addPlayer(String sessionId) {
+        if(matchMakingQueue.contains(sessionId)) {
+            return;
+        }
+
         matchMakingQueue.add(sessionId);
     }
 
@@ -27,7 +32,12 @@ public class MatchMakingQueue {
      */
     public synchronized List<String> getMatchedPlayers() {
         if (matchMakingQueue.size() >= 2) {
-            return List.of(matchMakingQueue.poll(), matchMakingQueue.poll());
+
+            List<String> players = new ArrayList<String>();
+            players.add(matchMakingQueue.poll());
+            players.add(matchMakingQueue.poll());
+
+            return players;
         }
         return null;
     }

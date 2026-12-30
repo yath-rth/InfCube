@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.yatharth.infcube.MatchMakingTests" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-30T05:36:51.521Z" hostname="YATHARTH-TUF-A1" time="0.717">
+  <properties/>
+  <testcase name="samePlayerJoinsAgain()" classname="org.yatharth.infcube.MatchMakingTests" time="0.687"/>
+  <testcase name="threadSafe()" classname="org.yatharth.infcube.MatchMakingTests" time="0.003"/>
+  <testcase name="playerJoinsAndLeaves()" classname="org.yatharth.infcube.MatchMakingTests" time="0.003"/>
+  <testcase name="onePlayerQueue()" classname="org.yatharth.infcube.MatchMakingTests" time="0.002"/>
+  <testcase name="twoPlayerQueue()" classname="org.yatharth.infcube.MatchMakingTests" time="0.008"/>
+  <system-out><![CDATA[Match started between player-a894 and player-c04a
+Match started between player-770b and player-b947
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

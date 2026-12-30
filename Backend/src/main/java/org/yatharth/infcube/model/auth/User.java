@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id = 0;
+    @Builder.Default private int id = 0;
     private String userId;
     private String username;
     private String passwordHash;

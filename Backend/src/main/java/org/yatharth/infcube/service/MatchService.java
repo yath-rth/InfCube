@@ -22,11 +22,18 @@ public class MatchService {
     private final SessionRegistry sessionRegistry;
     private final PathGenerator pathGenerator;
 
+    /**
+     *
+     * @param session of the player joining the queue
+     * @return null if not enough players in queue, or else match data
+     */
+
     public Match queuePlayer(WebSocketSession session) {
         String sessionId = session.getId();
-        matchMakingQueue.addPlayer(sessionId);
         playerRegistry.addPlayer(sessionId);
         sessionRegistry.add(session);
+
+        matchMakingQueue.addPlayer(sessionId);
 
         List<String> matchedPlayers = matchMakingQueue.getMatchedPlayers();
         if (matchedPlayers != null) {
@@ -46,6 +53,7 @@ public class MatchService {
         if (players.size() != 2) {
             throw new IllegalArgumentException("Exactly two players are required for a match");
         }
+
         Player player1 = players.get(0);
         Player player2 = players.get(1);
 

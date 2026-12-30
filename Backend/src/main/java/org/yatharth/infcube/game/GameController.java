@@ -23,7 +23,7 @@ public class GameController {
     private final SessionRegistry sessionRegistry;
     private final MatchStore matchStore;
 
-    public void handleJoin(WebSocketSession session, ClientMessage message) {
+    public void handleJoin(WebSocketSession session) {
         Match match = matchService.queuePlayer(session);
 
         if (match != null) {
@@ -35,13 +35,13 @@ public class GameController {
         Player p1 = match.getPlayer1();
         Player p2 = match.getPlayer2();
 
-        WebSocketUtil.safeSend(
+        sessionRegistry.addMessage(
                 sessionRegistry.get(p1.getSessionId()),
                 objectMapper.writeValueAsString(BuildPayload.welcome(match, p1, p2))
         );
-        WebSocketUtil.safeSend(
+        sessionRegistry.addMessage(
                 sessionRegistry.get(p2.getSessionId()),
-                objectMapper.writeValueAsString(BuildPayload.welcome(match, p2, p2))
+                objectMapper.writeValueAsString(BuildPayload.welcome(match, p2, p1))
         );
     }
 
@@ -54,7 +54,7 @@ public class GameController {
 
         List<PathInfo> map = pathGenerator.generatePath(match.getSeed());
         match.path.addAll(map);
-        WebSocketUtil.sendAll(
+        sessionRegistry.addMessages(
                 sessions,
                 objectMapper.writeValueAsString(new ServerMessage(
                         "map_update",
@@ -80,7 +80,7 @@ public class GameController {
         if (position.y < -1f) {
             System.out.println("Player " + session.getId() + " fell out of the map.");
             List<WebSocketSession> sessions = sessionRegistry.getSessions(MatchUtil.getAllIds(match));
-            WebSocketUtil.sendAll(
+            sessionRegistry.addMessages(
                     sessions,
                     objectMapper.writeValueAsString(
                             new ServerMessage(
@@ -112,7 +112,7 @@ public class GameController {
         WebSocketSession opponentSession =
                 sessionRegistry.get(MatchUtil.getOpponentFromMatch(match, session.getId())
                         .getSessionId());
-        WebSocketUtil.safeSend(
+        sessionRegistry.addMessage(
                 opponentSession,
                 objectMapper.writeValueAsString(new ServerMessage(
                         "player_move",
@@ -143,7 +143,7 @@ public class GameController {
         List<WebSocketSession> sessions = sessionRegistry.getSessions(MatchUtil.getAllIds(match));
         if (sessions.isEmpty()) return;
 
-        WebSocketUtil.sendAll(sessions, json);
+        sessionRegistry.addMessages(sessions, json);
     }
 
     public void handleDisconnect(WebSocketSession session) {
@@ -158,7 +158,7 @@ public class GameController {
 
         Player opponent = MatchUtil.getOpponentFromMatch(match, session.getId());
         if (opponent != null) {
-            WebSocketUtil.safeSend(
+            sessionRegistry.addMessage(
                     sessionRegistry.get(opponent.getSessionId()),
                     objectMapper.writeValueAsString(new ServerMessage(
                             "opponent_disconnected", matchId,
