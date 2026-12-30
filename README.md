@@ -13,6 +13,14 @@ The original Unity client is on the `legacy-unity` branch.
 
 Start the server (see [How to Run](#how-to-run)), then open `Godot/` in Godot 4.6 and press Play. The client connects to `localhost:8080`; for another address, start it with `-- --server=HOST:PORT`. Sign in, tap to start, and steer with a tap, W or Up.
 
+To make a Windows build, install the export templates once (**Editor > Manage Export Templates**), then use **Project > Export > Windows > Export Project**, or:
+
+```bash
+godot --headless --path Godot --export-release Windows
+```
+
+The build goes to `Builds/Godot/InfCube.exe` (create the folder first; git ignores it).
+
 To run the multiplayer tests (needs Docker and Python):
 
 ```bash
